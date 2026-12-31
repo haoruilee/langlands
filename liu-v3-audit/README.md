@@ -27,7 +27,8 @@ The history of the development is in [HISTORY.md](HISTORY.md).
 | Bridge, root lattice: the root lattice of the actual center is the root span of the actual root datum `SplitMaximalTorus.rootDatum`, transported along root-datum isomorphisms | proved (checkpoint 12) | `actualRootLattice_toAddSubgroup_eq_rootSpan`, `actualRootLattice_mem_iff_of_rootDatumEquiv` |
 | Bridge: the lattice model equals the character lattice of the actual T_J ⊂ J | **partial** (checkpoint 10): O(S) ≅ k[ker ρ] with ρ(x, m) = q(x) q(W(m))⁻¹ for the actual torus image S, i.e. X*(S) is the kernel lattice used by the lattice model; identifying X*(T_G), W and Q with the Dynkin-type weight lattice, fundamental weights and root lattice is **open** | `actualEnlargementTorusCharacterIso(_comp)` |
 
-| **11.1 (1)–(3) on the actual J** for G with root datum ≅ the simply connected one of Dynkin type t | **proved**, with caveats: X*(S) defined as X*(T_J)/⟨χ_i⟩; S ≅ T_{G_ad} as Q ≅ X*(S); coroot primitivity stated for images of G's coroots; Δ open; no example of such G formalized | `lemma11_1_actual(_D4/_E6/_E7)` (`Lemma11_1ActualAssembly.lean`) |
+| **11.1 (1)–(3) on the actual J** for G with root datum ≅ the simply connected one of Dynkin type t | **proved**, with caveats: X*(S) defined as X*(T_J)/⟨χ_i⟩; S ≅ T_{G_ad} as Q ≅ X*(S); coroot primitivity stated for images of G's coroots; Δ open | `lemma11_1_actual(_D4/_E6/_E7)` (`Lemma11_1ActualAssembly.lean`) |
+| **Non-vacuity**: SL_{r+1} with diagonal torus satisfies `PinnedSimplyConnectedOfType` (type A_r, any field) | **proved** (J ≅ GL_{r+1} not formalized) | `SLExample.lemma11_1_actual_SL(2)` (`Lemma11_1ExampleSL.lean`) |
 | **11.1 (4)**: Ĵ_der simply connected | **proved in root-datum form** for every absolute root datum of the actual J (not yet stated for the group `DualGroup D`) | `lemma11_1_part4_dual_simplyConnected` |
 | 11.1 (4): Ĵ → Ĝ surjective, kernel central torus A, X*(A) = X_*(J/G), dim A = #m | **lattice model only** (`lemma11_1_part4_rootDatum`); group level **open** | |
 
@@ -69,9 +70,9 @@ does not use it.
   publication or author acceptance is made.
 * **What the audit checks.** `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`
   re-elaborates and kernel-checks the declarations of the audited file and prints the
-  transitive axioms of the 296 listed declarations. Proofs in imported `.olean` files
+  transitive axioms of the 303 listed declarations. Proofs in imported `.olean` files
   (Mathlib, TauCeti, the overlay's own modules) are not re-checked by this command. The
-  full dependency closure of the 296 declarations was additionally re-checked with
+  full dependency closure of the 303 declarations was additionally re-checked with
   `leanchecker` ([replay-20261231-final](replay-20261231-final/README.md)).
 * **`audit.py`** rejects error lines, `sorry`, any axiom outside the allowlist in any printed
   axiom list, and any listed declaration without an audit row. It also fails if a

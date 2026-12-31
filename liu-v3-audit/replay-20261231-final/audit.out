@@ -52,6 +52,12 @@ LiuV3.Lemma11_1Lattice.zeta_E7: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.zeta_eq_zero_iff: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.zeta_eq_zero_iff_rhoPairing: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.zeta_eq_zero_or_one: Classical.choice, Quot.sound, propext
+LiuV3.SLExample.lemma11_1_actual_SL: Classical.choice, Quot.sound, propext
+LiuV3.SLExample.lemma11_1_actual_SL2: Classical.choice, Quot.sound, propext
+LiuV3.SLExample.nonempty_pinnedSimplyConnectedOfType_SL: Classical.choice, Quot.sound, propext
+LiuV3.SLExample.pinnedSimplyConnectedOfType_SL: Classical.choice, Quot.sound, propext
+LiuV3.SLExample.reductive_SL: Classical.choice, Quot.sound, propext
+LiuV3.SLExample.sup_eq_top_A: Classical.choice, Quot.sound, propext
 LiuV3.SplitGaFiltered.exists_compactOpenSubgroup_rational_cover: Classical.choice, Quot.sound, propext
 LiuV3.SplitGaFiltered.hasAdelicCompactCover: Classical.choice, Quot.sound, propext
 LiuV3.SplitGaFiltered.hasTrivialDescentCocycles: Classical.choice, Quot.sound, propext
@@ -134,6 +140,7 @@ LiuV3.compactOpenMean_eq_integral_comp_surjective: Classical.choice, Quot.sound,
 LiuV3.continuous_adeleCoordinate: Classical.choice, Quot.sound, propext
 LiuV3.continuous_sectionPoints: Classical.choice, Quot.sound, propext
 LiuV3.corootPoints_mem: Classical.choice, Quot.sound, propext
+LiuV3.coroot_eq_of_root_eq: Classical.choice, Quot.sound, propext
 LiuV3.coroots_detect_of_semisimple: Classical.choice, Quot.sound, propext
 LiuV3.denseRange_repartitionToAdele: Classical.choice, Quot.sound, propext
 LiuV3.derivedDefiningIdeal_eq_bot_of_semisimple: Classical.choice, Quot.sound, propext
@@ -294,5 +301,5 @@ LiuV3.weightedMean_mul: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_rational_normalizer: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_right_invariant: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_stages: Classical.choice, Quot.sound, propext
-PASS: 296 listed declarations, standard axioms only.
+PASS: 303 listed declarations, standard axioms only.
 Intermediate proof audit ONLY. This does not certify Lemmas 8.1 or 11.1.

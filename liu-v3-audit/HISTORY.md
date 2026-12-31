@@ -378,3 +378,10 @@ Note: `Lemma11_1Rank.lean` (round 2) proves the same rank statement by a lattice
   root-datum form; the lattice-model part of (4).
 * Referees: sound, with caveats (character-level S and G_ad; coroots of J as images; Δ; dual group
   statements at root-datum level), recorded in README.md.
+
+## 2026-12-31: round 4 (part 1)
+
+* `Lemma11_1ExampleSL.lean`: non-vacuity. SL_{r+1} with its diagonal torus satisfies
+  `PinnedSimplyConnectedOfType` for type A_r over every field (coroots derived by a uniqueness lemma,
+  `coroot_eq_of_root_eq`); ϖ_1 generates X/Q; `lemma11_1_actual_SL2` has no remaining hypotheses.
+  Referee: FAITHFUL.

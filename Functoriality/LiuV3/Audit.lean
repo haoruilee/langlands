@@ -26,6 +26,7 @@ import Functoriality.LiuV3.Lemma11_1DualGroup
 import Functoriality.LiuV3.Lemma11_1DualGroupJ
 import Functoriality.LiuV3.ActualTorusRank
 import Functoriality.LiuV3.ActualRootLatticeBridge
+import Functoriality.LiuV3.Lemma11_1ExampleSL
 
 -- Reader-facing restatements (Statements.lean).
 #print axioms LiuV3.Statements.lemma8_1
@@ -366,7 +367,13 @@ import Functoriality.LiuV3.ActualRootLatticeBridge
 #print axioms LiuV3.Lemma11_1Lattice.lemma11_1_part4_rootDatum
 #print axioms LiuV3.isTorsionFree_quotient_corootSpan_dual_actual
 #print axioms LiuV3.absoluteRootDataOfSplit
-#print axioms LiuV3.absoluteRootDataOfSplit
 #print axioms LiuV3.absoluteRootDataG
 #print axioms LiuV3.absoluteRootDataJ
 #print axioms LiuV3.lemma11_1_part4_dual_simplyConnected
+#print axioms LiuV3.coroot_eq_of_root_eq
+#print axioms LiuV3.SLExample.reductive_SL
+#print axioms LiuV3.SLExample.pinnedSimplyConnectedOfType_SL
+#print axioms LiuV3.SLExample.nonempty_pinnedSimplyConnectedOfType_SL
+#print axioms LiuV3.SLExample.sup_eq_top_A
+#print axioms LiuV3.SLExample.lemma11_1_actual_SL
+#print axioms LiuV3.SLExample.lemma11_1_actual_SL2

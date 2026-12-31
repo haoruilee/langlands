@@ -375,7 +375,12 @@ with `2κ = 2ρ∨ + ζ` and `κ = ρ∨ ⇔ ρ∨ ∈ X_*(T_G)`.
 Caveats: `X^*(S)` is defined as `X^*(T_J)/⟨χ_i⟩` (S is not built as a subgroup scheme), and
 "S ≅ maximal torus of G_ad" is the character statement `Q ≅ X^*(S)`. "The coroots of J are the
 images of the coroots of G" is not yet proved, so primitivity is stated for those images. Δ is not
-yet formalized. No example of a G satisfying the hypothesis is formalized yet.
+yet formalized.
+
+Non-vacuity (`Lemma11_1ExampleSL.lean`): `SL_{r+1}` with its diagonal torus satisfies
+`PinnedSimplyConnectedOfType` for type `A_r` over every field (`pinnedSimplyConnectedOfType_SL`),
+`ϖ_1` generates `X/Q` (`sup_eq_top_A`), and `lemma11_1_actual_SL` / `lemma11_1_actual_SL2`
+apply the theorem with no remaining hypotheses (`J ≅ GL_{r+1}` itself is not formalized).
 
 ## Lemma 11.1(4) (p. 147)
 
