@@ -15,6 +15,10 @@ f87adee, Lean v4.38.0-rc2, Mathlib 3b556f8, TauCeti cfcbe3f) after
 
 The only source difference from the replayed tree is a docstring in
 `SchemeRootExchange.lean` (same line count). Imported Mathlib/TauCeti `.olean`
-files came from the upstream caches; this replay does not re-check them.
+files came from the upstream caches. Additionally, the full dependency closure of
+the 175 declarations was exported with `leanexport` and re-checked by
+`leanchecker --from-export`: "Lean default kernel accepts the solution", exit 0
+(`leanchecker.out`); the export contains exactly the axioms propext,
+Classical.choice and Quot.sound.
 This is an axiom audit only; it does not certify that the Lean statements
 match the paper (see the semantic notes in ../README.md).
