@@ -47,6 +47,8 @@ import Functoriality.LiuV3.CentralGraphCenter
 import Functoriality.LiuV3.CentralGraphDerived
 import Functoriality.LiuV3.CentralGraphTorus
 import Functoriality.LiuV3.CentralGraphTorusExact
+import Functoriality.LiuV3.CentralGraphTorusMaximal
+import Functoriality.LiuV3.ActualTorusCharacters
 
 #print axioms LiuV3.graphCharacterRestriction_surjective
 #print axioms LiuV3.enlargementCharacters_eq_ker
@@ -266,3 +268,17 @@ import Functoriality.LiuV3.CentralGraphTorusExact
 #print axioms LiuV3.restrictedCentralGraphMap_surjective
 #print axioms LiuV3.restrictedCentralGraphIdeal
 #print axioms LiuV3.centralEnlargementTorus_exact
+
+#print axioms LiuV3.productTorusCoordinateMap_points
+#print axioms LiuV3.originalTorusPoint_image
+#print axioms LiuV3.centralizerImage_point_in_productTorus
+#print axioms LiuV3.centralEnlargementTorus_selfCentralizing
+
+#print axioms LiuV3.actualCenterTorusRestriction_comp
+#print axioms LiuV3.actualGraphCharacterRestriction_surjective
+#print axioms LiuV3.actualTorusGraph_characterMap
+#print axioms LiuV3.actualAnnihilator_exact
+#print axioms LiuV3.quotientIsoOfSameKernel
+#print axioms LiuV3.quotientIsoOfSameKernel_hom_comp
+#print axioms LiuV3.actualEnlargementTorusCharacterIso
+#print axioms LiuV3.actualEnlargementTorusCharacterIso_comp

@@ -103,3 +103,5 @@ The helper was tested end to end in a fresh pinned checkout on 2026-12-31
 (see `replay-20261231/README.md`). It may need approximately 20 GB of workspace storage.
 
 See [CHECKPOINT09.md](CHECKPOINT09.md) for the restricted graph exactness of the actual split torus image (180 audited declarations). The independent full dependency replay recorded in replay-20261231 covers the previous 175.
+
+See [CHECKPOINT10.md](CHECKPOINT10.md) for the actual torus character lattice and scheme-theoretic self-centralizer (192 audited declarations).

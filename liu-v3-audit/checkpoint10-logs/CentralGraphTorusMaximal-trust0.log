@@ -1,0 +1,43 @@
+Functoriality/LiuV3/CentralGraphTorusMaximal.lean:38:0: warning: automatically included section variable(s) unused in theorem `LiuV3.productTorusCoordinateMap_points`:
+  [Algebra.FiniteType k ↑T]
+  [Coalgebra.IsCocomm k ↑T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType k ↑T] [Coalgebra.IsCocomm k ↑T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/CentralGraphTorusMaximal.lean:43:15: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [productTorusCoordinateMap, _root_.CommHopfAlgCat.hom_ofHom, ← MonoidHom.comp_apply,
+    ← BialgHom.mapDomain_comp, TauCeti.Bialgebra.TensorProduct.map_comp_includeLeft]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Functoriality/LiuV3/CentralGraphTorusMaximal.lean:45:15: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [productTorusCoordinateMap, _root_.CommHopfAlgCat.hom_ofHom, ← MonoidHom.comp_apply,
+    ← BialgHom.mapDomain_comp, TauCeti.Bialgebra.TensorProduct.map_comp_includeRight, BialgHom.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Functoriality/LiuV3/CentralGraphTorusMaximal.lean:128:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/CentralGraphTorusMaximal.lean:129:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'LiuV3.productTorusCoordinateMap_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.originalTorusPoint_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralizerImage_point_in_productTorus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargementTorus_selfCentralizing' depends on axioms: [propext, Classical.choice, Quot.sound]

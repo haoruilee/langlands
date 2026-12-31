@@ -1,0 +1,14 @@
+Functoriality/LiuV3/ActualTorusCharacters.lean:77:0: warning: automatically included section variable(s) unused in theorem `LiuV3.actualTorusGraph_characterMap`:
+  [Algebra.FiniteType k (MonoidAlgebra k M)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType k (MonoidAlgebra k M)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'LiuV3.actualCenterTorusRestriction_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.actualGraphCharacterRestriction_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.actualTorusGraph_characterMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.actualAnnihilator_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.quotientIsoOfSameKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.quotientIsoOfSameKernel_hom_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.actualEnlargementTorusCharacterIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.actualEnlargementTorusCharacterIso_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
