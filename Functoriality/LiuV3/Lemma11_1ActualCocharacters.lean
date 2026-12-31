@@ -22,7 +22,7 @@ characters), with `X^*(T_J)` the actual character group of `Lemma11_1Actual.lean
 * A cocharacter of `S = ⋂ ker χ_j` is a cocharacter of `T_J` killing every `χ_j`.
 * `actualTwoRhoCheck e = 2ϱ^∨`, the sum of the positive coroots of `G` for the pinned base
   (`actualTwoRhoCheck_eq_sum`); `ζ` is `Lemma11_1Lattice.zeta` (`zeta_eq_zero_iff_rhoPairing`).
-The action of `Δ` is omitted. -/
+`Δ` is in `Lemma11_1Delta*.lean`. -/
 namespace LiuV3
 open CategoryTheory TauCeti Lemma11_1Lattice
 universe u

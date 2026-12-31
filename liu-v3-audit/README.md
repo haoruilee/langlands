@@ -4,8 +4,8 @@ Target: Jihao Liu, [liuxiv:2612.0205v3](https://jihaoliu.org/abs/2612.0205v3/), 
 (p. 93) and Lemma 11.1 (pp. 146–148); version 3, 531 pages. The paper is not
 redistributed here. This is a source overlay onto
 [Deicyde/Langlands](https://github.com/Deicyde/Langlands), not a formalization of the
-whole paper. **Read [`Functoriality/LiuV3/Statements.lean`](../Functoriality/LiuV3/Statements.lean)
-first.** It quotes the paper and restates every final result with its hypotheses explained.
+whole paper. **Read [`Functoriality/LiuV3/Lemma11_1Main.lean`](../Functoriality/LiuV3/Lemma11_1Main.lean)
+and [`Functoriality/LiuV3/Statements.lean`](../Functoriality/LiuV3/Statements.lean) first.** It quotes the paper and restates every final result with its hypotheses explained.
 The history of the development is in [HISTORY.md](HISTORY.md).
 
 ## Status per paper item
@@ -15,25 +15,21 @@ The history of the development is in [HISTORY.md](HISTORY.md).
 | **8.1** (root exchange), full statement | **proved**; independent semantic review and author acceptance pending | `lemma8_1_canonical_preimages` = `Statements.lemma8_1` |
 | 8.1: N_X, N_Y are the preimages of X, Y | proved (constructed, not assumed; inverse image on all algebra-valued points) | `preimage_exact`, `preimage_points` |
 | 8.1: the measures du on [N_X], [N_Y] | proved to exist uniquely | `existsUnique_vectorExtension_adelicQuotientProbability` |
-| **11.1 (1)** on the paper's data (T = G_m^m, z ↦ (z, (ϖ_i(z)⁻¹))): J reductive and **split** (the image of T_G × G_m^m is a split **maximal** torus of rank r + m), G ⊂ J and G_m^m ⊂ J closed, center = G_m^m with Z(G) ∋ z ↦ (ϖ_i(z)), derived group = G; any characteristic | **proved**, with hypotheses G semisimple with a split maximal torus (implied by the paper's split simple simply connected G) | `lemma11_1_part1_of_semisimple` (`Lemma11_1Perfect.lean`) |
-| D(G) = G for every semisimple G with a split maximal torus, every characteristic (removes the perfectness hypothesis) | **proved** | `derivedDefiningIdeal_eq_bot_of_semisimple` |
-| 11.1 (1): the torus image S is self-centralizing, C_J(S) = S as subgroup schemes | proved (checkpoint 10, generic) | `centralEnlargementTorus_selfCentralizing` |
-| 11.1 (1): any coroot is primitive in X_*(T_J) | **proved in the lattice model** (all coroots, via Weyl conjugacy to simple coroots and the free cokernel); transport to the group scheme J **open** | `isPrimitive_cocharOfG_coroot` (`Lemma11_1LatticePrimitive.lean`) |
-| 11.1 (1), generic building blocks (arbitrary G, T, χ : Z(G) → T) | proved | `centralEnlargement_{reductive,centerIso,derivedIso,graph_relation}`, `centralEnlargementTorus_splitMaximal` |
-| **11.1 (2)**: simple roots and χ_i = (ϖ_i − n_i α_i, ε_i) form a basis of X*(T_J), permuted by Δ; T_J = S × G_m^m compatibly with Δ; S ≅ maximal torus of G_ad | **proved in the lattice model** (any Dynkin type, simply connected root datum; X*(S) := X*(T_J)/⟨χ_i⟩) | `Lemma11_1Lattice.lean`: `characterBasis`, `deltaAct_characterBasis`, `restrictionEquiv_deltaOn`, `adjointEquiv` |
-| **11.1 (3)**: unique Δ-fixed κ, 2κ = 2ρ∨ + ζ, κ = ρ∨ ⇔ ρ∨ ∈ X_*(T_G); D4 n_i = 3, E6 n_i = 8, E7 n_i = 14 and ζ = inclusion of the center; ρ∨ ∈ X_*(T_G) in types D4, E6, E8, F4, G2 | **proved in the lattice model** | `existsUnique_kappa`, `kappa_deltaOn`, `two_smul_kappa`, `two_smul_kappa_eq_iff`; `Lemma11_1LatticeCases.lean` |
-| **11.1 (4)**: X*(A) = X_*(J/G), dim A = #m | **lattice part proved** | `cokerEquiv`, `free_coker`, `finrank_coker` (`Lemma11_1LatticeDual.lean`) |
-| Bridge, root lattice: the root lattice of the actual center is the root span of the actual root datum `SplitMaximalTorus.rootDatum`, transported along root-datum isomorphisms | proved (checkpoint 12) | `actualRootLattice_toAddSubgroup_eq_rootSpan`, `actualRootLattice_mem_iff_of_rootDatumEquiv` |
-| Bridge: the lattice model equals the character lattice of the actual T_J ⊂ J | **partial** (checkpoint 10): O(S) ≅ k[ker ρ] with ρ(x, m) = q(x) q(W(m))⁻¹ for the actual torus image S, i.e. X*(S) is the kernel lattice used by the lattice model; identifying X*(T_G), W and Q with the Dynkin-type weight lattice, fundamental weights and root lattice is **open** | `actualEnlargementTorusCharacterIso(_comp)` |
-
-| **11.1 (1)–(3) on the actual J** for G with root datum ≅ the simply connected one of Dynkin type t | **proved**: characters (`lemma11_1_actual`); S as a closed subgroup scheme, T_J ≅ S × G_m^m, S ≅ T_ad, T_ad split maximal in G_ad, J/Z(J) ≅ G_ad (`lemma11_1_torusS_actual`); roots/coroots of J = images of G's, `(rootDatum J).Equiv rootDatumJ`, coroots of J primitive (`Lemma11_1RootsJ*.lean`). Δ: root-datum level (`Lemma11_1Delta*.lean`), no action on the group schemes | `Lemma11_1ActualAssembly.lean`, `Lemma11_1TorusSAssembly.lean`, `Lemma11_1RootsJCorootActual.lean` |
-| **Non-vacuity**: SL_{r+1} with diagonal torus satisfies `PinnedSimplyConnectedOfType` (type A_r, any field) | **proved** (J ≅ GL_{r+1} not formalized) | `SLExample.lemma11_1_actual_SL(2)` (`Lemma11_1ExampleSL.lean`) |
+| **11.1, complete** (1)–(4) for the actual J, G split simple simply connected of type t | **proved** | `lemma11_1` (`Lemma11_1Main.lean`) |
+| 11.1, Δ-clauses | **proved**: root data (`lemma11_1_delta`); action of Δ on J induced from an action on G compatible with T_G, with G ⊂ J, G_m^m ⊂ J, T_J, S, T_J ≅ S × G_m^m equivariant (`lemma11_1_delta_group`) | `Lemma11_1Delta*.lean` |
+| 11.1, type-specific remarks: κ = ρ∨ in D4, E6, E8, F4, G2; n_i = 3, 8, 14 for D4, E6, E7; ζ = 1 in E7; the paper's m generate and are Δ-stable | **proved** for the actual G | `lemma11_1_types` |
+| **11.1 (1)**, generic (any semisimple G with split maximal torus, any T, χ : Z(G) → T, any characteristic): J split reductive of rank r + m, G ⊂ J and T ⊂ J closed, center, derived group | **proved** | `lemma11_1_part1_of_semisimple`, `derivedDefiningIdeal_eq_bot_of_semisimple`, `centralEnlargementTorus_splitMaximal` |
+| 11.1 (1): roots and coroots of J are the images of G's; any coroot of J is primitive | **proved** | `nontrivialAdjointWeights_liuSigma`, `coroot_liuJ_eq`, `liuRootDatumEquivJ`, `isPrimitive_coroot_liuJ` (`Lemma11_1RootsJ*.lean`) |
+| **11.1 (2)**: basis of X*(T_J); S = ⋂ ker χ_i a closed subgroup scheme; T_J ≅ S × G_m^m; S ≅ G_m^rank; S ≅ T_ad, a split maximal torus of G_ad; J/Z(J) ≅ G_ad | **proved** | `lemma11_1_actual`, `lemma11_1_torusS_actual` (`Lemma11_1ActualAssembly.lean`, `Lemma11_1TorusS*.lean`) |
+| **11.1 (3)**: unique κ, 2κ = 2ρ∨ + ζ, κ = ρ∨ ⇔ ρ∨ ∈ X_*(T_G) | **proved** (actual and lattice model) | `Lemma11_1Actual.kappa_*`, `existsUnique_kappa`, `two_smul_kappa` |
+| Lattice model of (2)–(4) (any Dynkin type) | proved; identified with the actual J by `liuRootDatumEquivJ` | `Lemma11_1Lattice*.lean`, `Lemma11_1DualGroup.lean` |
+| **Non-vacuity**: SL_{r+1} with diagonal torus satisfies the hypotheses (type A_r, any field); `lemma11_1` instantiated for SL_2 | **proved** (J ≅ GL_{r+1} not formalized) | `Lemma11_1ExampleSL.lean`, example in `Lemma11_1Main.lean` |
 | **11.1 (4)** (all of it) | **proved** for the actual J: Ĵ_der simply connected, Ĵ → Ĝ surjective, kernel a central torus A with X*(A) = X_*(J/G), dim A = #m | `lemma11_1_part4` (`Lemma11_1DualGroupAssembly.lean`) |
 
 "Lattice model" means the statements are about X*(T_G) = ℤ^rank (fundamental-weight
 coordinates of the simply connected root datum of a Dynkin type) and
-X*(T_J) = {(μ, e) : μ − Σ e_k ϖ_k ∈ Q}; they are not yet connected to the group scheme J of
-`lemma11_1_part1`. The relation of `IsSimpleAlgebraicGroup` (used only by the generic derived-group building
+X*(T_J) = {(μ, e) : μ − Σ e_k ϖ_k ∈ Q}; `liuRootDatumEquivJ` identifies it with the actual root
+datum of the group scheme J. The relation of `IsSimpleAlgebraicGroup` (used only by the generic derived-group building
 block) to the paper's split simple simply connected G is not formalized; the assembled theorem
 does not use it.
 
@@ -68,9 +64,9 @@ does not use it.
   publication or author acceptance is made.
 * **What the audit checks.** `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`
   re-elaborates and kernel-checks the declarations of the audited file and prints the
-  transitive axioms of the 514 listed declarations. Proofs in imported `.olean` files
+  transitive axioms of the 551 listed declarations. Proofs in imported `.olean` files
   (Mathlib, TauCeti, the overlay's own modules) are not re-checked by this command. The
-  full dependency closure of the 514 declarations was additionally re-checked with
+  full dependency closure of the 551 declarations was additionally re-checked with
   `leanchecker` ([replay-20261231-final](replay-20261231-final/README.md)).
 * **`audit.py`** rejects error lines, `sorry`, any axiom outside the allowlist in any printed
   axiom list, and any listed declaration without an audit row. It also fails if a

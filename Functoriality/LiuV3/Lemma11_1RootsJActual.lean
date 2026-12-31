@@ -12,7 +12,9 @@ hypothesis (the setting of `lemma11_1_actual`), `J` is reductive with a split ma
 rank `r + m` cut out by `T_J` (`Lemma11_1Part1`), and the roots of the actual root datum
 `rootDatum hJ S` of `J` are exactly the characters whose pullback to `T_G × G_m^m` is `(α, 0)`, `α` a
 root of `G`; the images of the simple roots of `G` satisfy the root conditions of a base of `J`
-(`liuRootBase`; the coroot conditions are not yet formalized). -/
+(`liuRootBase`). The coroots of `J` are those of `G` (`toLinearMap_coroot_liuJ`,
+`Lemma11_1RootsJCorootEq.lean`), and are primitive (`isPrimitive_coroot_liuJ`,
+`Lemma11_1RootsJCorootActual.lean`). -/
 namespace LiuV3
 open CategoryTheory TauCeti Derivation Lemma11_1Lattice
 universe u

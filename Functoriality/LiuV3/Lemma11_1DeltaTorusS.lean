@@ -13,8 +13,9 @@ induces an automorphism of the group scheme `T_J`: on `O(T_J) ≅ k[X^*(T_J)]` i
 automorphism `liuDeltaTJ` with `liuDeltaTJ χ = δ χ` on characters (`liuDeltaTJ_val`). It sends the
 generators `χ_j − 1` of the ideal of `S = ⋂_j ker χ_j` (`liuSIdeal_toIdeal`) to the generators
 `χ_{τ j} − 1`, so it maps the ideal of `S` onto itself (`map_liuSIdeal_liuDeltaTJ`): **`Δ` preserves
-`S`**. Only the torus `T_J` is acted on; the action of `Δ` on `J` itself is not constructed (see
-`Lemma11_1DeltaActual.lean`). -/
+`S`**. The action of `Δ` on `J` itself, from an action on `G` compatible with `T_G`, is
+constructed in `Lemma11_1DeltaGroup.lean` (`liuDeltaJ`, `liuDeltaJAut`); it restricts to
+`liuDeltaTJ` on `T_J` (`liuDeltaJ_comp_torusInclusion`). -/
 namespace LiuV3
 open CategoryTheory TauCeti Lemma11_1Lattice
 universe u

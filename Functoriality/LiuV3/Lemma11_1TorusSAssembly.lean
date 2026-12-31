@@ -20,8 +20,9 @@ is defined as `X^*(T_J)/⟨χ_j⟩`; `S ≅ T_{G_ad}` is stated as `Q ≅ X^*(S)
 the fields `S_ideal`, `simpleRoots`, `product`, `adjoint`, `adjoint_embedding`, `toGad`,
 `centerQuotient` and `maximal` are the group-scheme statements.
 
-**Gaps (not formalized).**
-* `Δ` (and the `Δ`-compatibility of `T_J = S × G_m^m`) is omitted, as in `Lemma11_1Actual`.
+**`Δ`.** The `Δ`-compatibility of `T_J = S × G_m^m`, including the `Δ`-stability of the ideal of
+`S`, is in `Lemma11_1DeltaActual.lean` and `Lemma11_1DeltaTorusS.lean` (`lemma11_1_delta` in
+`Lemma11_1Main.lean`).
 
 Maximality of `T_ad` (`maximal`) is in Tau Ceti's sense (`SplitMaximalTorus`, maximal in geometric
 fibres), the notion used throughout. -/

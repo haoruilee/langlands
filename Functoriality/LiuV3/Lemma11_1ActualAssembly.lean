@@ -22,8 +22,10 @@ import Functoriality.LiuV3.Lemma11_1ActualCocharacters
   restrictions of the `ϖ_{ν i}` generate `X^*(Z(G)) = X^*(T_G)/Q`); it is equivalent to
   `Q ⊔ ⟨ϖ_{ν i}⟩ = X^*(T_G)` in the coordinates of type `t` (`liuGenerates_iff`). The case
   `Z(G) = 1` is `m = 0`, where `hgen` says `Q = X^*(T_G)` and `J = G × G_m^0 = G`.
-* Dropped: `Δ` (and with it `Δ`-stability of `m`, the `A_{2n}` exclusion, and the `Δ`-equivariance
-  clauses of (2) and (3)); the root groups of the pinning (unused in (1)–(3)).
+* Not in this file: `Δ` (with `Δ`-stability of `m` and the `Δ`-equivariance clauses of (2) and
+  (3)), which is in `Lemma11_1DeltaLattice.lean`, `Lemma11_1DeltaActual.lean`,
+  `Lemma11_1DeltaTorusS.lean` (root-datum and torus level; `lemma11_1_delta` in
+  `Lemma11_1Main.lean`); the root groups of the pinning (unused in (1)–(3)).
 
 **Conclusions** (`Lemma11_1Actual`). `X^*(T_J)` is the group of group-like elements of `O(T_J)`,
 `T_J` the image of `T_G × G_m^m` (a split maximal torus of `J`), and `X_*(T_J)` its dual.
@@ -47,7 +49,8 @@ structure Lemma11_1Actual : Prop where
   `z ↦ (ϖ_i(z))_i`; `T_J` a split maximal torus of rank `r + m`. -/
   part1 : Lemma11_1Part1 G U hred (selectedWeights e ν)
   /-- (1): every coroot of `G`, pushed into `X_*(T_J)`, is primitive (identification with the
-  coroots of the actual root datum of `J` not yet formalized). -/
+  coroots of the actual root datum of `J` and their primitivity: `isPrimitive_coroot_liuJ`,
+  `Lemma11_1RootsJCorootActual.lean`, field `corootsJ` of `Lemma11_1Main.lean`). -/
   coroot_primitive : ∀ α, IsPrimitive (liuCocharOfG G U hred (selectedWeights e ν)
     ((Functoriality.SplitMaximalTorus.rootDatum hred U).coroot α))
   /-- The `ϖ_j` (`selectedWeights`) are the fundamental weights of the actual `G`:

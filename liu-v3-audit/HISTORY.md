@@ -415,3 +415,13 @@ Note: `Lemma11_1Rank.lean` (round 2) proves the same rank statement by a lattice
 * `Lemma11_1Delta*.lean`: Δ at root-datum level: faithful action on J's actual root datum, permuting
   simple roots and χ_j, compatible with T_J = S × G_m^m, κ fixed, S preserved. Referee:
   FAITHFUL-WITH-CAVEATS (fixed). Not formalized: Δ acting on the group schemes.
+
+## 2027-01-01: round 5 (completion)
+
+* `Lemma11_1Main.lean`: `lemma11_1` bundles all of Lemma 11.1(1)–(4) for the actual J under the paper's
+  hypotheses only; `lemma11_1_delta`, `lemma11_1_types`; SL_2 instance. Two independent final
+  referees: FAITHFUL-WITH-CAVEATS (statement) and SOUND-WITH-CAVEATS (soundness, non-vacuity, SL_2
+  spot checks); caveats (naming, stale docstrings, type remarks on the actual G) fixed.
+* `Lemma11_1DeltaGroup*.lean`: Δ at group level: from an action of Δ on G compatible with T_G, the
+  induced action on J with G ⊂ J, G_m^m ⊂ J, T_J, S and T_J ≅ S × G_m^m equivariant, inducing the
+  root-datum action. Referee: FAITHFUL-WITH-CAVEATS (fixed).

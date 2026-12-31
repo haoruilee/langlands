@@ -6,23 +6,29 @@ pinned Apache-2.0 [Deicyde/Langlands](https://github.com/Deicyde/Langlands) infr
 Two files, `CenterCharacters.lean` and `RationalFourierHaar.lean`, are adapted from
 Deicyde/Langlands and marked as such in their headers.
 
-**Start with [`Functoriality/LiuV3/Statements.lean`](Functoriality/LiuV3/Statements.lean).**
-It quotes the paper and restates each final result, with every Lean hypothesis matched to the paper.
+**Start with [`Functoriality/LiuV3/Lemma11_1Main.lean`](Functoriality/LiuV3/Lemma11_1Main.lean)**
+(one structure and one theorem for all of Lemma 11.1, with each field quoting the paper) and
+[`Functoriality/LiuV3/Statements.lean`](Functoriality/LiuV3/Statements.lean) (a guided tour of every
+final result, with each Lean hypothesis matched to the paper).
 
 | Paper item | Status |
 |---|---|
 | Lemma 8.1 (p. 93), full statement | **proved**: `LiuV3.lemma8_1_canonical_preimages`. The preimages N_X, N_Y are constructed from the quotient map, not assumed |
-| Lemma 11.1(1) (p. 147): J split reductive, G ⊂ J, center G_m^m with z ↦ (ϖ_i(z)), derived group G | **proved** on the paper's data T = G_m^m and the graph of (11.1): `LiuV3.lemma11_1_part1_of_semisimple`, for every semisimple G with a split maximal torus (the paper's G is one), in every characteristic. T_J has rank r + m. Coroot primitivity is proved in the lattice model (`isPrimitive_cocharOfG_coroot`); transporting it to J is **open** |
-| Lemma 11.1(1)–(3) on the actual J, G of Dynkin type t (split simple simply connected via its root datum) | **proved**: `LiuV3.lemma11_1_actual` (characters), `lemma11_1_torusS_actual` (S ⊂ T_J a subgroup scheme, T_J ≅ S × G_m^m, S ≅ T_ad maximal in G_ad, J/Z(J) ≅ G_ad), roots and coroots of J identified (`liuRootDatumEquivJ`), every coroot of J primitive; Δ at root-datum level (`liuDeltaAutHom`), not as an action on the group schemes |
-| Non-vacuity: SL_{r+1} (type A_r, every field) satisfies the hypothesis of `lemma11_1_actual` | **proved**: `LiuV3.SLExample.lemma11_1_actual_SL(2)` (`Lemma11_1ExampleSL.lean`); J ≅ GL_{r+1} not formalized |
-| Lemma 11.1(4) | **proved** for the actual J (`LiuV3.lemma11_1_part4`): for all dual groups, Ĵ_der simply connected; a pinned Ĵ → Ĝ dual to G ⊂ J exists; it is surjective with central torus kernel A, X*(A) = X_*(J/G) canonically, dim A = #m (`k : Type` as upstream `DualGroup` requires) |
-| Lemma 11.1(2)–(3): basis of X*(T_J), T_J = S × G_m^m, κ with 2κ = 2ρ∨ + ζ, the D4/E6/E7 numbers | **proved in the lattice model** (every Dynkin type). Partial bridge: the character group of the actual torus of J is the same kernel lattice (`actualEnlargementTorusCharacterIso`); its identification with the Dynkin-type data is open |
+| Lemma 11.1(1)–(4) (pp. 146–148), all clauses, for the actual J = (G × G_m^m)/Z(G) | **proved**: `LiuV3.lemma11_1 e ν hgen`. Hypotheses: G split simple simply connected of Dynkin type t (via its root datum, `e`), and the ϖ_i generate X^*(Z(G)) (`hgen`). (1) J split reductive, center G_m^m, derived group G, the roots and coroots of J, every coroot primitive; (2) S = ⋂ ker χ_i as a subgroup scheme, T_J ≅ S × G_m^m, S ≅ G_m^rank, S ≅ T_ad maximal in G_ad, J/Z(J) ≅ G_ad; (3) κ with 2κ = 2ρ∨ + ζ; (4) for all dual groups, Ĵ_der simply connected, Ĵ → Ĝ surjective with central torus kernel A, X^*(A) = X_*(J/G), dim A = #m |
+| Lemma 11.1, Δ-clauses | **proved**: `lemma11_1_delta` (root data) and `lemma11_1_delta_group`: given Δ acting on G compatibly with T_G, the induced action on J makes G ⊂ J, G_m^m ⊂ J, T_J, S and T_J ≅ S × G_m^m equivariant |
+| Lemma 11.1, type-specific remarks (D4, E6, E7, E8, F4, G2) | **proved** for the actual G: `lemma11_1_types` |
+| Non-vacuity | **proved**: SL_{r+1} (type A_r, any field) satisfies the hypotheses; `lemma11_1` is instantiated for SL_2 (J ≅ GL_2 itself not formalized) |
+
+Generalizations and encodings (all disclosed in the docstrings): the field k is arbitrary but in
+`Type` (universe 0, needed by upstream `DualGroup`); the dual groups are over ℂ; ν may repeat nodes;
+the paper's "Δ = 1 in type A_{2n}" is not needed; X_*(J/G) is the dual of the characters of T_J
+trivial on T_G; the pinning of G is used only through its torus and base.
 
 Details, the trust model and the per-item Lean names are in
 [liu-v3-audit/README.md](liu-v3-audit/README.md). The development history is in
 [liu-v3-audit/HISTORY.md](liu-v3-audit/HISTORY.md).
 
-**Verification:** 514 declarations are listed in `Functoriality/LiuV3/Audit.lean`. In one
+**Verification:** 551 declarations are listed in `Functoriality/LiuV3/Audit.lean`. In one
 aggregate `lake env lean --trust=0` run, their transitive axioms are only `propext`,
 `Classical.choice` and `Quot.sound`
 ([log](liu-v3-audit/replay-20261231-final/axioms-aggregate.log),

@@ -26,7 +26,8 @@ given by `liuTJPullback a = prodCharacter x w` (`liuCharacterWeights`).
 *defined* as `X^*(T_J)/⟨χ_j⟩` (`liuChiSpan`), which is the character group of `⋂ ker χ_j` by the
 duality between diagonalizable groups and their character groups (not formalized here). Likewise
 "`S ≅` the maximal torus of `G_ad`" is stated as `Q ≅ X^*(S)`, `Q` being the character group of the
-maximal torus of `G_ad`; the adjoint group itself does not appear. The action of `Δ` is omitted. -/
+maximal torus of `G_ad`; the adjoint group itself does not appear. Both are done as group schemes in
+`Lemma11_1TorusSAssembly.lean`; `Δ` is in `Lemma11_1Delta*.lean`. -/
 namespace LiuV3
 open CategoryTheory TauCeti Lemma11_1Lattice
 universe u

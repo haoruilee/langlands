@@ -4,11 +4,11 @@ Pinned checkout from `prepare-upstream.sh` + `bootstrap-cache.sh` (Deicyde/Langl
 Lean v4.38.0-rc2, Mathlib 3b556f8, TauCeti cfcbe3f), current overlay.
 
 - `LAKE_ARTIFACT_CACHE=true lake build Functoriality.LiuV3.Audit`: `Build completed successfully`, exit 0.
-- `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`: exit 0, 514 rows (`axioms-aggregate.log`).
-- `python3 liu-v3-audit/audit.py axioms-aggregate.log`: PASS, 514 declarations (`audit.out`,
+- `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`: exit 0, 551 rows (`axioms-aggregate.log`).
+- `python3 liu-v3-audit/audit.py axioms-aggregate.log`: PASS, 551 declarations (`audit.out`,
   copied to `../axiom-audit.txt`).
 - Full dependency closure re-checked by the kernel: `leanexport Functoriality.LiuV3.Audit -- <the
-  514 names>` (140539 declarations, all 514 audited names present; the only axioms in the export
+  551 names>` (140666 declarations, all 551 audited names present; the only axioms in the export
   are `propext`, `Classical.choice`, `Quot.sound`), then `leanchecker --from-export`:
   "Lean default kernel accepts the solution", exit 0 (`leanchecker.out`).
 

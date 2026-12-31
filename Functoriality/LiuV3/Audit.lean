@@ -28,6 +28,8 @@ import Functoriality.LiuV3.Lemma11_1DualGroupSC
 import Functoriality.LiuV3.Lemma11_1DualGroupSurj
 import Functoriality.LiuV3.Lemma11_1DualGroupKernel
 import Functoriality.LiuV3.Lemma11_1DualGroupAssembly
+import Functoriality.LiuV3.Lemma11_1Main
+import Functoriality.LiuV3.Lemma11_1DeltaGroupAssembly
 import Functoriality.LiuV3.ActualTorusRank
 import Functoriality.LiuV3.ActualRootLatticeBridge
 import Functoriality.LiuV3.Lemma11_1ExampleSL
@@ -597,3 +599,40 @@ import Functoriality.LiuV3.Lemma11_1DeltaTorusS
 #print axioms LiuV3.PinnedHom.ringKrullDim_kernel_add_rank
 #print axioms LiuV3.PinnedHom.ringKrullDim_torusCoker
 #print axioms LiuV3.PinnedHom.kernelLeTorus_of_normalCentralOfDimEq
+#print axioms LiuV3.lemma11_1
+#print axioms LiuV3.lemma11_1_delta
+#print axioms LiuV3.lemma11_1_types
+#print axioms LiuV3.liuTorusPerm_mul
+#print axioms LiuV3.liuDeltaJAct_mul
+#print axioms LiuV3.liuDeltaJAct_one
+#print axioms LiuV3.liuDeltaJAut
+#print axioms LiuV3.liuDeltaJAut_hom
+#print axioms LiuV3.liuTJCharEquiv
+#print axioms LiuV3.liuSLatticeEquiv_liuTJCharEquiv
+#print axioms LiuV3.liuTJCharEquiv_liuDeltaX
+#print axioms LiuV3.lemma11_1_delta_group
+#print axioms LiuV3.productMap_comp_centralGraphMap
+#print axioms LiuV3.map_centralGraphIdeal_le
+#print axioms LiuV3.centralEnlargementMap
+#print axioms LiuV3.centralEnlargementMap_comp_projection
+#print axioms LiuV3.centralEnlargementMap_comp
+#print axioms LiuV3.centralEnlargementMapIso
+#print axioms LiuV3.centralEnlargementMap_comp_left
+#print axioms LiuV3.centralEnlargementMap_comp_right
+#print axioms LiuV3.centralEnlargementMap_comp_torusRestriction
+#print axioms LiuV3.Lemma11_1Lattice.comp_symm_mem_rootLattice
+#print axioms LiuV3.Lemma11_1Lattice.weightMap_comp_symm
+#print axioms LiuV3.liuWeightAut_mem
+#print axioms LiuV3.liuWeights_comp_liuPermChar
+#print axioms LiuV3.liuGraph_compat
+#print axioms LiuV3.liuDeltaTJ_comp_projection
+#print axioms LiuV3.liuDeltaTJ_comp_liuCenterRestriction
+#print axioms LiuV3.liuDeltaS
+#print axioms LiuV3.liuDeltaTJ_comp_liuTJProductIso
+#print axioms LiuV3.liuCenterAut_compat
+#print axioms LiuV3.liuDelta_map_centralGraphIdeal_le
+#print axioms LiuV3.liuDeltaJ
+#print axioms LiuV3.liuDeltaJ_comp_left
+#print axioms LiuV3.liuDeltaJ_comp_right
+#print axioms LiuV3.liuDeltaJ_comp_torusInclusion
+#print axioms LiuV3.liuDeltaJ_preserves_torus_and_S
