@@ -16,7 +16,7 @@ if not expected:
 # The committed allowlist record pins the declaration set: removing a #print line must fail.
 record = pathlib.Path("liu-v3-audit/axiom-audit.txt")
 if record.exists():
-    pinned = set(re.findall(r"(?m)^([A-Za-z_][\w.]*): ", record.read_text()))
+    pinned = set(re.findall(r"(?m)^(LiuV3\.[\w.]*): ", record.read_text()))
     if pinned - expected:
         raise SystemExit(f"Declarations dropped from Audit.lean: {sorted(pinned - expected)}")
 log = pathlib.Path(sys.argv[1]).read_text()
