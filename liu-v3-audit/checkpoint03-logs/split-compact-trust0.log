@@ -1,0 +1,4 @@
+'LiuV3.hasAdelicCompactCover_ga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.hasAdelicCompactCover_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.SplitGaFiltered.hasAdelicCompactCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.SplitGaFiltered.compactSpace_leftRationalQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'LiuV3.vectorProductLeft_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.vectorProductRight_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.lemma8_1_canonical_preimages' depends on axioms: [propext, Classical.choice, Quot.sound]

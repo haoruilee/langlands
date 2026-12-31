@@ -1,0 +1,48 @@
+Functoriality/LiuV3/QuotientMean.lean:32:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/QuotientMean.lean:58:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/QuotientMean.lean:73:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/QuotientMean.lean:87:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/QuotientMean.lean:88:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'LiuV3.compactOpenMean_eq_integral_comp_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.SplitGaFiltered.existsUnique_adelicQuotientProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuV3.SplitGaFiltered.compactOpenMean_eq_adelicQuotientIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuV3.splitGaFiltered_compactOpenMean_compactOpenMean' depends on axioms: [propext, Classical.choice, Quot.sound]

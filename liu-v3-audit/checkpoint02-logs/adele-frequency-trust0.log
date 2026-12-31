@@ -1,0 +1,44 @@
+Functoriality/LiuV3/AdeleRationalFrequency.lean:29:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/AdeleRationalFrequency.lean:33:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/AdeleRationalFrequency.lean:42:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/AdeleRationalFrequency.lean:66:0: warning: automatically included section variable(s) unused in theorem `LiuV3.exists_divisor_box_subset`:
+  [IsGlobalFunctionField k F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGlobalFunctionField k F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/AdeleRationalFrequency.lean:133:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'LiuV3.exists_nontrivial_constant_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.finiteRange_adele_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.isOpen_adele_character_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.exists_divisor_box_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.bounded_repartition_of_continuous_adele_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.adele_character_rational_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]

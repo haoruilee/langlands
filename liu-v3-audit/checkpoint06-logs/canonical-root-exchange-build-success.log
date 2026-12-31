@@ -1,0 +1,5 @@
+ℹ [10927/10928] Built Functoriality.LiuV3.CanonicalRootExchange (23s)
+info: Functoriality/LiuV3/CanonicalRootExchange.lean:100:0: 'LiuV3.vectorProductLeft_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CanonicalRootExchange.lean:101:0: 'LiuV3.vectorProductRight_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CanonicalRootExchange.lean:102:0: 'LiuV3.lemma8_1_canonical_preimages' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (10928 jobs).

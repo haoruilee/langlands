@@ -1,0 +1,34 @@
+Functoriality/LiuV3/WeightedMean.lean:32:0: warning: automatically included section variable(s) unused in theorem `LiuV3.weightedMean_integrand_periodic`:
+  [TopologicalSpace K]
+  [TopologicalSpace E]
+  [IsTopologicalGroup K]
+  [IsTopologicalGroup E]
+  [LocallyCompactSpace K]
+  [IsLocallyElliptic K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  K] [TopologicalSpace
+  E] [IsTopologicalGroup K] [IsTopologicalGroup E] [LocallyCompactSpace K] [IsLocallyElliptic K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/WeightedMean.lean:73:0: warning: automatically included section variable(s) unused in theorem `LiuV3.weightedMean_right_invariant`:
+  [TopologicalSpace E]
+  [IsTopologicalGroup E]
+  [IsLocallyElliptic K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace E] [IsTopologicalGroup E] [IsLocallyElliptic K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/WeightedMean.lean:84:0: warning: automatically included section variable(s) unused in theorem `LiuV3.weightedMean_rational_normalizer`:
+  [TopologicalSpace E]
+  [IsTopologicalGroup E]
+  [IsLocallyElliptic K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace E] [IsTopologicalGroup E] [IsLocallyElliptic K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'LiuV3.weightedMean_integrand_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.weightedMean_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.weightedMean_right_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.weightedMean_rational_normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.weightedMean_stages' depends on axioms: [propext, Classical.choice, Quot.sound]

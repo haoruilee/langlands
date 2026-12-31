@@ -1,0 +1,7 @@
+ℹ [7796/7797] Built Functoriality.LiuV3.CanonicalPreimage (21s)
+info: Functoriality/LiuV3/CanonicalPreimage.lean:79:0: 'LiuV3.preimageInclusion_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CanonicalPreimage.lean:80:0: 'LiuV3.preimageProjection_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CanonicalPreimage.lean:81:0: 'LiuV3.preimageKernel_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CanonicalPreimage.lean:82:0: 'LiuV3.preimage_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CanonicalPreimage.lean:83:0: 'LiuV3.preimage_finiteType' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7797 jobs).

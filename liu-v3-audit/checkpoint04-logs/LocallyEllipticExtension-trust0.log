@@ -1,0 +1,40 @@
+Functoriality/LiuV3/LocallyEllipticExtension.lean:30:8: warning: automatically included section variable(s) unused in theorem `_private.Functoriality.LiuV3.LocallyEllipticExtension.0.LiuV3.continuous_kerPart`:
+  [IsTopologicalGroup Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/LocallyEllipticExtension.lean:42:8: warning: automatically included section variable(s) unused in theorem `_private.Functoriality.LiuV3.LocallyEllipticExtension.0.LiuV3.continuous_sectionConj`:
+  [IsTopologicalGroup Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/LocallyEllipticExtension.lean:61:8: warning: automatically included section variable(s) unused in theorem `_private.Functoriality.LiuV3.LocallyEllipticExtension.0.LiuV3.conj_conj`:
+  [TopologicalSpace E]
+  [TopologicalSpace Q]
+  [IsTopologicalGroup E]
+  [IsTopologicalGroup Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace E] [TopologicalSpace Q] [IsTopologicalGroup E] [IsTopologicalGroup Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/LocallyEllipticExtension.lean:69:8: warning: automatically included section variable(s) unused in theorem `_private.Functoriality.LiuV3.LocallyEllipticExtension.0.LiuV3.kerPart_mul`:
+  [TopologicalSpace E]
+  [TopologicalSpace Q]
+  [IsTopologicalGroup E]
+  [IsTopologicalGroup Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace E] [TopologicalSpace Q] [IsTopologicalGroup E] [IsTopologicalGroup Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/LocallyEllipticExtension.lean:78:8: warning: automatically included section variable(s) unused in theorem `_private.Functoriality.LiuV3.LocallyEllipticExtension.0.LiuV3.kerPart_inv`:
+  [TopologicalSpace E]
+  [TopologicalSpace Q]
+  [IsTopologicalGroup E]
+  [IsTopologicalGroup Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace E] [TopologicalSpace Q] [IsTopologicalGroup E] [IsTopologicalGroup Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'LiuV3.isLocallyElliptic_of_section' depends on axioms: [propext, Classical.choice, Quot.sound]

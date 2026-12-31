@@ -1,0 +1,13 @@
+Functoriality/LiuV3/ActualRootExchange.lean:90:0: warning: automatically included section variable(s) unused in theorem `LiuV3.vectorQuotient_commutator_lifts`:
+  [Algebra.FiniteType F ↑N]
+  [Algebra.FiniteType F ↑K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType F ↑N] [Algebra.FiniteType F ↑K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'LiuV3.vectorProduct_points_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.pairingOnAdeles_rational_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.vectorQuotient_commutator_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.actualRootExchange_fixed_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.lemma8_1_preimage_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.lemma8_1_quotient_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]

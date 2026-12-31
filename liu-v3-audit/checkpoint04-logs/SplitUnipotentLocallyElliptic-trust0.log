@@ -1,0 +1,56 @@
+Functoriality/LiuV3/SplitUnipotentLocallyElliptic.lean:106:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/SplitUnipotentLocallyElliptic.lean:121:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/SplitUnipotentLocallyElliptic.lean:124:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/SplitUnipotentLocallyElliptic.lean:127:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/SplitUnipotentLocallyElliptic.lean:128:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/SplitUnipotentLocallyElliptic.lean:137:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'LiuV3.SplitGaFiltered.isLocallyElliptic_adelicPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.SplitGaFiltered.exists_compactOpenSubgroup_rational_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuV3.isLocallyElliptic_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.isLocallyElliptic_multiplicativeAdele' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.adelicKernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.isLocallyElliptic_schemeExtension' depends on axioms: [propext, Classical.choice, Quot.sound]

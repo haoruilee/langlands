@@ -1,0 +1,9 @@
+Functoriality/LiuV3/SplitUnipotentTopology.lean:24:0: warning: automatically included section variable(s) unused in theorem `LiuV3.continuous_sectionPoints`:
+  [IsTopologicalRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'LiuV3.continuous_sectionPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.quotientSectionPoints_homeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.exists_splitGaFiltered_points_homeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]

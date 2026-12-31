@@ -1,0 +1,3 @@
+'LiuV3.centerDefiningIdeal_eq_kerOfSurjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centerCoordinateIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.mkQuotient_comp_centerCoordinateIso_hom' depends on axioms: [propext, Classical.choice, Quot.sound]

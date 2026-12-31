@@ -1,0 +1,3 @@
+'LiuV3.vectorSchemePointsMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.vectorSchemePointsMulEquiv_mapValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.vectorSchemePointsContinuousMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]

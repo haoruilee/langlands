@@ -1,0 +1,235 @@
+/- Copyright (c) 2026 Haorui Li and contributors.
+   Released under Apache 2.0 license as described in the file LICENSE. -/
+import Functoriality.LiuV3.AdelicFourier
+import Functoriality.LiuV3.CentralGraphEmbeddings
+import Functoriality.LiuV3.CharacteristicTwo
+import Functoriality.LiuV3.FiniteFieldCharacters
+import Functoriality.LiuV3.RepartitionCharacters
+import Functoriality.LiuV3.AdeleRepartition
+import Functoriality.LiuV3.AdeleRationalFrequency
+import Functoriality.LiuV3.VectorRationalFrequency
+import Functoriality.LiuV3.RationalFourier
+import Functoriality.LiuV3.RationalFourierHaar
+import Functoriality.LiuV3.PairingFourier
+import Functoriality.LiuV3.AdditiveDescent
+import Functoriality.LiuV3.SplitUnipotentDescent
+import Functoriality.LiuV3.SplitUnipotentSection
+import Functoriality.LiuV3.SplitUnipotentTopology
+import Functoriality.LiuV3.SplitUnipotentCompact
+import Functoriality.LiuV3.CenterCharacters
+import Functoriality.LiuV3.SelectedWeightGraph
+import Functoriality.LiuV3.CanonicalCenter
+import Functoriality.LiuV3.LocallyEllipticExtension
+import Functoriality.LiuV3.SplitUnipotentLocallyElliptic
+import Functoriality.LiuV3.SplitUnipotentMeasure
+import Functoriality.LiuV3.SplitUnipotentQuotientMeasure
+import Functoriality.LiuV3.QuotientMean
+import Functoriality.LiuV3.VectorSchemePoints
+import Functoriality.LiuV3.VectorSchemeQuotient
+import Functoriality.LiuV3.WeightedMean
+import Functoriality.LiuV3.SchemeWeightedMean
+
+import Functoriality.LiuV3.ExactPreimage
+import Functoriality.LiuV3.WeightedDescent
+import Functoriality.LiuV3.VectorExtension
+import Functoriality.LiuV3.SchemeRootExchange
+import Functoriality.LiuV3.ActualRootExchange
+
+/- Audit of the NEW intermediate results; does not certify the full
+   statements of Liu v3 Lemma 8.1 or Lemma 11.1. -/
+import Functoriality.LiuV3.CanonicalRootExchange
+import Functoriality.LiuV3.CanonicalPreimage
+
+import Functoriality.LiuV3.CentralGraphGeometry
+import Functoriality.LiuV3.CentralGraphReductivity
+
+#print axioms LiuV3.graphCharacterRestriction_surjective
+#print axioms LiuV3.enlargementCharacters_eq_ker
+#print axioms LiuV3.enlargementCharacterEquiv
+#print axioms LiuV3.enlargementCoordinateEquiv
+#print axioms LiuV3.enlargementCoordinateEquiv_center_single
+#print axioms LiuV3.torusGraph_exact
+#print axioms LiuV3.rankOneTorusGraph_exact_charTwo
+#print axioms LiuV3.centralGraphMap_surjective
+#print axioms LiuV3.centralGraphIdeal_isCentral
+#print axioms LiuV3.centralEnlargement_exact
+#print axioms LiuV3.centralEnlargement_finiteType
+#print axioms LiuV3.centralEnlargementLeft_surjective
+#print axioms LiuV3.centralEnlargementRight_surjective
+#print axioms LiuV3.locallyConstant_mem_span_continuousCharacters
+#print axioms LiuV3.locallyConstant_eq_zero_of_integral_mul_character
+#print axioms LiuV3.vectorAdeleQuotient_fourier
+#print axioms LiuV3.vectorAdeleQuotient_fourier_unique
+
+#print axioms LiuV3.finiteField_mulShift_bijective
+#print axioms LiuV3.existsUnique_linearFunctional_of_addChar
+
+#print axioms LiuV3.exists_weilDifferential_of_bounded_character
+#print axioms LiuV3.repartitionCharacter_rational_frequency
+
+#print axioms LiuV3.repartitionToAdele
+#print axioms LiuV3.repartitionToAdele_mul
+#print axioms LiuV3.denseRange_repartitionToAdele
+
+#print axioms LiuV3.exists_nontrivial_constant_character
+#print axioms LiuV3.finiteRange_adele_character
+#print axioms LiuV3.isOpen_adele_character_kernel
+#print axioms LiuV3.exists_divisor_box_subset
+#print axioms LiuV3.bounded_repartition_of_continuous_adele_character
+#print axioms LiuV3.adele_character_rational_frequency
+
+#print axioms LiuV3.adeleCoordinate
+#print axioms LiuV3.continuous_adeleCoordinate
+#print axioms LiuV3.vector_adele_character_rational_frequency
+
+#print axioms LiuV3.scalarRationalFrequency
+#print axioms LiuV3.scalarRationalFrequency_mk
+#print axioms LiuV3.rationalFrequency
+#print axioms LiuV3.vectorAdeleQuotient_character_rational_frequency
+#print axioms LiuV3.vectorAdeleQuotient_rational_fourier_unique
+
+#print axioms LiuV3.isClosed_range_algebraMap
+#print axioms LiuV3.t2Space_vectorAdeleQuotient
+#print axioms LiuV3.vectorAdeleQuotient_rational_fourier_unique_haar
+
+#print axioms LiuV3.rationalLinearForm
+#print axioms LiuV3.pairing_coefficients_surjective
+#print axioms LiuV3.vectorAdeleQuotient_pairing_fourier_unique_haar
+
+#print axioms LiuV3.ga_isDescentCoboundary
+#print axioms LiuV3.mapDomain_surjective_of_ga_kernel
+
+#print axioms LiuV3.hasTrivialDescentCocycles_ga
+#print axioms LiuV3.twist_isDescentCocycle
+#print axioms LiuV3.HasTrivialDescentCocycles.of_iso
+#print axioms LiuV3.hasTrivialDescentCocycles_extension
+#print axioms LiuV3.mapDomain_surjective_of_trivialDescent_kernel
+#print axioms LiuV3.SplitGaFiltered.hasTrivialDescentCocycles
+#print axioms LiuV3.mapDomain_surjective_of_splitGaFiltered_kernel
+#print axioms LiuV3.exists_splitGaFiltered_quotient_section
+
+#print axioms LiuV3.quotientSectionPoints_rightInverse
+#print axioms LiuV3.quotientSectionPoints_mul_bijective
+#print axioms LiuV3.exists_splitGaFiltered_point_decomposition
+
+#print axioms LiuV3.continuous_sectionPoints
+#print axioms LiuV3.quotientSectionPoints_homeomorph
+#print axioms LiuV3.exists_splitGaFiltered_points_homeomorph
+
+#print axioms LiuV3.hasAdelicCompactCover_ga
+#print axioms LiuV3.hasAdelicCompactCover_extension
+#print axioms LiuV3.SplitGaFiltered.hasAdelicCompactCover
+#print axioms LiuV3.SplitGaFiltered.compactSpace_leftRationalQuotient
+
+#print axioms LiuV3.centerDefiningIdeal_eq_kerOfSurjective
+#print axioms LiuV3.centerCoordinateIso
+#print axioms LiuV3.mkQuotient_comp_centerCoordinateIso_hom
+
+#print axioms LiuV3.selectedWeightGraph
+#print axioms LiuV3.selectedWeightGraph_surjective
+#print axioms LiuV3.selectedWeightEnlargementLeft_surjective
+
+#print axioms LiuV3.actualCenterCoordinateIso
+#print axioms LiuV3.actualWeightGraph
+#print axioms LiuV3.actualWeightEnlargementLeft_surjective
+
+#print axioms LiuV3.isLocallyElliptic_of_section
+
+#print axioms LiuV3.SplitGaFiltered.isLocallyElliptic_adelicPoints
+#print axioms LiuV3.SplitGaFiltered.exists_compactOpenSubgroup_rational_cover
+#print axioms LiuV3.isLocallyElliptic_of_equiv
+#print axioms LiuV3.isLocallyElliptic_multiplicativeAdele
+#print axioms LiuV3.adelicKernelEquiv
+#print axioms LiuV3.isLocallyElliptic_schemeExtension
+
+#print axioms LiuV3.discreteTopology_rationalSubgroup
+#print axioms LiuV3.isClosed_rationalSubgroup
+#print axioms LiuV3.SplitGaFiltered.exists_isCompact_rational_mul_eq_univ
+#print axioms LiuV3.SplitGaFiltered.isFiniteMeasure_adelicCutoff
+#print axioms LiuV3.SplitGaFiltered.isMulRightInvariant_adelicHaar
+#print axioms LiuV3.SplitGaFiltered.isProbabilityMeasure_adelicQuotientCutoff
+#print axioms LiuV3.SplitGaFiltered.integrable_adelicQuotientCutoff
+#print axioms LiuV3.SplitGaFiltered.integral_adelicQuotientCutoff_mul_right
+
+#print axioms LiuV3.continuous_leftCosetProjection
+#print axioms LiuV3.leftCosetProjection_rational_mul
+#print axioms LiuV3.leftCosetProjection_mul_right
+#print axioms LiuV3.SplitGaFiltered.isProbabilityMeasure_adelicCosetMeasure
+#print axioms LiuV3.SplitGaFiltered.smulInvariantMeasure_adelicCosetMeasure
+
+#print axioms LiuV3.compactOpenMean_eq_integral_comp_surjective
+#print axioms LiuV3.SplitGaFiltered.existsUnique_adelicQuotientProbability
+#print axioms LiuV3.SplitGaFiltered.compactOpenMean_eq_adelicQuotientIntegral
+#print axioms LiuV3.splitGaFiltered_compactOpenMean_compactOpenMean
+
+#print axioms LiuV3.vectorSchemePointsMulEquiv
+#print axioms LiuV3.vectorSchemePointsMulEquiv_mapValue
+#print axioms LiuV3.vectorSchemePointsContinuousMulEquiv
+
+#print axioms LiuV3.vectorSchemeQuotientMap_surjective
+#print axioms LiuV3.vectorSchemeQuotientMap_ker
+#print axioms LiuV3.vectorSchemeQuotientMap_isOpenQuotientMap
+
+#print axioms LiuV3.weightedMean_integrand_periodic
+#print axioms LiuV3.weightedMean_mul
+#print axioms LiuV3.weightedMean_right_invariant
+#print axioms LiuV3.weightedMean_rational_normalizer
+#print axioms LiuV3.weightedMean_stages
+
+#print axioms LiuV3.schemeWeightedMean_stages
+#print axioms LiuV3.schemeWeightedMean_mul
+#print axioms LiuV3.kernelConjugation_apply
+#print axioms LiuV3.schemeWeightedMean_rational_left
+
+#print axioms LiuV3.schemeExactDiagram_preimage_points
+
+#print axioms LiuV3.splitGaFiltered_isOpenQuotientMap
+#print axioms LiuV3.schemeVectorQuotientMap_isOpenQuotientMap
+#print axioms LiuV3.schemeVectorQuotientMap_ker_decomposition
+#print axioms LiuV3.weightedMean_isLocallyConstant_of_right_open
+#print axioms LiuV3.schemeWeightedMean_desc
+#print axioms LiuV3.isLocallyConstant_of_comp_openQuotient
+#print axioms LiuV3.schemeWeightedMean_desc_locallyConstant
+
+#print axioms LiuV3.isLocallyElliptic_finitePi
+#print axioms LiuV3.isLocallyElliptic_vectorSchemePoints
+#print axioms LiuV3.hasAdelicCompactCover_vectorScheme
+#print axioms LiuV3.isLocallyElliptic_vectorExtension
+#print axioms LiuV3.exists_compactOpenSubgroup_vectorExtension_cover
+#print axioms LiuV3.isLocallyConstant_adelicCharacter
+#print axioms LiuV3.schemeWeightedMean_stages_vectorExtension
+#print axioms LiuV3.existsUnique_vectorExtension_adelicQuotientProbability
+#print axioms LiuV3.weightedMean_eq_vectorExtension_quotientIntegral
+
+#print axioms LiuV3.rationalFrequency_vectorSchemeQuotientMap
+#print axioms LiuV3.schemeWeightedMean_exchange_identity
+#print axioms LiuV3.rootExchange_on_exact_diagrams
+
+#print axioms LiuV3.vectorProduct_points_comm
+#print axioms LiuV3.pairingOnAdeles_rational_left
+#print axioms LiuV3.vectorQuotient_commutator_lifts
+#print axioms LiuV3.actualRootExchange_fixed_function
+#print axioms LiuV3.lemma8_1_preimage_diagram
+#print axioms LiuV3.lemma8_1_quotient_integrals
+
+#print axioms LiuV3.preimageInclusion_surjective
+#print axioms LiuV3.preimageProjection_square
+#print axioms LiuV3.preimageKernel_square
+#print axioms LiuV3.preimage_exact
+#print axioms LiuV3.preimage_finiteType
+
+#print axioms LiuV3.vectorProductLeft_surjective
+#print axioms LiuV3.vectorProductRight_surjective
+#print axioms LiuV3.lemma8_1_canonical_preimages
+
+#print axioms LiuV3.centralEnlargement_isCentralIsogeny
+#print axioms LiuV3.centralEnlargement_smooth
+#print axioms LiuV3.centralEnlargement_geometricallyConnected
+
+#print axioms LiuV3.torusGraphQuotient_exact
+#print axioms LiuV3.torusGraphQuotient_isIsogeny
+#print axioms LiuV3.graphProductQuotient_isIsogeny
+#print axioms LiuV3.graphProductQuotient_kills_graph
+#print axioms LiuV3.graphReductiveCoverMap_comp
+#print axioms LiuV3.graphReductiveCoverMap_isIsogeny
+#print axioms LiuV3.centralEnlargement_reductive

@@ -1,0 +1,118 @@
+Functoriality/LiuV3/VectorExtension.lean:41:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:42:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:51:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:93:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:94:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:91:0: warning: automatically included section variable(s) unused in theorem `LiuV3.isLocallyElliptic_vectorExtension`:
+  [Algebra.FiniteType F ↑L]
+  [Algebra.FiniteType F ↑K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType F ↑L] [Algebra.FiniteType F ↑K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/VectorExtension.lean:102:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:119:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:143:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:144:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:130:0: warning: automatically included section variable(s) unused in theorem `LiuV3.schemeWeightedMean_stages_vectorExtension`:
+  [Algebra.FiniteType F ↑G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType F ↑G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/VectorExtension.lean:166:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:188:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/VectorExtension.lean:174:0: warning: automatically included section variable(s) unused in theorem `LiuV3.weightedMean_eq_vectorExtension_quotientIntegral`:
+  [Algebra.FiniteType F ↑G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType F ↑G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'LiuV3.isLocallyElliptic_finitePi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.isLocallyElliptic_vectorSchemePoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.hasAdelicCompactCover_vectorScheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.isLocallyElliptic_vectorExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.exists_compactOpenSubgroup_vectorExtension_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.isLocallyConstant_adelicCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.schemeWeightedMean_stages_vectorExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.existsUnique_vectorExtension_adelicQuotientProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuV3.weightedMean_eq_vectorExtension_quotientIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'LiuV3.selectedWeightGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.selectedWeightGraph_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.selectedWeightEnlargementLeft_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]

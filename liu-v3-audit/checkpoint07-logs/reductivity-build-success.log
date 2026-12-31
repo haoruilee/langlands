@@ -1,0 +1,8 @@
+info: Functoriality/LiuV3/CentralGraphReductivity.lean:182:0: 'LiuV3.torusGraphQuotient_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphReductivity.lean:183:0: 'LiuV3.torusGraphQuotient_isIsogeny' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphReductivity.lean:184:0: 'LiuV3.graphProductQuotient_isIsogeny' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphReductivity.lean:185:0: 'LiuV3.graphProductQuotient_kills_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphReductivity.lean:186:0: 'LiuV3.graphReductiveCoverMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphReductivity.lean:187:0: 'LiuV3.graphReductiveCoverMap_isIsogeny' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphReductivity.lean:188:0: 'LiuV3.centralEnlargement_reductive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (15462 jobs).

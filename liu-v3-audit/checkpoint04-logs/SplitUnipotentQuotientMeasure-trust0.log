@@ -1,0 +1,51 @@
+Functoriality/LiuV3/SplitUnipotentQuotientMeasure.lean:24:0: warning: automatically included section variable(s) unused in theorem `LiuV3.continuous_leftCosetProjection`:
+  [Algebra.FiniteType F ↑H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType F ↑H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/SplitUnipotentQuotientMeasure.lean:28:0: warning: automatically included section variable(s) unused in theorem `LiuV3.leftCosetProjection_rational_mul`:
+  [Algebra.FiniteType F ↑H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType F ↑H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/SplitUnipotentQuotientMeasure.lean:36:0: warning: automatically included section variable(s) unused in theorem `LiuV3.leftCosetProjection_mul_right`:
+  [Algebra.FiniteType F ↑H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType F ↑H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/SplitUnipotentQuotientMeasure.lean:58:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/SplitUnipotentQuotientMeasure.lean:66:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/SplitUnipotentQuotientMeasure.lean:71:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'LiuV3.continuous_leftCosetProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.leftCosetProjection_rational_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.leftCosetProjection_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.SplitGaFiltered.isProbabilityMeasure_adelicCosetMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuV3.SplitGaFiltered.smulInvariantMeasure_adelicCosetMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,3 @@
+'LiuV3.actualCenterCoordinateIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.actualWeightGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.actualWeightEnlargementLeft_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]

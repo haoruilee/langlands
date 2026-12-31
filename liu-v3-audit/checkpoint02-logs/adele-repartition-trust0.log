@@ -1,0 +1,15 @@
+Functoriality/LiuV3/AdeleRepartition.lean:33:0: warning: automatically included section variable(s) unused in theorem `LiuV3.repartitionToAdele_apply`:
+  [IsGlobalFunctionField k F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGlobalFunctionField k F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/AdeleRepartition.lean:51:0: warning: automatically included section variable(s) unused in theorem `LiuV3.denseRange_repartitionToAdele`:
+  [IsGlobalFunctionField k F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGlobalFunctionField k F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'LiuV3.repartitionToAdele' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.repartitionToAdele_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.denseRange_repartitionToAdele' depends on axioms: [propext, Classical.choice, Quot.sound]

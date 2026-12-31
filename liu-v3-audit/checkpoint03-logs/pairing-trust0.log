@@ -1,0 +1,3 @@
+'LiuV3.rationalLinearForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.pairing_coefficients_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.vectorAdeleQuotient_pairing_fourier_unique_haar' depends on axioms: [propext, Classical.choice, Quot.sound]

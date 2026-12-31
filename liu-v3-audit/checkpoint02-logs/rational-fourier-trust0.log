@@ -1,0 +1,8 @@
+Functoriality/LiuV3/RationalFourier.lean:107:2: warning: Unused tactic linter: `change (∫ x, f x * (χ : VectorAdeleQuotient k F r → ℂ) x ∂μ) = 0` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'LiuV3.scalarRationalFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.scalarRationalFrequency_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.rationalFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.vectorAdeleQuotient_character_rational_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.vectorAdeleQuotient_rational_fourier_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

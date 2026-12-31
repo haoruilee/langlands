@@ -1,0 +1,15 @@
+Functoriality/LiuV3/SplitUnipotentDescent.lean:108:26: warning: This simp argument is unused:
+  map_inv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LiuV3.hasTrivialDescentCocycles_ga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.twist_isDescentCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.HasTrivialDescentCocycles.of_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.hasTrivialDescentCocycles_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.mapDomain_surjective_of_trivialDescent_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.SplitGaFiltered.hasTrivialDescentCocycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.mapDomain_surjective_of_splitGaFiltered_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.exists_splitGaFiltered_quotient_section' depends on axioms: [propext, Classical.choice, Quot.sound]
