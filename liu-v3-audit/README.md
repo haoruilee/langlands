@@ -101,3 +101,5 @@ dependencies and fetches only the imported Mathlib cache closure and
 TauCeti revision mappings. Then run `bash liu-v3-audit/verify.sh`.
 The helper was tested end to end in a fresh pinned checkout on 2026-12-31
 (see `replay-20261231/README.md`). It may need approximately 20 GB of workspace storage.
+
+See [CHECKPOINT09.md](CHECKPOINT09.md) for the restricted graph exactness of the actual split torus image (180 audited declarations). The independent full dependency replay recorded in replay-20261231 covers the previous 175.

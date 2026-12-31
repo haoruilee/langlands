@@ -29,6 +29,7 @@ LiuV3.centralEnlargementRight_central: Classical.choice, Quot.sound, propext
 LiuV3.centralEnlargementRight_surjective: Classical.choice, Quot.sound, propext
 LiuV3.centralEnlargementTorusInclusion_surjective: Classical.choice, Quot.sound, propext
 LiuV3.centralEnlargementTorusProjection_faithfullyFlat: Classical.choice, Quot.sound, propext
+LiuV3.centralEnlargementTorus_exact: Classical.choice, Quot.sound, propext
 LiuV3.centralEnlargementTorus_factor: Classical.choice, Quot.sound, propext
 LiuV3.centralEnlargementTorus_finiteType: Classical.choice, Quot.sound, propext
 LiuV3.centralEnlargementTorus_split: Classical.choice, Quot.sound, propext
@@ -114,6 +115,7 @@ LiuV3.preimageKernel_square: Classical.choice, Quot.sound, propext
 LiuV3.preimageProjection_square: Classical.choice, Quot.sound, propext
 LiuV3.preimage_exact: Classical.choice, Quot.sound, propext
 LiuV3.preimage_finiteType: Classical.choice, Quot.sound, propext
+LiuV3.productTorusCoordinateMap_surjective: Classical.choice, Quot.sound, propext
 LiuV3.product_derivedDefiningIdeal_mem_iff: Classical.choice, Quot.sound, propext
 LiuV3.quotientSectionPoints_homeomorph: Classical.choice, Quot.sound, propext
 LiuV3.quotientSectionPoints_mul_bijective: Classical.choice, Quot.sound, propext
@@ -125,6 +127,9 @@ LiuV3.rationalLinearForm: Classical.choice, Quot.sound, propext
 LiuV3.repartitionCharacter_rational_frequency: Classical.choice, Quot.sound, propext
 LiuV3.repartitionToAdele: Classical.choice, Quot.sound, propext
 LiuV3.repartitionToAdele_mul: Classical.choice, Quot.sound, propext
+LiuV3.restrictedCentralGraphIdeal: Classical.choice, Quot.sound, propext
+LiuV3.restrictedCentralGraphMap_comp: Classical.choice, Quot.sound, propext
+LiuV3.restrictedCentralGraphMap_surjective: Classical.choice, Quot.sound, propext
 LiuV3.rootExchange_on_exact_diagrams: Classical.choice, Quot.sound, propext
 LiuV3.scalarRationalFrequency: Classical.choice, Quot.sound, propext
 LiuV3.scalarRationalFrequency_mk: Classical.choice, Quot.sound, propext
@@ -173,5 +178,5 @@ LiuV3.weightedMean_mul: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_rational_normalizer: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_right_invariant: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_stages: Classical.choice, Quot.sound, propext
-PASS: 175 listed declarations, standard axioms only.
+PASS: 180 listed declarations, standard axioms only.
 Intermediate proof audit ONLY. This does not certify Lemmas 8.1 or 11.1.

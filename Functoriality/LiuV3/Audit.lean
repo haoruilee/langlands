@@ -46,6 +46,7 @@ import Functoriality.LiuV3.CentralGraphReductivity
 import Functoriality.LiuV3.CentralGraphCenter
 import Functoriality.LiuV3.CentralGraphDerived
 import Functoriality.LiuV3.CentralGraphTorus
+import Functoriality.LiuV3.CentralGraphTorusExact
 
 #print axioms LiuV3.graphCharacterRestriction_surjective
 #print axioms LiuV3.enlargementCharacters_eq_ker
@@ -259,3 +260,9 @@ import Functoriality.LiuV3.CentralGraphTorus
 #print axioms LiuV3.centralEnlargementTorus_factor
 #print axioms LiuV3.centralEnlargementTorus_finiteType
 #print axioms LiuV3.centralEnlargementTorus_split
+
+#print axioms LiuV3.productTorusCoordinateMap_surjective
+#print axioms LiuV3.restrictedCentralGraphMap_comp
+#print axioms LiuV3.restrictedCentralGraphMap_surjective
+#print axioms LiuV3.restrictedCentralGraphIdeal
+#print axioms LiuV3.centralEnlargementTorus_exact

@@ -1,0 +1,33 @@
+⚠ [13871/13949] Built Functoriality.LiuV3.CentralGraphTorusExact (29s)
+warning: Functoriality/LiuV3/CentralGraphTorusExact.lean: imports `Mathlib.LinearAlgebra.TensorProduct.RightExactness` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Functoriality/LiuV3/CentralGraphTorusExact.lean:30:0: automatically included section variable(s) unused in theorem `LiuV3.productTorusCoordinateMap_surjective`:
+  [Algebra.FiniteType k ↑T]
+  [Coalgebra.IsCocomm k ↑T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType k ↑T] [Coalgebra.IsCocomm k ↑T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Functoriality/LiuV3/CentralGraphTorusExact.lean:45:0: automatically included section variable(s) unused in theorem `LiuV3.restrictedCentralGraphMap_comp`:
+  [Algebra.FiniteType k ↑T]
+  [Coalgebra.IsCocomm k ↑T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType k ↑T] [Coalgebra.IsCocomm k ↑T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Functoriality/LiuV3/CentralGraphTorusExact.lean:109:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Functoriality/LiuV3/CentralGraphTorusExact.lean:112:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Functoriality/LiuV3/CentralGraphTorusExact.lean:109:69: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Functoriality/LiuV3/CentralGraphTorusExact.lean:112:87: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Functoriality/LiuV3/CentralGraphTorusExact.lean:117:0: 'LiuV3.productTorusCoordinateMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphTorusExact.lean:118:0: 'LiuV3.restrictedCentralGraphMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphTorusExact.lean:119:0: 'LiuV3.restrictedCentralGraphMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphTorusExact.lean:120:0: 'LiuV3.restrictedCentralGraphIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphTorusExact.lean:121:0: 'LiuV3.centralEnlargementTorus_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
