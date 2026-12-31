@@ -252,7 +252,7 @@ diagonal torus, `m` = the first node of `A_r`: the conclusions hold for
 `J = (SL_{r+1} × G_m)/μ_{r+1}` (which is `GL_{r+1}`; this identification is not formalized). -/
 theorem lemma11_1_actual_SL (k : Type u) [Field k] {r : ℕ} (hr : 1 ≤ r) :
     Lemma11_1Actual (pinnedSimplyConnectedOfType_SL (reductive_SL k r) hr) (firstNode r hr) :=
-  lemma11_1_actual _ _ (sup_eq_top_A hr _)
+  lemma11_1_actual _ _ (liuGenerates_of_sup_eq_top _ (sup_eq_top_A hr _))
 
 /-- **Liu v3, Lemma 11.1(1)–(3) for `G = SL_2`** over any field `k`, `T_G` the diagonal torus,
 `m` = the single node of `A_1` (`Z(SL_2) = μ_2`, and `ϖ` generates `X^*(μ_2) = ℤ/2`): the

@@ -94,6 +94,29 @@ theorem actualTwoRhoCheck_eq_sum :
   exact Finset.sum_congr rfl fun i _ ↦ by
     rw [RootPairing.Equiv.coweightEquiv_apply, RootPairing.Hom.coroot_coweightMap_apply]
 
+/-- `⟨ϖ_j, 2ϱ^∨⟩` computed in the actual root datum of `G` is the lattice-model value. -/
+theorem pairing_selectedWeights_actualTwoRhoCheck (j : Fin m) :
+    (P).toLinearMap (selectedWeights e ν j) (actualTwoRhoCheck e) = twoRhoCheck t ht (ν j) := by
+  rw [actualTwoRhoCheck, ← RootPairing.Equiv.toLinearMap_weightEquiv, selectedWeights,
+    LinearEquiv.apply_symm_apply, DynkinType.toLinearMap_simplyConnectedRootDatum_apply_apply,
+    fundamentalWeight, single_dotProduct, one_mul]
+
+/-- **`n_j = ⌈⟨ϖ_j, ϱ^∨⟩⌉` in actual terms** (Liu v3, Lemma 11.1(2)): `n_j = (c + 1)/2` with
+`c = ⟨ϖ_j, 2ϱ^∨⟩` the pairing of the actual root datum of `G`; it is `⌈c/2⌉` (`ceilRho_eq_ceil`). -/
+theorem ceilRho_eq_actual (j : Fin m) :
+    ceilRho t ht ν j = ((P).toLinearMap (selectedWeights e ν j) (actualTwoRhoCheck e) + 1) / 2 := by
+  rw [pairing_selectedWeights_actualTwoRhoCheck, ceilRho]
+
+theorem ceilRho_eq_ceil_actual (j : Fin m) :
+    ceilRho t ht ν j = ⌈((P).toLinearMap (selectedWeights e ν j) (actualTwoRhoCheck e) : ℚ) / 2⌉ := by
+  rw [pairing_selectedWeights_actualTwoRhoCheck, ceilRho_eq_ceil, rhoPairing]
+
+/-- **`ζ_j` in actual terms** (Liu v3, Lemma 11.1(3)): `ζ_j = ⟨ϖ_j, 2ϱ^∨⟩ mod 2`, i.e. `0` iff
+`⟨ϖ_j, ϱ^∨⟩ ∈ ℤ` (`zeta_eq_zero_iff_rhoPairing`). -/
+theorem zeta_eq_actual (j : Fin m) :
+    zeta t ht ν j = (P).toLinearMap (selectedWeights e ν j) (actualTwoRhoCheck e) % 2 := by
+  rw [pairing_selectedWeights_actualTwoRhoCheck, zeta]
+
 /-- The cocharacter `κ` of `S`. -/
 def liuKappa : Module.Dual ℤ XJ := liuCocharEquiv e ν (kappa t ht ν)
 
@@ -111,6 +134,15 @@ theorem existsUnique_liuKappa :
   rcases x with i | j
   · rw [hc.1, hκ, kappa_inl]
   · rw [hc.2, hκ, kappa_inr]
+
+/-- `κ` is `1` on the simple roots and `0` on the `χ_j`. -/
+theorem liuKappa_spec :
+    (∀ i, liuKappa e ν (liuCharacterBasis e ν (.inl i)) = 1) ∧
+      ∀ j, liuKappa e ν (liuCharacterBasis e ν (.inr j)) = 0 := by
+  have hκ (j) : liuKappa e ν (liuCharacterBasis e ν j) = kappa t ht ν (characterBasis t ht ν j) := by
+    rw [liuKappa, liuCocharEquiv, LinearEquiv.dualMap_apply, AddEquiv.coe_toIntLinearEquiv,
+      liuCharacterEquiv_liuCharacterBasis]
+  exact ⟨fun i ↦ by rw [hκ, kappa_inl], fun j ↦ by rw [hκ, kappa_inr]⟩
 
 /-- **Liu v3, Lemma 11.1(3), p. 147: `2κ = 2ϱ^∨ + ζ`** in `X_*(T_J)`. -/
 theorem two_smul_liuKappa :
@@ -148,6 +180,11 @@ end LiuV3
 #print axioms LiuV3.liuCocharOfCenter_eq
 #print axioms LiuV3.isPrimitive_liuCocharOfG_coroot
 #print axioms LiuV3.actualTwoRhoCheck_eq_sum
+#print axioms LiuV3.pairing_selectedWeights_actualTwoRhoCheck
+#print axioms LiuV3.ceilRho_eq_actual
+#print axioms LiuV3.ceilRho_eq_ceil_actual
+#print axioms LiuV3.zeta_eq_actual
+#print axioms LiuV3.liuKappa_spec
 #print axioms LiuV3.existsUnique_liuKappa
 #print axioms LiuV3.two_smul_liuKappa
 #print axioms LiuV3.two_smul_liuKappa_eq_iff

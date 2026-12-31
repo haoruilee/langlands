@@ -18,8 +18,9 @@ to n_i α_i.
 
 This module proves the integral lattice splitting and its induced
 isomorphism of coordinate bialgebras (hence of diagonalizable affine
-group schemes). It does not yet identify the coordinate algebra of the
-maximal torus of the constructed reductive group J with this algebra.
+group schemes). The identification with the actual maximal torus `T_J` of the constructed
+group J is `actualEnlargementTorusCharacterIso` (`ActualTorusCharacters.lean`); its group-like
+elements are matched with the lattice model in `Lemma11_1BridgeCharacters.lean`.
 -/
 
 namespace LiuV3

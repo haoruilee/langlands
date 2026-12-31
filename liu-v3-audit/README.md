@@ -26,7 +26,7 @@ The history of the development is in [HISTORY.md](HISTORY.md).
 | Bridge, root lattice: the root lattice of the actual center is the root span of the actual root datum `SplitMaximalTorus.rootDatum`, transported along root-datum isomorphisms | proved (checkpoint 12) | `actualRootLattice_toAddSubgroup_eq_rootSpan`, `actualRootLattice_mem_iff_of_rootDatumEquiv` |
 | Bridge: the lattice model equals the character lattice of the actual T_J ⊂ J | **partial** (checkpoint 10): O(S) ≅ k[ker ρ] with ρ(x, m) = q(x) q(W(m))⁻¹ for the actual torus image S, i.e. X*(S) is the kernel lattice used by the lattice model; identifying X*(T_G), W and Q with the Dynkin-type weight lattice, fundamental weights and root lattice is **open** | `actualEnlargementTorusCharacterIso(_comp)` |
 
-| **11.1 (1)–(3) on the actual J** for G with root datum ≅ the simply connected one of Dynkin type t | **proved**, with caveats: X*(S) defined as X*(T_J)/⟨χ_i⟩; S ≅ T_{G_ad} as Q ≅ X*(S); coroot primitivity stated for images of G's coroots; Δ open | `lemma11_1_actual(_D4/_E6/_E7)` (`Lemma11_1ActualAssembly.lean`) |
+| **11.1 (1)–(3) on the actual J** for G with root datum ≅ the simply connected one of Dynkin type t | **proved**: characters (`lemma11_1_actual`); S as a closed subgroup scheme, T_J ≅ S × G_m^m, S ≅ T_ad, T_ad split maximal in G_ad, J/Z(J) ≅ G_ad (`lemma11_1_torusS_actual`); roots/coroots of J = images of G's, `(rootDatum J).Equiv rootDatumJ`, coroots of J primitive (`Lemma11_1RootsJ*.lean`). Δ: root-datum level only (pending merge) | `Lemma11_1ActualAssembly.lean`, `Lemma11_1TorusSAssembly.lean`, `Lemma11_1RootsJCorootActual.lean` |
 | **Non-vacuity**: SL_{r+1} with diagonal torus satisfies `PinnedSimplyConnectedOfType` (type A_r, any field) | **proved** (J ≅ GL_{r+1} not formalized) | `SLExample.lemma11_1_actual_SL(2)` (`Lemma11_1ExampleSL.lean`) |
 | **11.1 (4)**: Ĵ_der simply connected | **proved at group level** for every `Jd : DualGroup D`, D any absolute root datum of the actual J | `lemma11_1_part4_dualGroup` (`Lemma11_1DualGroupSC.lean`) |
 | 11.1 (4): Ĵ → Ĝ surjective, kernel central torus A, X*(A) = X_*(J/G), dim A = #m | surjectivity: **general theorem** (injective coweight map ⇒ faithfully flat), not yet applied to the actual J; kernel: torus-level exact sequence and centrality of T_C ⊆ ker proved, ker ⊆ T̂ **open**; lattice model proved | `PinnedHom.injective_coordHom`, `torus_isShortExact`, `isShortExact_of_le_kernel` (`Lemma11_1DualGroupSurj/Kernel.lean`), `lemma11_1_part4_rootDatum` |
@@ -69,9 +69,9 @@ does not use it.
   publication or author acceptance is made.
 * **What the audit checks.** `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`
   re-elaborates and kernel-checks the declarations of the audited file and prints the
-  transitive axioms of the 318 listed declarations. Proofs in imported `.olean` files
+  transitive axioms of the 458 listed declarations. Proofs in imported `.olean` files
   (Mathlib, TauCeti, the overlay's own modules) are not re-checked by this command. The
-  full dependency closure of the 318 declarations was additionally re-checked with
+  full dependency closure of the 458 declarations was additionally re-checked with
   `leanchecker` ([replay-20261231-final](replay-20261231-final/README.md)).
 * **`audit.py`** rejects error lines, `sorry`, any axiom outside the allowlist in any printed
   axiom list, and any listed declaration without an audit row. It also fails if a

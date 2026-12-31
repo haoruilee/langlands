@@ -100,6 +100,43 @@ theorem liuGenerates_of_sup_eq_top {m : ℕ} {ν : Fin m → Fin t.rank}
     ← hyc, add_sub_cancel_right]
   exact hy
 
+/-- Conversely, `LiuGenerates` for the actual `G` gives the lattice condition. -/
+theorem sup_eq_top_of_liuGenerates {m : ℕ} {ν : Fin m → Fin t.rank}
+    (h : LiuGenerates G U (selectedWeights e ν)) :
+    rootLattice t ht ⊔ (weightMap t ν).range = ⊤ := by
+  refine eq_top_iff.2 fun μ _ ↦ ?_
+  obtain ⟨w, hw⟩ := h (QuotientGroup.mk (Multiplicative.ofAdd (e.weightEquiv.symm μ)))
+  simp only [MonoidHom.coe_comp, Function.comp_apply, QuotientGroup.mk'_apply] at hw
+  rw [QuotientGroup.eq] at hw
+  rw [show (liuWeights (selectedWeights e ν) w)⁻¹ * Multiplicative.ofAdd (e.weightEquiv.symm μ) =
+      Multiplicative.ofAdd (e.weightEquiv.symm μ - (liuWeights (selectedWeights e ν) w).toAdd)
+      by rw [sub_eq_neg_add]; rfl, mem_actualRootLattice_iff e, map_sub,
+    LinearEquiv.apply_symm_apply, show w = Multiplicative.ofAdd w.toAdd from rfl,
+    weightEquiv_liuWeights] at hw
+  have : μ = (μ - weightMap t ν (liuCoordEquiv m w.toAdd)) + weightMap t ν (liuCoordEquiv m w.toAdd) :=
+    (sub_add_cancel _ _).symm
+  rw [this]
+  exact AddSubgroup.add_mem _ (AddSubgroup.mem_sup_left hw)
+    (AddSubgroup.mem_sup_right ⟨_, rfl⟩)
+
+/-- **The paper's generation hypothesis in the lattice model**: the actual `ϖ_i` generate
+`X^*(Z(G))` iff `Q ⊔ ⟨ϖ_{ν i}⟩ = X^*(T_G)` for type `t`. -/
+theorem liuGenerates_iff {m : ℕ} {ν : Fin m → Fin t.rank} :
+    LiuGenerates G U (selectedWeights e ν) ↔ rootLattice t ht ⊔ (weightMap t ν).range = ⊤ :=
+  ⟨sup_eq_top_of_liuGenerates e, liuGenerates_of_sup_eq_top e⟩
+
+/-- The index of the simple root `α_i` in the actual root datum of `G`. -/
+def actualSimpleIndex (i : Fin t.rank) : Derivation.nontrivialAdjointWeights U.coordinateMap.hom :=
+  e.indexEquiv.symm (t.simpleIndex ht i)
+
+/-- **The `ϖ_j` are the fundamental weights of the actual `G`**: `⟨ϖ_j, α_i^∨⟩ = δ_{i, ν j}` for the
+simple coroots `α_i^∨` of the actual root datum of `G`. -/
+theorem pairing_selectedWeights {m : ℕ} (ν : Fin m → Fin t.rank) (i : Fin t.rank) (j : Fin m) :
+    (Functoriality.SplitMaximalTorus.rootDatum hred U).coroot' (actualSimpleIndex e i)
+      (selectedWeights e ν j) = if i = ν j then 1 else 0 := by
+  rw [← RootPairing.Equiv.coroot'_weightEquiv e, actualSimpleIndex, Equiv.apply_symm_apply,
+    selectedWeights, LinearEquiv.apply_symm_apply, fundamentalWeight_pairing]
+
 /-- For the three outer nodes of `D_4` (Liu v3, Lemma 11.1, p. 146). -/
 theorem liuGenerates_D4 {ht : (DynkinType.D 4).Valid}
     (e : PinnedSimplyConnectedOfType U hred _ ht) : LiuGenerates G U (selectedWeights e outerD4) :=
@@ -157,6 +194,9 @@ end LiuV3
 
 #print axioms LiuV3.weightEquiv_liuWeights
 #print axioms LiuV3.liuGenerates_of_sup_eq_top
+#print axioms LiuV3.sup_eq_top_of_liuGenerates
+#print axioms LiuV3.liuGenerates_iff
+#print axioms LiuV3.pairing_selectedWeights
 #print axioms LiuV3.liuGenerates_D4
 #print axioms LiuV3.liuGenerates_E6
 #print axioms LiuV3.liuGenerates_E7

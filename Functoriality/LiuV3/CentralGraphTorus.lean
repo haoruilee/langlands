@@ -11,9 +11,10 @@ import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.QuotientGroup
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.Basic
 
 /-! The image of the product of the chosen maximal torus of G with the
-supplementary split torus is an actual closed split torus of J. This
-identifies the candidate for T_J in Liu v3 Lemma 11.1; maximality and
-its character lattice are separate obligations. -/
+supplementary split torus is an actual closed split torus of J, the torus T_J of
+Liu v3 Lemma 11.1. Its maximality (of rank r + m) is `Lemma11_1Part1.split`
+(`Lemma11_1Geometry.lean`, `Lemma11_1Rank.lean`) and its character lattice is
+`actualEnlargementTorusCharacterIso` (`ActualTorusCharacters.lean`). -/
 namespace LiuV3
 open CategoryTheory TauCeti TauCeti.CommHopfAlgCat
 open scoped TensorProduct

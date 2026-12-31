@@ -23,8 +23,11 @@ for every semisimple `G` with a split maximal torus, in every characteristic, in
 dropped.
 The `ϖ_i` are arbitrary characters subject to the paper's generation condition; that they
 are the fundamental weights is not used. Everything holds in every characteristic, with the
-actual (possibly nonreduced) scheme-theoretic center. Not formalized here: "any coroot is
-primitive in `X_*(T_J)`". -/
+actual (possibly nonreduced) scheme-theoretic center. The clause "any coroot is primitive in
+`X_*(T_J)`" is `isPrimitive_liuCocharOfG_coroot` for the coroots of `G` pushed into `X_*(T_J)`
+(their identification with the coroots of the actual root datum of `J` is not yet formalized) (`Lemma11_1ActualCocharacters.lean`), for `G`
+of a Dynkin type; the assembled statement is `lemma11_1_actual`
+(`Lemma11_1ActualAssembly.lean`). -/
 namespace LiuV3
 open CategoryTheory TauCeti TauCeti.CommHopfAlgCat
 universe u

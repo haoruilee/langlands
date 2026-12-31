@@ -395,3 +395,13 @@ Note: `Lemma11_1Rank.lean` (round 2) proves the same rank statement by a lattice
   exact sequence assuming the kernel lies in the torus (open, `KernelLeTorus`).
 * Referee: FAITHFUL-WITH-CAVEATS (surjectivity not yet applied to the actual J). The root-datum-level
   `lemma11_1_part4_dual_simplyConnected` is renamed `lemma11_1_part4_rootSpan`; `absoluteRootDataG` removed.
+
+## 2026-12-31: round 4 (part 3)
+
+* `Lemma11_1RootsJ*.lean`: roots of the actual root datum of J are the (α, 0) (dimension count, any
+  characteristic); coroots are the pushforwards of G's (class-function argument); `liuRootDatumEquivJ`
+  identifies J's actual root datum with the lattice model; every coroot of J is primitive. Hygiene:
+  `lemma11_1_actual` takes the paper's `LiuGenerates` hypothesis. Referees: FAITHFUL(-WITH-CAVEATS, docstrings).
+* `Lemma11_1TorusS*.lean`: S = ker χ as a closed subgroup scheme of T_J; S ≅ G_m^rank; T_J ≅ S × G_m^m;
+  S ≅ T_ad = T_G/Z(G); T_ad a split maximal torus of G_ad; J/Z(J) ≅ G_ad. Referees: FAITHFUL-WITH-CAVEATS
+  (docstrings, fixed).
