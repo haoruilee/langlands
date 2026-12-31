@@ -1,0 +1,10 @@
+info: Functoriality/LiuV3/CentralGraphCenter.lean:201:0: 'LiuV3.centralEnlargement_point_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphCenter.lean:202:0: 'LiuV3.centralEnlargementRight_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphCenter.lean:203:0: 'LiuV3.centralEnlargement_left_central_of_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphCenter.lean:204:0: 'LiuV3.centralGraph_point_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphCenter.lean:205:0: 'LiuV3.centralEnlargement_graph_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphCenter.lean:206:0: 'LiuV3.centralEnlargement_center_image_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphCenter.lean:207:0: 'LiuV3.centralEnlargement_centerDefiningIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphCenter.lean:208:0: 'LiuV3.centralEnlargement_centerIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/CentralGraphCenter.lean:209:0: 'LiuV3.centralEnlargement_centerIso_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (13494 jobs).

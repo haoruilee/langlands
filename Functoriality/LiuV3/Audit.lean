@@ -43,6 +43,10 @@ import Functoriality.LiuV3.CanonicalPreimage
 import Functoriality.LiuV3.CentralGraphGeometry
 import Functoriality.LiuV3.CentralGraphReductivity
 
+import Functoriality.LiuV3.CentralGraphCenter
+import Functoriality.LiuV3.CentralGraphDerived
+import Functoriality.LiuV3.CentralGraphTorus
+
 #print axioms LiuV3.graphCharacterRestriction_surjective
 #print axioms LiuV3.enlargementCharacters_eq_ker
 #print axioms LiuV3.enlargementCharacterEquiv
@@ -233,3 +237,25 @@ import Functoriality.LiuV3.CentralGraphReductivity
 #print axioms LiuV3.graphReductiveCoverMap_comp
 #print axioms LiuV3.graphReductiveCoverMap_isIsogeny
 #print axioms LiuV3.centralEnlargement_reductive
+
+#print axioms LiuV3.centralEnlargement_point_decomposition
+#print axioms LiuV3.centralEnlargementRight_central
+#print axioms LiuV3.centralEnlargement_left_central_of_image
+#print axioms LiuV3.centralGraph_point_coordinates
+#print axioms LiuV3.centralEnlargement_graph_relation
+#print axioms LiuV3.centralEnlargement_center_image_of_product
+#print axioms LiuV3.centralEnlargement_centerDefiningIdeal
+#print axioms LiuV3.centralEnlargement_centerIso
+#print axioms LiuV3.centralEnlargement_centerIso_comp
+
+#print axioms LiuV3.simple_derivedDefiningIdeal_eq_bot
+#print axioms LiuV3.product_derivedDefiningIdeal_mem_iff
+#print axioms LiuV3.centralEnlargement_derivedDefiningIdeal
+#print axioms LiuV3.centralEnlargement_derivedIso
+#print axioms LiuV3.centralEnlargement_derivedIso_comp
+
+#print axioms LiuV3.centralEnlargementTorusInclusion_surjective
+#print axioms LiuV3.centralEnlargementTorusProjection_faithfullyFlat
+#print axioms LiuV3.centralEnlargementTorus_factor
+#print axioms LiuV3.centralEnlargementTorus_finiteType
+#print axioms LiuV3.centralEnlargementTorus_split

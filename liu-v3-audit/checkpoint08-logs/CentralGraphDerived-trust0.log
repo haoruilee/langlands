@@ -1,0 +1,5 @@
+'LiuV3.simple_derivedDefiningIdeal_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.product_derivedDefiningIdeal_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargement_derivedDefiningIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargement_derivedIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargement_derivedIso_comp' depends on axioms: [propext, Classical.choice, Quot.sound]

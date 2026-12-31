@@ -1,0 +1,55 @@
+Functoriality/LiuV3/CentralGraphTorus.lean:51:0: warning: automatically included section variable(s) unused in theorem `LiuV3.centralEnlargementTorusInclusion_surjective`:
+  [Algebra.FiniteType k ↑T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType k ↑T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/CentralGraphTorus.lean:55:0: warning: automatically included section variable(s) unused in theorem `LiuV3.centralEnlargementTorusProjection_faithfullyFlat`:
+  [Algebra.FiniteType k ↑T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType k ↑T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/CentralGraphTorus.lean:59:0: warning: automatically included section variable(s) unused in theorem `LiuV3.centralEnlargementTorus_factor`:
+  [Algebra.FiniteType k ↑T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.FiniteType k ↑T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Functoriality/LiuV3/CentralGraphTorus.lean:66:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/CentralGraphTorus.lean:78:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/CentralGraphTorus.lean:93:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Functoriality/LiuV3/CentralGraphTorus.lean:94:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'LiuV3.centralEnlargementTorusInclusion_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargementTorusProjection_faithfullyFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargementTorus_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargementTorus_finiteType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargementTorus_split' depends on axioms: [propext, Classical.choice, Quot.sound]

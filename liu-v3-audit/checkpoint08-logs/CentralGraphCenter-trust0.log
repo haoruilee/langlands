@@ -1,0 +1,15 @@
+Functoriality/LiuV3/CentralGraphCenter.lean:101:0: warning: automatically included section variable(s) unused in theorem `LiuV3.centralGraph_point_coordinates`:
+  [Coalgebra.IsCocomm k ↑T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Coalgebra.IsCocomm k ↑T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'LiuV3.centralEnlargement_point_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargementRight_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargement_left_central_of_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralGraph_point_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargement_graph_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargement_center_image_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargement_centerDefiningIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargement_centerIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuV3.centralEnlargement_centerIso_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
