@@ -19,6 +19,8 @@ import Functoriality.LiuV3.CentralGraphTorusMaximal
 import Functoriality.LiuV3.ActualTorusCharacters
 import Functoriality.LiuV3.Lemma11_1LatticeCases
 import Functoriality.LiuV3.Lemma11_1LatticeDual
+import Functoriality.LiuV3.Lemma11_1LatticePrimitive
+import Functoriality.LiuV3.Lemma11_1Perfect
 
 -- Reader-facing restatements (Statements.lean).
 #print axioms LiuV3.Statements.lemma8_1
@@ -291,3 +293,21 @@ import Functoriality.LiuV3.Lemma11_1LatticeDual
 #print axioms LiuV3.quotientIsoOfSameKernel_hom_comp
 #print axioms LiuV3.actualEnlargementTorusCharacterIso
 #print axioms LiuV3.actualEnlargementTorusCharacterIso_comp
+#print axioms LiuV3.Lemma11_1Lattice.isPrimitive_coroot
+#print axioms LiuV3.Lemma11_1Lattice.isPrimitive_cocharOfG
+#print axioms LiuV3.Lemma11_1Lattice.isPrimitive_cocharOfG_coroot
+#print axioms LiuV3.nonempty_mulEquiv_of_finiteIndex
+#print axioms LiuV3.splitMaximalTorusOfKer
+#print axioms LiuV3.finite_actualCenterCharacters
+#print axioms LiuV3.nonempty_actualEnlargementCharacters_mulEquiv
+#print axioms LiuV3.centralEnlargementTorus_splitMaximal_rank
+
+-- Perfectness of semisimple G in every characteristic; 11.1(1) without the perfectness hypothesis.
+#print axioms LiuV3.rootPoints_eq_commutator
+#print axioms LiuV3.derivedDefiningIdeal_le_ker_rootHom
+#print axioms LiuV3.rootPoints_mem
+#print axioms LiuV3.corootPoints_mem
+#print axioms LiuV3.le_definingIdeal_of_rootHom
+#print axioms LiuV3.coroots_detect_of_semisimple
+#print axioms LiuV3.derivedDefiningIdeal_eq_bot_of_semisimple
+#print axioms LiuV3.lemma11_1_part1_of_semisimple

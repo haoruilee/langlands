@@ -2,7 +2,7 @@
 Copyright (c) 2026 Haorui Li and contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Functoriality.LiuV3.Lemma11_1GeometryMaximal
+import Functoriality.LiuV3.Lemma11_1Rank
 import Functoriality.LiuV3.CentralGraphReductivity
 import Functoriality.LiuV3.CentralGraphDerived
 import Functoriality.LiuV3.CanonicalCenter
@@ -16,24 +16,20 @@ algebra `k[ℤ^m]`, and
 `J := (G × G_m^m)/Z(G)`, `z ∈ Z(G)` embedded as `(z, (ϖ_i(z)⁻¹)_i)`   (11.1).
 
 Hypotheses on `G` beyond the data: `G` is semisimple and perfect (`D(G) = G` as group
-schemes). Both hold for the paper's split simple simply connected `G`; perfectness follows
-from `IsSimpleAlgebraicGroup` (`simple_derivedDefiningIdeal_eq_bot`) and, in characteristic
-zero, from semisimplicity (`TauCeti.semisimpleCommHopfAlgProperty.derivedDefiningIdeal_eq_bot`).
+schemes). Both hold for the paper's split simple simply connected `G`. Perfectness is proved
+for every semisimple `G` with a split maximal torus, in every characteristic, in
+`Lemma11_1Perfect.lean`; `lemma11_1_part1_of_semisimple` there is this theorem without it.
 Δ, the pinning, simple connectedness and the `A_{2n}` exclusion play no role in (1) and are
 dropped.
 The `ϖ_i` are arbitrary characters subject to the paper's generation condition; that they
 are the fundamental weights is not used. Everything holds in every characteristic, with the
 actual (possibly nonreduced) scheme-theoretic center. Not formalized here: "any coroot is
-primitive in `X_*(T_J)`", and the rank of `T_J`. -/
+primitive in `X_*(T_J)`". -/
 namespace LiuV3
 open CategoryTheory TauCeti TauCeti.CommHopfAlgCat
 universe u
 noncomputable section
 variable {k : Type u} [Field k]
-
-/-- The split torus `G_m^m`, with coordinate algebra `k[ℤ^m]`. -/
-abbrev liuTorus (m : ℕ) : _root_.CommHopfAlgCat.{u} k :=
-  _root_.CommHopfAlgCat.of k (MonoidAlgebra k (Multiplicative (ULift.{u} (Fin m) →₀ ℤ)))
 
 variable (G : _root_.CommHopfAlgCat.{u} k) [Algebra.FiniteType k G] {r : ℕ}
   (U : SplitMaximalTorus k G r)
@@ -74,14 +70,14 @@ abbrev liuJLeft : liuJ G U hred ϖ ⟶ G :=
 abbrev liuJRight : liuJ G U hred ϖ ⟶ liuTorus m :=
   centralEnlargementRight G (liuTorus m) (liuGraph G U hred ϖ)
 
-/-- The conclusions of Liu v3, Lemma 11.1(1), p. 147, except that (a) coroot primitivity in
-`X_*(T_J)` is omitted and (b) the rank `n` of the split maximal torus `T_J` is not pinned down
-(the paper's rank is `r + m`). -/
+/-- The conclusions of Liu v3, Lemma 11.1(1), p. 147, except coroot primitivity in
+`X_*(T_J)`. -/
 structure Lemma11_1Part1 : Prop where
   /-- `J` is (connected) reductive. -/
   reductive : reductiveCommHopfAlgProperty k (FiniteTypeCommHopfAlgCat.of k (liuJ G U hred ϖ))
-  /-- `J` is split: `T_J`, the image of `T_G × G_m^m`, is a split maximal torus. -/
-  split : ∃ (n : ℕ) (S : SplitMaximalTorus k (liuJ G U hred ϖ) n),
+  /-- `J` is split: `T_J`, the image of `T_G × G_m^m`, is a split maximal torus of
+  rank `r + m`. -/
+  split : ∃ S : SplitMaximalTorus k (liuJ G U hred ϖ) (r + m),
     S.definingIdeal = centralEnlargementTorusIdeal G (liuTorus m) (liuGraph G U hred ϖ) U
   /-- `G → J` is a closed immersion. -/
   closedImmersion_left : Function.Surjective (liuJLeft G U hred ϖ).hom
@@ -119,7 +115,7 @@ theorem mapDomain_liuGraph {A : Type u} [CommRing A] [Algebra k A]
       (MonoidAlgebra.mapDomainBialgHom k _ (HopfAlgebra.antipode k (MonoidAlgebra.single x 1))))
   simp [MonoidAlgebra.antipode_single]
 
-/-- **Liu v3, Lemma 11.1(1), p. 147** (without coroot primitivity; rank of `T_J` unspecified).
+/-- **Liu v3, Lemma 11.1(1), p. 147** (without coroot primitivity).
 Hypotheses: `G` semisimple with split maximal torus `U`, `D(G) = G`, and the `ϖ_i` generate
 `X^*(Z(G))`. -/
 theorem lemma11_1_part1
@@ -134,7 +130,7 @@ theorem lemma11_1_part1
     exact ⟨m, ⟨Iso.refl _⟩⟩
   exact
     { reductive := centralEnlargement_reductive G _ _ hχ hG (hT.torus k _)
-      split := centralEnlargementTorus_splitMaximal G _ _ U hχ hG.reductive hT
+      split := centralEnlargementTorus_splitMaximal_rank U hG _ hgen
       closedImmersion_left := centralEnlargementLeft_surjective _ _ _ hχ
       closedImmersion_right := centralEnlargementRight_surjective _ _ _
       center := centralEnlargement_centerDefiningIdeal _ _ _ hχ

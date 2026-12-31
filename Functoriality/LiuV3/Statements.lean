@@ -8,9 +8,10 @@ import Functoriality.LiuV3.CentralGraphCenter
 import Functoriality.LiuV3.CentralGraphDerived
 import Functoriality.LiuV3.CentralGraphTorus
 import Functoriality.LiuV3.CanonicalCenter
-import Functoriality.LiuV3.Lemma11_1Geometry
+import Functoriality.LiuV3.Lemma11_1Perfect
 import Functoriality.LiuV3.Lemma11_1LatticeCases
 import Functoriality.LiuV3.Lemma11_1LatticeDual
+import Functoriality.LiuV3.Lemma11_1LatticePrimitive
 set_option maxHeartbeats 1500000
 
 /-!
@@ -308,25 +309,26 @@ end SelectedWeights
 
 `J = liuJ G U hred ϖ` is `(G × G_m^m)/Z(G)` with `z ↦ (z, (ϖ_i(z)⁻¹)_i)`, see
 `Lemma11_1Geometry.lean`. Proved: J reductive and split (the image of `T_G × G_m^m` is a split
-**maximal** torus), `G ⊂ J` and `G_m^m ⊂ J` closed, center = `G_m^m` with
+**maximal** torus of rank `r + m`), `G ⊂ J` and `G_m^m ⊂ J` closed, center = `G_m^m` with
 `z ↦ (ϖ_i(z))`, derived group = `G`, in every characteristic.
-Not proved: "any coroot is primitive in X_*(T_J)", and that the rank of T_J is `r + m`.
+The split maximal torus has rank `r + m` (`centralEnlargementTorus_splitMaximal_rank`).
+The last clause, "any coroot is primitive in X_*(T_J)", is proved in the lattice model below
+(`isPrimitive_cocharOfG_coroot`); it is not yet transported to the group scheme `J`.
 Hypotheses on G instead of "split simple simply connected": semisimple, with a split maximal
-torus `U`, and perfect (`D(G) = G`); the paper's G satisfies them, but this implication is not
-formalized. -/
+torus `U`. Both hold for the paper's G. Perfectness `D(G) = G` is proved, in every
+characteristic, by `derivedDefiningIdeal_eq_bot_of_semisimple` (`Lemma11_1Perfect.lean`). -/
 section Lemma11_1Part1
 universe u
 variable {k : Type u} [Field k] {G : _root_.CommHopfAlgCat.{u} k} [Algebra.FiniteType k G]
-  {r : ℕ} {U : SplitMaximalTorus k G r} {m : ℕ} {ϖ : Fin m → (ULift.{u} (Fin r) →₀ ℤ)}
+  {r : ℕ} {m : ℕ} {ϖ : Fin m → (ULift.{u} (Fin r) →₀ ℤ)}
 
 theorem lemma11_1_part1
+    (U : SplitMaximalTorus k G r)
     (hG : semisimpleCommHopfAlgProperty k (FiniteTypeCommHopfAlgCat.of k G))
     -- the restrictions ϖ_i|Z(G) generate X^*(Z(G))
-    (hgen : LiuGenerates G U ϖ)
-    -- G is perfect (follows from simplicity of the paper's G)
-    (hperf : derivedDefiningIdeal (R := k) G = ⊥) :
+    (hgen : LiuGenerates G U ϖ) :
     Lemma11_1Part1 G U hG.reductive ϖ :=
-  LiuV3.lemma11_1_part1 hG hgen hperf
+  LiuV3.lemma11_1_part1_of_semisimple U hG hgen
 
 end Lemma11_1Part1
 
@@ -349,6 +351,8 @@ group of the actual torus image in `J` with the same kind of kernel lattice, for
   Numbers: `twoRhoCheck_D4/E6/E7/E8/F4/G2`, `ceilRho_D4 = 3`, `ceilRho_E6 = 8`, `ceilRho_E7 = 14`,
   `zeta_E7`, `rhoCheck_mem` (D4, E6, E8, F4, G2), `rhoCheck_not_mem_E7`; the paper's choices of
   `m` satisfy the generation condition (`sup_eq_top_D4/E6/E7`) and are Δ-stable.
+* (1), last clause: `isPrimitive_cocharOfG_coroot` (every coroot of `G`, i.e. every coroot of
+  `J`, is primitive in `X_*(T_J)`).
 * (4), lattice part only: `cocharOfG_injective`, `cokerEquiv` (`X^*(A) = X_*(J/G)`),
   `free_coker`, `finrank_coker` (`dim A = #m`). Not formalized: the dual group `Ĵ` itself,
   simple connectedness of its derived group, surjectivity of `Ĵ → Ĝ` and centrality of `A`.

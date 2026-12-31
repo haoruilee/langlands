@@ -1,6 +1,6 @@
 # Development history (checkpoints 01–09, the 2026-12-31 replay, and the tidy-up)
 
-This file condenses the former `CHECKPOINT02.md` … `CHECKPOINT10.md`. The
+This file condenses the former `CHECKPOINT02.md` … `CHECKPOINT09.md`. The
 per-checkpoint strict-check logs are kept as they were: `checkpoint01-axioms.log`
 and `checkpointNN-logs/`. `axioms.log` is the concatenation of
 `checkpoint01-axioms.log` and all `checkpointNN-logs/*trust0.log`. It is a historical
@@ -296,3 +296,17 @@ claimed. Lemma 8.1 retains the independent semantic review qualification.
   faithful with caveats; the caveats (rank of T_J, coroot primitivity, lattice model only,
   dual group) are recorded in README.md. `audit.py`: PASS, 231 declarations;
   `leanchecker` re-check of the full closure: see `replay-20261231-final/`.
+
+## 2026-12-31: round 2
+
+* `Lemma11_1Rank.lean`: the split maximal torus of J has rank r + m
+  (`centralEnlargementTorus_splitMaximal_rank`). It uses `actualEnlargementTorusCharacterIso` and the finiteness of
+  Z(G) for semisimple G (TauCeti, every characteristic), so ker ρ is free of rank r + m.
+  `lemma11_1_part1` now states the rank.
+* `Lemma11_1LatticePrimitive.lean`: every coroot is primitive in X_*(T_J), in the lattice model
+  (`isPrimitive_cocharOfG_coroot`), by the paper's argument.
+* `Lemma11_1PerfectRoot/Torus/Perfect.lean`: every semisimple G with a split maximal torus is perfect
+  (`derivedDefiningIdeal_eq_bot_of_semisimple`), in every characteristic including 𝔽₂ and 𝔽₃. Root groups lie in D(G)
+  by the commutator ⁅α∨(c), x_α(b)⁆ = x_α((c²−1)b) at a universal point over k[a][c][(c³−c)⁻¹]; the coroots then
+  give T ⊂ D(G); upstream's generation theorem `RootGroups.eq_bot_of_le_ker` concludes.
+  `lemma11_1_part1_of_semisimple` is 11.1(1) without the perfectness hypothesis. Referee verdict: faithful.

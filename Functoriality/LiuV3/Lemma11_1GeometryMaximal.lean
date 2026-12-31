@@ -242,7 +242,9 @@ theorem isMaximalTorus_baseChange_of_centralizerPoints_le {H : _root_.CommHopfAl
 /-- **Liu v3, Lemma 11.1(1), p. 147: `T_J` is a split maximal torus of `J`.**
 The image `S` of `T_G × T` in `J = (G × T)/Z(G)` is a split maximal torus, i.e. it is
 maximal on every geometric fibre. Hypotheses: `G` reductive with split maximal torus `U`,
-`T` a split torus, `Z(G) → T` a closed immersion; no restriction on the characteristic. -/
+`T` a split torus, `Z(G) → T` a closed immersion; no restriction on the characteristic.
+For semisimple `G` and `T = G_m^m` the rank is `r + m`:
+`centralEnlargementTorus_splitMaximal_rank` (`Lemma11_1Rank.lean`). -/
 theorem centralEnlargementTorus_splitMaximal (hχ : Function.Surjective χ.hom)
     (hG : reductiveCommHopfAlgProperty k (FiniteTypeCommHopfAlgCat.of k G))
     (hT : splitTorusCommHopfAlgProperty k (FiniteTypeCommHopfAlgCat.of k T)) :

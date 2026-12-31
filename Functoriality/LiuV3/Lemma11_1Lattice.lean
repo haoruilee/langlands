@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 The Langlands contributors. All rights reserved.
+Copyright (c) 2026 Haorui Li and contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly

@@ -12,7 +12,7 @@ It quotes the paper and restates each final result, with every Lean hypothesis m
 | Paper item | Status |
 |---|---|
 | Lemma 8.1 (p. 93), full statement | **proved**: `LiuV3.lemma8_1_canonical_preimages`. The preimages N_X, N_Y are constructed from the quotient map, not assumed |
-| Lemma 11.1(1) (p. 147): J split reductive, G ⊂ J, center G_m^m with z ↦ (ϖ_i(z)), derived group G | **proved** on the paper's data T = G_m^m and the graph of (11.1): `LiuV3.lemma11_1_part1`. Hypotheses on G: semisimple, perfect, split maximal torus (the paper's G satisfies them; not formalized). **Open:** rank of T_J is r + m; coroots primitive |
+| Lemma 11.1(1) (p. 147): J split reductive, G ⊂ J, center G_m^m with z ↦ (ϖ_i(z)), derived group G | **proved** on the paper's data T = G_m^m and the graph of (11.1): `LiuV3.lemma11_1_part1_of_semisimple`, for every semisimple G with a split maximal torus (the paper's G is one), in every characteristic. T_J has rank r + m. Coroot primitivity is proved in the lattice model (`isPrimitive_cocharOfG_coroot`); transporting it to J is **open** |
 | Lemma 11.1(2)–(3): basis of X*(T_J), T_J = S × G_m^m, κ with 2κ = 2ρ∨ + ζ, the D4/E6/E7 numbers | **proved in the lattice model** (every Dynkin type). Partial bridge: the character group of the actual torus of J is the same kernel lattice (`actualEnlargementTorusCharacterIso`); its identification with the Dynkin-type data is open |
 | Lemma 11.1(4): dual group | lattice part (X*(A) = X_*(J/G), dim A = #m) proved; the dual group itself **open** |
 
@@ -20,7 +20,7 @@ Details, the trust model and the per-item Lean names are in
 [liu-v3-audit/README.md](liu-v3-audit/README.md). The development history is in
 [liu-v3-audit/HISTORY.md](liu-v3-audit/HISTORY.md).
 
-**Verification:** 231 declarations are listed in `Functoriality/LiuV3/Audit.lean`. In one
+**Verification:** 247 declarations are listed in `Functoriality/LiuV3/Audit.lean`. In one
 aggregate `lake env lean --trust=0` run, their transitive axioms are only `propext`,
 `Classical.choice` and `Quot.sound`
 ([log](liu-v3-audit/replay-20261231-final/axioms-aggregate.log),
