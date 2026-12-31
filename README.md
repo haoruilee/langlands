@@ -15,15 +15,14 @@ It quotes the paper and restates each final result, with every Lean hypothesis m
 | Lemma 11.1(1) (p. 147): J split reductive, G ⊂ J, center G_m^m with z ↦ (ϖ_i(z)), derived group G | **proved** on the paper's data T = G_m^m and the graph of (11.1): `LiuV3.lemma11_1_part1_of_semisimple`, for every semisimple G with a split maximal torus (the paper's G is one), in every characteristic. T_J has rank r + m. Coroot primitivity is proved in the lattice model (`isPrimitive_cocharOfG_coroot`); transporting it to J is **open** |
 | Lemma 11.1(1)–(3) on the actual J, G of Dynkin type t (split simple simply connected via its root datum) | **proved**: `LiuV3.lemma11_1_actual`, with caveats (S and G_ad at character level, coroots of J as images of G's, Δ open) |
 | Non-vacuity: SL_{r+1} (type A_r, every field) satisfies the hypothesis of `lemma11_1_actual` | **proved**: `LiuV3.SLExample.lemma11_1_actual_SL(2)` (`Lemma11_1ExampleSL.lean`); J ≅ GL_{r+1} not formalized |
-| Lemma 11.1(4) | Ĵ_der simply connected **proved in root-datum form** for the actual J; surjectivity and kernel A in the lattice model only; the group-level dual statement **open** |
+| Lemma 11.1(4) | Ĵ_der simply connected **proved at group level** for every dual group of the actual J (`lemma11_1_part4_dualGroup`); surjectivity of a pinned Ĵ → Ĝ **proved as a general theorem** (`PinnedHom.injective_coordHom`), not yet applied to the actual J; kernel: torus-level exact sequence proved, group-level kernel ⊆ T̂ **open**; lattice part (X*(A) = X_*(J/G), dim A = #m) proved |
 | Lemma 11.1(2)–(3): basis of X*(T_J), T_J = S × G_m^m, κ with 2κ = 2ρ∨ + ζ, the D4/E6/E7 numbers | **proved in the lattice model** (every Dynkin type). Partial bridge: the character group of the actual torus of J is the same kernel lattice (`actualEnlargementTorusCharacterIso`); its identification with the Dynkin-type data is open |
-| Lemma 11.1(4): dual group | lattice part (X*(A) = X_*(J/G), dim A = #m) proved; the dual group itself **open** |
 
 Details, the trust model and the per-item Lean names are in
 [liu-v3-audit/README.md](liu-v3-audit/README.md). The development history is in
 [liu-v3-audit/HISTORY.md](liu-v3-audit/HISTORY.md).
 
-**Verification:** 303 declarations are listed in `Functoriality/LiuV3/Audit.lean`. In one
+**Verification:**  declarations are listed in `Functoriality/LiuV3/Audit.lean`. In one
 aggregate `lake env lean --trust=0` run, their transitive axioms are only `propext`,
 `Classical.choice` and `Quot.sound`
 ([log](liu-v3-audit/replay-20261231-final/axioms-aggregate.log),

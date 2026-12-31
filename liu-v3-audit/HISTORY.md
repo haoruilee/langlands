@@ -385,3 +385,13 @@ Note: `Lemma11_1Rank.lean` (round 2) proves the same rank statement by a lattice
   `PinnedSimplyConnectedOfType` for type A_r over every field (coroots derived by a uniqueness lemma,
   `coroot_eq_of_root_eq`); ϖ_1 generates X/Q; `lemma11_1_actual_SL2` has no remaining hypotheses.
   Referee: FAITHFUL.
+
+## 2026-12-31: round 4 (part 2)
+
+* `Lemma11_1DualGroupSC.lean`: Ĵ_der simply connected at group level (`lemma11_1_part4_dualGroup`).
+* `Lemma11_1DualGroupSurj.lean`: a pinned homomorphism with injective coweight map is surjective
+  (faithfully flat), over ℂ.
+* `Lemma11_1DualGroupKernel.lean`: torus-level exact sequence; T_C central and in the kernel; group-level
+  exact sequence assuming the kernel lies in the torus (open, `KernelLeTorus`).
+* Referee: FAITHFUL-WITH-CAVEATS (surjectivity not yet applied to the actual J). The root-datum-level
+  `lemma11_1_part4_dual_simplyConnected` is renamed `lemma11_1_part4_rootSpan`; `absoluteRootDataG` removed.

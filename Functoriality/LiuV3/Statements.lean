@@ -384,14 +384,22 @@ apply the theorem with no remaining hypotheses (`J ≅ GL_{r+1}` itself is not f
 
 ## Lemma 11.1(4) (p. 147)
 
-`Lemma11_1DualGroupJ.lean`: absolute root data `absoluteRootDataJ` of the actual J, and
-`lemma11_1_part4_dual_simplyConnected`: for every absolute root datum D of J,
-`X ⧸ ℤΦ(D)` is torsion-free, which is the **root-datum form** of "Ĵ has simply connected derived
-group" (stated for `D.rootDatum.flip`, not yet for the group `DualGroup D`).
-`Lemma11_1DualGroup.lean`, lattice model: `rootDatumJ`, `rootDatumHom` (G ⊂ J on root data),
-`lemma11_1_part4_rootDatum`: T_Ĵ → T_Ĝ surjective on characters, `X^*(A) ≅ X_*(J/G)` free of rank
-`#m`, roots of Ĵ trivial on A. Not yet: the homomorphism of dual groups Ĵ → Ĝ, its surjectivity and
-its kernel as groups.
+* Ĵ_der simply connected, **group level** (`Lemma11_1DualGroupSC.lean`):
+  `lemma11_1_part4_dualGroup`: for every absolute root datum D of the actual J and every dual group
+  `Jd : DualGroup D`, `HasSimplyConnectedDerivedGroup (.of ℂ Jd.coord)`; via
+  `DualGroup.hasSimplyConnectedDerivedGroup_iff` and the root-datum form `lemma11_1_part4_rootSpan`
+  (`Lemma11_1DualGroupJ.lean`).
+* Surjectivity, **general group-level theorem** (`Lemma11_1DualGroupSurj.lean`):
+  `PinnedHom.injective_coordHom` / `faithfullyFlat_coordHom`: a pinned homomorphism of complex dual
+  groups whose root-datum morphism has injective coweight map is surjective (faithfully flat).
+  Not yet applied to the actual Ĵ → Ĝ (no root-datum morphism D_J → D_G for the actual J yet).
+* Kernel (`Lemma11_1DualGroupKernel.lean`): torus-level exact sequence `torus_isShortExact`
+  (1 → D(C) → T̂_G → T̂_H → 1, C = coker of the coweight map), `free_coker`, `finrank_coker_add`;
+  the image T_C of D(C) is central and lies in the kernel (`isCentral_torusCoker`,
+  `kernelHopfIdeal_le_torusCoker`); `isShortExact_of_le_kernel` gives 1 → D(C) → Ĝ → Ĥ → 1
+  **assuming** the kernel lies in T̂_G (`KernelLeTorus`, open).
+* Lattice model (`Lemma11_1DualGroup.lean`): `rootDatumJ`, `rootDatumHom` (G ⊂ J on root data),
+  `lemma11_1_part4_rootDatum`: `X^*(A) ≅ X_*(J/G)` free of rank `#m`, roots of Ĵ trivial on A.
 -/
 
 end LiuV3.Statements

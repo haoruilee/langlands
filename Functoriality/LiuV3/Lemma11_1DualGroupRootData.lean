@@ -17,8 +17,9 @@ split maximal torus `T` over an arbitrary field, with the root datum
 characteristic): the reflections are taken over the algebraic closure
 (`toMulAut_reflection_rootDatum_mem_weylGroup_baseChange`), which is what `AbsoluteRootData` asks.
 
-The lemmas comparing the restriction to `T` over `F` and over `F̄` are copies of private lemmas of
-`Functoriality/Group/SplitRootData.lean`.
+The seven private helpers from `characterMulEquiv` to `characterMulEquiv_mem_iff`, which compare the
+restriction to `T` over `F` and over `F̄`, are copies of private declarations of
+`Functoriality/Group/SplitRootData.lean` (upstream keeps them private).
 -/
 
 open TauCeti CategoryTheory
@@ -99,6 +100,12 @@ private theorem characterMulEquiv_mem_iff (x : Multiplicative (ULift.{0} (Fin r)
     Derivation.adjointWeightSpace_domCongr]
   exact and_congr_left' (not_congr (map_eq_one_iff _ (characterMulEquiv T).injective))
 
+omit hT in
+private theorem span_groupLike : Submodule.span (AlgebraicClosure F) (Set.range (GroupLike.val
+    (R := AlgebraicClosure F) (A := AlgebraicClosure F ⊗[F] CommHopfAlgCat.quotient G.obj T.definingIdeal))) = ⊤ :=
+  ((T.isMaximalTorus_geometricFiber (AlgebraicClosure F)).of_baseChange_of_isAlgebraic.torus.multiplicativeType
+    F _).span_groupLike_algebraicClosure_eq_top
+
 variable (hG : reductiveCommHopfAlgProperty F G)
 
 /-- **The absolute root datum of a reductive group with a split maximal torus `T`**, over any
@@ -114,23 +121,19 @@ noncomputable def absoluteRootDataOfSplit (b : (Functoriality.SplitMaximalTorus.
   base := b
   characterEquiv := Functoriality.SplitMaximalTorus.characterEquiv T
   image_range_root := by
-    have hspan := ((T.isMaximalTorus_geometricFiber (AlgebraicClosure F)).of_baseChange_of_isAlgebraic.torus.multiplicativeType
-      F _).span_groupLike_algebraicClosure_eq_top
     ext χ
     obtain ⟨m, rfl⟩ := (Functoriality.SplitMaximalTorus.characterEquiv T).surjective χ
     rw [HopfIdeal.mem_absoluteRoots_iff, (Functoriality.SplitMaximalTorus.characterEquiv T).injective.mem_set_image]
     change _ ↔ characterMulEquiv T (Multiplicative.ofAdd m) ∈ _
-    rw [characterMulEquiv_mem_iff T hspan]
+    rw [characterMulEquiv_mem_iff T (span_groupLike T)]
     have hx := Set.ext_iff.mp (Functoriality.SplitMaximalTorus.range_ofAdd_rootDatum_root hG T)
       (Multiplicative.ofAdd m)
     refine Iff.trans ?_ hx
     exact ⟨fun ⟨i, hi⟩ ↦ ⟨i, congrArg Multiplicative.ofAdd hi⟩, fun ⟨i, hi⟩ ↦ ⟨i, Multiplicative.ofAdd.injective hi⟩⟩
   exists_reflection i := by
-    have hspan := ((T.isMaximalTorus_geometricFiber (AlgebraicClosure F)).of_baseChange_of_isAlgebraic.torus.multiplicativeType
-      F _).span_groupLike_algebraicClosure_eq_top
     have hw := Functoriality.SplitMaximalTorus.toMulAut_reflection_rootDatum_mem_weylGroup_baseChange hG T i
     rw [HopfIdeal.absoluteWeylGroup_def]
-    refine ⟨_, Functoriality.BialgHom.conj_mem_weylGroup_domCongr _ _ (fun x ↦ DFunLike.congr_fun (characterRestriction_eq T hspan) x)
+    refine ⟨_, Functoriality.BialgHom.conj_mem_weylGroup_domCongr _ _ (fun x ↦ DFunLike.congr_fun (characterRestriction_eq T (span_groupLike T)) x)
         hw, fun x ↦ ?_⟩
     have he' (y : ULift.{0} (Fin r) →₀ ℤ) :
         (Functoriality.SplitMaximalTorus.characterEquiv T y).toMul = characterMulEquiv T (Multiplicative.ofAdd y) :=
@@ -141,6 +144,14 @@ noncomputable def absoluteRootDataOfSplit (b : (Functoriality.SplitMaximalTorus.
   splittingField := ⊥
   split := by exact T.splitTorus_quotient.baseChange _
 
+/-- The root datum of a split maximal torus has a base. -/
+theorem nonempty_base_rootDatum :
+    Nonempty (Functoriality.SplitMaximalTorus.rootDatum hG T).Base := by
+  have := Functoriality.SplitMaximalTorus.isReduced_rootDatum hG T
+  have := (Derivation.finite_nontrivialAdjointWeights T.coordinateMap.hom).to_subtype
+  exact RootPairing.nonempty_base_int _
+
 end LiuV3
 
 #print axioms LiuV3.absoluteRootDataOfSplit
+#print axioms LiuV3.nonempty_base_rootDatum

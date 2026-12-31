@@ -12,9 +12,10 @@ import Functoriality.LiuV3.Lemma11_1LatticeDual
 
 **Level.** Everything here is about root data, in the lattice model of
 `Functoriality.LiuV3.Lemma11_1Lattice`. No complex group `Ĵ`, `Ĝ` and no homomorphism of groups
-`Ĵ → Ĝ` is constructed (see the report: the upstream `DualGroup`/`PinnedHom` files are not
-importable here, and upstream has no surjectivity result for pinned homomorphisms whose map on
-cocharacters is injective).
+`Ĵ → Ĝ` is constructed in this file. The group-level statements are in
+`Functoriality/LiuV3/Lemma11_1DualGroupSC.lean` (`Ĵ_der` simply connected),
+`Functoriality/LiuV3/Lemma11_1DualGroupSurj.lean` (surjectivity of pinned homomorphisms with injective map on
+cocharacters) and `Functoriality/LiuV3/Lemma11_1DualGroupKernel.lean` (the kernel).
 
 * `rootDatumJ`: the root datum of `J` (lattice model). Its characters are `X*(T_J)`
   (`characterLattice`), its cocharacters `X_*(T_J) = Hom(X*(T_J), ℤ)`, its roots are the roots
@@ -59,9 +60,6 @@ noncomputable def restrictToG : characterLattice t ht ν →ₗ[ℤ] (Fin t.rank
 
 @[simp] theorem restrictToG_apply (x : characterLattice t ht ν) :
     restrictToG t ht ν x = (x : (Fin t.rank → ℤ) × (κ → ℤ)).1 := rfl
-
-theorem cocharOfG_apply' (l : Fin t.rank → ℤ) (x : characterLattice t ht ν) :
-    cocharOfG t ht ν l x = (t.simplyConnectedRootDatum ht).toLinearMap (restrictToG t ht ν x) l := rfl
 
 /-- A root `α` of `G`, as the character `(α, 0)` of `T_J`. -/
 noncomputable def rootJ (j : Fin t.numRoots) : characterLattice t ht ν :=

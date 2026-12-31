@@ -24,6 +24,9 @@ import Functoriality.LiuV3.Lemma11_1Perfect
 import Functoriality.LiuV3.Lemma11_1ActualAssembly
 import Functoriality.LiuV3.Lemma11_1DualGroup
 import Functoriality.LiuV3.Lemma11_1DualGroupJ
+import Functoriality.LiuV3.Lemma11_1DualGroupSC
+import Functoriality.LiuV3.Lemma11_1DualGroupSurj
+import Functoriality.LiuV3.Lemma11_1DualGroupKernel
 import Functoriality.LiuV3.ActualTorusRank
 import Functoriality.LiuV3.ActualRootLatticeBridge
 import Functoriality.LiuV3.Lemma11_1ExampleSL
@@ -367,9 +370,24 @@ import Functoriality.LiuV3.Lemma11_1ExampleSL
 #print axioms LiuV3.Lemma11_1Lattice.lemma11_1_part4_rootDatum
 #print axioms LiuV3.isTorsionFree_quotient_corootSpan_dual_actual
 #print axioms LiuV3.absoluteRootDataOfSplit
-#print axioms LiuV3.absoluteRootDataG
+#print axioms LiuV3.nonempty_base_rootDatum
 #print axioms LiuV3.absoluteRootDataJ
-#print axioms LiuV3.lemma11_1_part4_dual_simplyConnected
+#print axioms LiuV3.lemma11_1_part4_rootSpan
+#print axioms LiuV3.hasRootDatum_rootDatum
+#print axioms LiuV3.DualGroup.hasSimplyConnectedDerivedGroup_iff
+#print axioms LiuV3.lemma11_1_part4_dualGroup
+#print axioms LiuV3.IsPinnedBy.injective_of_injective
+#print axioms LiuV3.PinnedHom.injective_coordHom
+#print axioms LiuV3.PinnedHom.faithfullyFlat_coordHom
+#print axioms LiuV3.PinnedHom.range_eq_ker_cokerMap
+#print axioms LiuV3.PinnedHom.torus_isShortExact
+#print axioms LiuV3.PinnedHom.finrank_coker_add
+#print axioms LiuV3.PinnedHom.free_coker
+#print axioms LiuV3.PinnedHom.definingIdeal_le_of_isCentral
+#print axioms LiuV3.PinnedHom.definingIdeal_le_of_multiplicativeType
+#print axioms LiuV3.PinnedHom.isCentral_torusCoker
+#print axioms LiuV3.PinnedHom.kernelHopfIdeal_le_torusCoker
+#print axioms LiuV3.PinnedHom.isShortExact_of_le_kernel
 #print axioms LiuV3.coroot_eq_of_root_eq
 #print axioms LiuV3.SLExample.reductive_SL
 #print axioms LiuV3.SLExample.pinnedSimplyConnectedOfType_SL

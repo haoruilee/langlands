@@ -7,7 +7,7 @@ import Functoriality.LiuV3.ActualRootLatticeBridge
 import TauCeti.Algebra.MonoidAlgebra.Torsion
 
 /-!
-# Liu v3, Lemma 11.1(4), p. 147-148: `Ĵ_der` is simply connected, for the ACTUAL group `J`
+# Liu v3, Lemma 11.1(4), p. 147-148: the root lattice of the ACTUAL group `J` is saturated (root-datum level)
 
 > (4) The dual group `Ĵ` has a simply connected derived group [...]
 
@@ -17,7 +17,8 @@ import TauCeti.Algebra.MonoidAlgebra.Torsion
 of `Ĵ` is its dual `.flip`. The statement is that the quotient of the cocharacters of `T_Ĵ` (the
 characters `X*(S)`) by the coroot span of `Ĵ` (the root span of `J`) is torsion-free: this is the
 defining condition of upstream `HasSimplyConnectedDerivedGroup` for a group with this root datum.
-The complex group `Ĵ` itself is not constructed (upstream `DualGroup` is not importable here).
+The complex group `Ĵ` is not used here; the group-level statement for every `Jd : DualGroup D` is
+`lemma11_1_part4_dualGroup` in `Functoriality/LiuV3/Lemma11_1DualGroupSC.lean`.
 
 **Proof.** Not the paper's (which uses the basis of (2)), but the dual one: the center of `J` is
 `𝔾ₘ^m` (Lemma 11.1(1), `Lemma11_1Part1.center`), and it is also the diagonalizable group with
@@ -43,8 +44,8 @@ private theorem isMulTorsionFree_of_ringEquiv {A : Type u} [CommGroup A]
   have : IsDomain (MonoidAlgebra k A) := MulEquiv.isDomain _ e.toMulEquiv
   exact isMulTorsionFree_of_isReduced_monoidAlgebra_of_connectedSpace k A
 
-/-- **Liu v3, Lemma 11.1(4), p. 148: the derived group of `Ĵ` is simply connected**, for the root
-datum of the actual group `J`: for every split maximal torus `S` of `J`, the quotient of
+/-- **Liu v3, Lemma 11.1(4), p. 148, root-datum input for "`Ĵ_der` is simply connected"**, for the
+root datum of the actual group `J` (the group-level statement is `lemma11_1_part4_dualGroup`): for every split maximal torus `S` of `J`, the quotient of
 `X*(S) = X_*(T_Ĵ)` by the coroot span of the dual root datum (the root span of `J`) is
 torsion-free. -/
 theorem isTorsionFree_quotient_corootSpan_dual_actual (U : SplitMaximalTorus k G r)
