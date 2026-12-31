@@ -37,10 +37,6 @@ private theorem discreteTopology_range_algebraMap :
     (finite_setOf_forall_mem_integers k F)
   exact zero_mem v.completionPlace.integers
 
-/-- The function field is discrete in its ring of adeles. -/
-theorem isDiscrete_range_algebraMap : IsDiscrete (Set.range (algebraMap F (Adele k F))) :=
-  ⟨discreteTopology_range_algebraMap k F⟩
-
 /-- The function field is closed in its ring of adeles. -/
 theorem isClosed_range_algebraMap : IsClosed (Set.range (algebraMap F (Adele k F))) :=
   have := discreteTopology_range_algebraMap k F

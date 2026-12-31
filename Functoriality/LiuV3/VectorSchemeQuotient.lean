@@ -30,18 +30,6 @@ noncomputable def vectorSchemeQuotientMap :
     simp only [map_mul]
     rfl
 
-theorem vectorSchemeQuotientMap_surjective :
-    Function.Surjective (vectorSchemeQuotientMap k F b) := by
-  intro v
-  choose a ha using fun j => QuotientAddGroup.mk_surjective (v.toAdd j)
-  refine ⟨(vectorSchemePointsMulEquiv b (Adele k F)).symm (Multiplicative.ofAdd a), ?_⟩
-  apply Multiplicative.toAdd.injective
-  funext j
-  change QuotientAddGroup.mk ((vectorSchemePointsMulEquiv b (Adele k F)
-    ((vectorSchemePointsMulEquiv b (Adele k F)).symm (Multiplicative.ofAdd a))).toAdd j) = _
-  rw [MulEquiv.apply_symm_apply]
-  exact ha j
-
 /-- The kernel is exactly the diagonal rational points, including in
 positive characteristic. No assumed identification of quotient kernels. -/
 theorem vectorSchemeQuotientMap_ker :
@@ -88,6 +76,5 @@ theorem vectorSchemeQuotientMap_isOpenQuotientMap :
 
 end LiuV3
 
-#print axioms LiuV3.vectorSchemeQuotientMap_surjective
 #print axioms LiuV3.vectorSchemeQuotientMap_ker
 #print axioms LiuV3.vectorSchemeQuotientMap_isOpenQuotientMap

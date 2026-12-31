@@ -3,6 +3,7 @@ Copyright (c) 2026 Haorui Li and contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Functoriality.LiuV3.SplitUnipotentDescent
+import TauCeti.Topology.Algebra.PointTopology.Group
 
 /-!
 # Point decomposition using the scheme section
@@ -11,7 +12,12 @@ bijection between the product of the kernel points and the quotient
 points and the full group points over every allowed base algebra.
 The section is a morphism of schemes, not assumed to be a homomorphism.
 This is the algebraic part of the quotient-coordinate decomposition
-in the root-exchange proof; measure disintegration is not yet asserted.
+in the root-exchange proof.
+
+For any topological base algebra the decomposition is moreover a
+homeomorphism, for the evaluation topology on scheme points and the
+closed-subgroup embedding of the kernel (not an extra assumption of an
+open continuous splitting).
 -/
 namespace LiuV3
 open CategoryTheory TauCeti TauCeti.CommHopfAlgCat Functoriality WithConv
@@ -63,18 +69,59 @@ theorem quotientSectionPoints_mul_bijective (h : IsShortExact p i)
     change BialgHom.mapDomain i.hom n = g * l⁻¹ at hn
     rw [hn, inv_mul_cancel_right]
 
-/-- A section and the decomposition are obtained from the actual
-split-unipotent hypothesis; no section is assumed in this result. -/
-theorem exists_splitGaFiltered_point_decomposition (h : IsShortExact p i)
-    (hN : SplitGaFiltered N) :
-    ∃ s : E →ₐ[F] M, s.comp p.hom.toAlgHom = AlgHom.id F M ∧
-      Function.Bijective (fun x : WithConv (N →ₐ[F] R) × WithConv (M →ₐ[F] R) =>
-        BialgHom.mapDomain i.hom x.1 * quotientSectionPoints R s x.2) := by
-  obtain ⟨s, hs⟩ := exists_splitGaFiltered_quotient_section h hN
-  exact ⟨s, hs, quotientSectionPoints_mul_bijective R h s hs⟩
+section Topology
+open Topology
+open scoped TauCeti.PointTopology
+variable [TopologicalSpace R] [IsTopologicalRing R]
+
+theorem continuous_sectionPoints (s : E →ₐ[F] M) :
+    Continuous (quotientSectionPoints R s) := by
+  apply PointTopology.continuous_withConv_iff.mpr
+  intro a
+  change Continuous fun x : WithConv (M →ₐ[F] R) => x.ofConv (s a)
+  exact PointTopology.continuous_eval_ofConv _
+
+/-- A scheme section trivializes the actual topological extension as a
+product of its kernel and quotient spaces. -/
+noncomputable def quotientSectionPoints_homeomorph (h : IsShortExact p i)
+    (s : E →ₐ[F] M) (hs : s.comp p.hom.toAlgHom = AlgHom.id F M) :
+    (WithConv (N →ₐ[F] R) × WithConv (M →ₐ[F] R)) ≃ₜ WithConv (E →ₐ[F] R) := by
+  let e := Equiv.ofBijective _ (quotientSectionPoints_mul_bijective R h s hs)
+  have he (g : WithConv (E →ₐ[F] R)) :
+      BialgHom.mapDomain i.hom (e.symm g).1 * quotientSectionPoints R s (e.symm g).2 = g :=
+    e.apply_symm_apply g
+  have hm (g : WithConv (E →ₐ[F] R)) :
+      (e.symm g).2 = BialgHom.mapDomain p.hom g := by
+    have hh := congrArg (BialgHom.mapDomain (A := R) p.hom) (he g)
+    simpa only [map_mul, h.mapDomain_hom_mapDomain_hom_eq_one, one_mul,
+      quotientSectionPoints_rightInverse R s hs] using hh
+  have hn (g : WithConv (E →ₐ[F] R)) :
+      BialgHom.mapDomain i.hom (e.symm g).1 =
+        g * (quotientSectionPoints R s (BialgHom.mapDomain p.hom g))⁻¹ := by
+    calc
+      BialgHom.mapDomain i.hom (e.symm g).1 =
+          BialgHom.mapDomain i.hom (e.symm g).1 * quotientSectionPoints R s (e.symm g).2 *
+            (quotientSectionPoints R s (e.symm g).2)⁻¹ := (mul_inv_cancel_right _ _).symm
+      _ = g * (quotientSectionPoints R s (BialgHom.mapDomain p.hom g))⁻¹ := by
+        rw [he g, hm g]
+  refine
+    { toEquiv := e
+      continuous_toFun := ((BialgHom.continuous_mapDomain _).comp continuous_fst).mul
+        ((continuous_sectionPoints R s).comp continuous_snd)
+      continuous_invFun := ?_ }
+  have hfst : Continuous (fun g : WithConv (E →ₐ[F] R) => (e.symm g).1) := by
+    apply ((BialgHom.isEmbedding_mapDomain_of_surjective (R := R) i.hom h.surjective).isInducing.continuous_iff).mpr
+    exact (continuous_id.mul (((continuous_sectionPoints R s).comp
+      (BialgHom.continuous_mapDomain p.hom)).inv)).congr (fun g => (hn g).symm)
+  have hsnd : Continuous (fun g : WithConv (E →ₐ[F] R) => (e.symm g).2) :=
+    (BialgHom.continuous_mapDomain p.hom).congr (fun g => (hm g).symm)
+  exact hfst.prodMk hsnd
+
+end Topology
 
 end LiuV3
 
 #print axioms LiuV3.quotientSectionPoints_rightInverse
 #print axioms LiuV3.quotientSectionPoints_mul_bijective
-#print axioms LiuV3.exists_splitGaFiltered_point_decomposition
+#print axioms LiuV3.continuous_sectionPoints
+#print axioms LiuV3.quotientSectionPoints_homeomorph

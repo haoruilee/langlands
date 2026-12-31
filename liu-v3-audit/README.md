@@ -1,44 +1,102 @@
-# Liu v3: verified building blocks for Lemmas 8.1 and 11.1
-**Work in progress; Lemma 8.1 is proved with canonical actual scheme-theoretic preimages; independent statement review remains. Lemma 11.1 is not complete.**
+# Liu v3 Lemmas 8.1 and 11.1: correspondence, trust model and reproduction
 
-Latest: [checkpoint 08](CHECKPOINT08.md) identifies the actual scheme-theoretic center and derived group of J and proves the image of the product torus is split. [Checkpoint 07](CHECKPOINT07.md) verifies smoothness, geometric connectedness, central isogeny and reductivity of the actual graph quotient in every characteristic. [Checkpoint 06](CHECKPOINT06.md) constructs the actual two preimage sequences from the single given quotient map and proves the nonvanishing implication as `LiuV3.lemma8_1_canonical_preimages`. Checkpoints 01–05 give earlier verified prerequisites; independent review of the statement against the source remains.
+Target: Jihao Liu, [liuxiv:2612.0205v3](https://jihaoliu.org/abs/2612.0205v3/), Lemma 8.1
+(p. 93) and Lemma 11.1 (pp. 146–148); version 3, 531 pages. The paper is not
+redistributed here. This is a source overlay onto
+[Deicyde/Langlands](https://github.com/Deicyde/Langlands), not a formalization of the
+whole paper. **Read [`Functoriality/LiuV3/Statements.lean`](../Functoriality/LiuV3/Statements.lean)
+first.** It quotes the paper and restates every final result with its hypotheses explained.
+The history of the development is in [HISTORY.md](HISTORY.md).
 
-Target: Jihao Liu, [liuxiv:2612.0205v3](https://jihaoliu.org/abs/2612.0205v3/),
-Lemma 8.1 (p. 93), Lemma 11.1 (pp. 146–148). Version 3, 531 pages.
-The paper is not redistributed here. This is a source-only overlay onto
-[Deicyde/Langlands](https://github.com/Deicyde/Langlands), not a separate
-formalization of the entire paper.
+## Status per paper item
 
-## Acceptance policy
+| Paper item | Status | Lean |
+|---|---|---|
+| **8.1** (root exchange), full statement | **proved**; independent semantic review and author acceptance pending | `lemma8_1_canonical_preimages` = `Statements.lemma8_1` |
+| 8.1: N_X, N_Y are the preimages of X, Y | proved (constructed, not assumed; inverse image on all algebra-valued points) | `preimage_exact`, `preimage_points` |
+| 8.1: the measures du on [N_X], [N_Y] | proved to exist uniquely | `existsUnique_vectorExtension_adelicQuotientProbability` |
+| **11.1 (1)** on the paper's data (T = G_m^m, z ↦ (z, (ϖ_i(z)⁻¹))): J reductive and **split** (the image of T_G × G_m^m is a split **maximal** torus), G ⊂ J and G_m^m ⊂ J closed, center = G_m^m with Z(G) ∋ z ↦ (ϖ_i(z)), derived group = G; any characteristic | **proved**, with hypotheses G semisimple, perfect (D(G) = G) and with split maximal torus, in place of "split simple simply connected" (implied by the paper's G, but the implication is not formalized) | `lemma11_1_part1` (`Lemma11_1Geometry.lean`) |
+| 11.1 (1): the torus image S is self-centralizing, C_J(S) = S as subgroup schemes | proved (checkpoint 10, generic) | `centralEnlargementTorus_selfCentralizing` |
+| 11.1 (1): rank of T_J is r + m; any coroot is primitive in X_*(T_J) | **open** | |
+| 11.1 (1), generic building blocks (arbitrary G, T, χ : Z(G) → T) | proved | `centralEnlargement_{reductive,centerIso,derivedIso,graph_relation}`, `centralEnlargementTorus_splitMaximal` |
+| **11.1 (2)**: simple roots and χ_i = (ϖ_i − n_i α_i, ε_i) form a basis of X*(T_J), permuted by Δ; T_J = S × G_m^m compatibly with Δ; S ≅ maximal torus of G_ad | **proved in the lattice model** (any Dynkin type, simply connected root datum; X*(S) := X*(T_J)/⟨χ_i⟩) | `Lemma11_1Lattice.lean`: `characterBasis`, `deltaAct_characterBasis`, `restrictionEquiv_deltaOn`, `adjointEquiv` |
+| **11.1 (3)**: unique Δ-fixed κ, 2κ = 2ρ∨ + ζ, κ = ρ∨ ⇔ ρ∨ ∈ X_*(T_G); D4 n_i = 3, E6 n_i = 8, E7 n_i = 14 and ζ = inclusion of the center; ρ∨ ∈ X_*(T_G) in types D4, E6, E8, F4, G2 | **proved in the lattice model** | `existsUnique_kappa`, `kappa_deltaOn`, `two_smul_kappa`, `two_smul_kappa_eq_iff`; `Lemma11_1LatticeCases.lean` |
+| **11.1 (4)**: X*(A) = X_*(J/G), dim A = #m | **lattice part proved** | `cokerEquiv`, `free_coker`, `finrank_coker` (`Lemma11_1LatticeDual.lean`) |
+| 11.1 (4): Ĵ has simply connected derived group, Ĵ → Ĝ surjective, A central | **open** (needs the dual group itself) | |
+| Bridge: the lattice model equals the character lattice of the actual T_J ⊂ J | **partial** (checkpoint 10): O(S) ≅ k[ker ρ] with ρ(x, m) = q(x) q(W(m))⁻¹ for the actual torus image S, i.e. X*(S) is the kernel lattice used by the lattice model; identifying X*(T_G), W and Q with the Dynkin-type weight lattice, fundamental weights and root lattice is **open** | `actualEnlargementTorusCharacterIso(_comp)` |
 
-- The two final declarations must quantify over the actual objects and
-  produce the original conclusions, with no extra mathematical hypotheses.
-- Their dependencies must be restricted to `propext`,
-  `Classical.choice`, `Quot.sound`. In particular, no `sorryAx`,
-  custom postulates, or proof obligations encoded as assumed structure
-  fields. Cited results are acceptable only when supplied by audited proofs.
-- A passing axiom audit is necessary but not sufficient: semantic review of
-  the original statement is also necessary. Intermediate theorems below are
-  intentionally NOT named as the final lemmas. No claim of publication or
-  author acceptance is made.
+"Lattice model" means the statements are about X*(T_G) = ℤ^rank (fundamental-weight
+coordinates of the simply connected root datum of a Dynkin type) and
+X*(T_J) = {(μ, e) : μ − Σ e_k ϖ_k ∈ Q}; they are not yet connected to the group scheme J of
+`lemma11_1_part1`. The relation of `IsSimpleAlgebraicGroup`, and of the hypotheses
+"semisimple and perfect", to the paper's split simple simply connected G is not formalized.
 
-## Paper-to-Lean correspondence and remaining work
+## How 8.1 is formalized (review notes)
 
-| Paper obligation | Lean correspondence / status |
-|---|---|
-| 8.1: actual global function field, adelic vector-group quotient | `LiuV3.VectorAdeleQuotient` (in `AdelicFourier.lean`; coordinates for Ga^r over the actual Deicyde adele ring and diagonal quotient). |
-| 8.1: locally constant Fourier expansion and vanishing implies zero | Verified compact vector quotient, rational-frequency classification and genuine Haar Fourier uniqueness. |
-| 8.1: N, N', N_X, N_Y as connected split-unipotent subgroup schemes and preimages | Specified as actual affine group schemes with exact diagrams. `schemeExactDiagram_preimage_points` proves the preimage property on every base algebra. The canonical construction from a single quotient map is verified using the extended Hopf ideal and quotient isomorphisms in `CanonicalPreimage` and `CanonicalRootExchange`. |
-| 8.1: character restrictions, pairing and commutator identity | Verified commutator belongs to the actual kernel, rational-left scalar extension of the pairing, partial coefficient exchange, and one-sided rational-frequency surjectivity. |
-| 8.1: all frequencies given by F-rational vectors (Wei64 no. 29) | **Verified** in checkpoint 02: `adele_character_rational_frequency`, `vectorAdeleQuotient_character_rational_frequency` and `vectorAdeleQuotient_rational_fourier_unique`. Actual full adeles and quotient via Weil differentials, not assumed duality. See CHECKPOINT02.md. |
-| 8.1: quotient integral, rational translations, nonvanishing implication | Verified `lemma8_1_canonical_preimages` on the canonically constructed exact preimages and actual quotient integrals; derived the normalized invariant measures, local constancy, compact-open covering, integration in stages and Fourier descent. No translation closure of V needed. |
-| 11.1: the antidiagonal graph and quotient J | `centralGraphMap_surjective`, `centralGraphIdeal_isCentral`, `centralEnlargement_exact`, `centralEnlargement_finiteType`. Actual affine-group-scheme quotient using normal coinvariant Hopf algebras; arbitrary characteristic. Checkpoint 03 derives the actual canonical center lattice and proves that generation by selected characters implies the needed closed immersion. Fundamental-weight indexing, pinning and Δ-stability still need to be instantiated. |
-| 11.1 (1): inclusions G and supplementary torus into J | `centralEnlargementLeft_surjective` (when graph's second coordinate defines a closed immersion; this is now derived from the selected-character generation condition by `actualWeightEnlargementLeft_surjective`), `centralEnlargementRight_surjective` (unconditional). Contravariant maps are surjective, hence closed immersions. All algebra-valued points, including nonreduced group-scheme behavior. |
-| 11.1 (1): reductivity, derived group exactly G, center exactly torus, primitive coroots | `centralEnlargement_reductive` verifies reductivity without any characteristic restriction; smoothness, geometric connectedness and the actual central isogeny are verified too. Checkpoint 08 proves, for the generic construction, that the center of J is the image of T and the derived group is G (for G satisfying `IsSimpleAlgebraicGroup`, whose relation to the paper's split simple G is not yet formalized); instantiation with T = G_m^m and the paper's characters is open. The actual image of the chosen product torus is split; its maximality, actual root data and primitive coroots remain open. |
-| 11.1 (2): character lattice of T_J | `enlargementCharacters`, `enlargementCharacters_eq_ker`, `torusGraph_exact`: integral lattice kernel and an exact diagonalizable group-scheme sequence for an abstract lattice triple (not yet attached to T_J). `rankOneTorusGraph_exact_charTwo` tests the sequence over F₂, not the full SL₂ enlargement. Actual T_J identification and root data remain open. |
-| 11.1 (2): basis using shifted weights, equivariant splitting | `enlargementCharacterEquiv`, `enlargementCoordinateEquiv`, `enlargementCoordinateEquiv_center_single`: integral splitting with a root-lattice shift, actual Hopf-algebra isomorphism, compatibility with the central torus. Need to instantiate the simple-root basis, chosen weights, n_i and Δ, then identify S→T_Gad. |
-| 11.1 (3): unique Δ-fixed κ and 2κ=2ρ∨+ζ; exceptional cases | **Open:** actual cocharacter pairing, ceiling formula, stated root-system cases and numerical checks. |
-| 11.1 (4): dual-group simply connected derived subgroup and central torus kernel | **Open:** actual dual groups and exactness, including central torus dimension and character group. |
+* F is a global function field (`IsGlobalFunctionField k F`, k its exact constant field),
+  and 𝔸 is the full restricted product over all places. The paper's "linear algebraic group
+  G" is any finite-type affine group scheme, which is more general. Points carry the
+  standard adelic topology.
+* "Connected F-split unipotent" (N, N′) is `SplitGaFiltered`, an iterated extension of
+  copies of G_a in the category of affine group schemes. N/N′ = X ⊕ Y is a scheme-theoretic
+  short exact sequence with X = Spec Sym(MX) and Y = Spec Sym(MY).
+* N_X, N_Y are the scheme-theoretic preimages O(N)/(I·O(N)), constructed from the single
+  quotient map. Their exact sequences, inclusions and squares are theorems.
+* χ consists of continuous characters of N_X(𝔸) and N_Y(𝔸), trivial on rational points,
+  that agree on N′(𝔸). Hypothesis (i) is in conditional form ("if the commutator is i(n), then
+  χ(n) = ψ(b(a,b))"), which is equivalent because the commutator always lifts
+  (`vectorQuotient_commutator_lifts`) and N′(𝔸) → N(𝔸) is injective. Hypothesis (ii) is
+  surjectivity of β onto (F^r →ₗ F), the one-sided condition, with no perfect pairing.
+  Hypothesis (iii) and the conclusion are integrals over N_X(𝔸)/N_X(F) with u = x.out⁻¹,
+  for any invariant probability measure (which is unique).
+* V needs no translation stability. Each f is left G(F)-invariant and right invariant under
+  a compact open subgroup.
+
+## Trust model
+
+* **Acceptance policy.** The final declarations must quantify over the actual objects and
+  give the original conclusions with no extra mathematical hypotheses. Their axioms must be
+  only `propext`, `Classical.choice` and `Quot.sound`: no `sorryAx`, no custom axioms, and
+  no proof obligations hidden in structure fields. A passing axiom audit is **necessary but
+  not sufficient**: the statements also need semantic review against the paper. No claim of
+  publication or author acceptance is made.
+* **What the audit checks.** `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`
+  re-elaborates and kernel-checks the declarations of the audited file and prints the
+  transitive axioms of the 231 listed declarations. Proofs in imported `.olean` files
+  (Mathlib, TauCeti, the overlay's own modules) are not re-checked by this command. The
+  full dependency closure of the 231 declarations was additionally re-checked with
+  `leanchecker` ([replay-20261231-final](replay-20261231-final/README.md)).
+* **`audit.py`** rejects error lines, `sorry`, any axiom outside the allowlist in any printed
+  axiom list, and any listed declaration without an audit row. It also fails if a
+  declaration pinned in `axiom-audit.txt` was dropped from `Audit.lean`. Lean's exit code is
+  checked by `verify.sh` (`pipefail`).
+* **Scope of the upstream project.** The upstream project contains unrelated `sorry`s
+  (e.g. `Main.lean`, `ExceptionalRoots`). They are not in the import closure of
+  `Audit.lean`, and only that closure is built.
+
+## Reproduction
+
+```bash
+bash prepare-upstream.sh          # in the overlay checkout: clones the pinned upstream, copies the overlay
+cd upstream
+bash liu-v3-audit/bootstrap-cache.sh   # optional: fetch only the needed Mathlib/TauCeti caches
+bash liu-v3-audit/verify.sh            # checks pins, builds, runs the --trust=0 audit and audit.py
+```
+
+`verify.sh` checks that upstream, Mathlib and TauCeti are at the pinned revisions and
+unmodified. It builds only `Functoriality.LiuV3.Audit`, then runs
+`lake env lean --trust=0 Functoriality/LiuV3/Audit.lean` and
+`python3 liu-v3-audit/audit.py`. Allow about 20 GB of disk; never update the manifest.
+Pins: Deicyde/Langlands `f87adee19535a35624028a8eb037f29617cfff54`; Lean
+`leanprover/lean4:v4.38.0-rc2`; Mathlib `3b556f815b813d7d43e156c4ffc2c07abb413ce0`; TauCeti
+`cfcbe3fbcc2f79cbc65825f61a23f7f969c61212`.
+
+Records: `axiom-audit.txt` (the current allowlist result, regenerated from the latest
+aggregate run), [replay-20261231-final](replay-20261231-final/README.md) (aggregate run and `leanchecker`
+run of the current 231-declaration tree), [replay-20261231-tidy](replay-20261231-tidy/)
+(the 170-declaration tree after the tidy-up), [replay-20261231](replay-20261231/README.md) (fresh-checkout replay
+and `leanchecker` run of the earlier 175-declaration set), and the historical per-checkpoint
+logs (`checkpoint01-axioms.log`, `checkpointNN-logs/`, `axioms.log`; see HISTORY.md).
 
 ## Prior work and pins
 
@@ -49,59 +107,15 @@ They use abstract groups/averaging or coordinate lattices rather than the
 complete algebraic group objects and adelic setup. Their results are credited
 as prior work, not copied or represented as these new proofs.
 
-- Deicyde/Langlands: `f87adee19535a35624028a8eb037f29617cfff54`
-- Lean: `leanprover/lean4:v4.38.0-rc2`
-- Mathlib: `3b556f815b813d7d43e156c4ffc2c07abb413ce0`
-- TauCeti: `cfcbe3fbcc2f79cbc65825f61a23f7f969c61212`
-
-## Reproduction
-
-Checkout the above Deicyde/Langlands commit in a fresh directory. Copy
-`Functoriality/LiuV3` and `liu-v3-audit` from this overlay to that checkout
-without replacing unrelated files. Install the pinned Lean toolchain,
-fetch the pinned dependencies from the existing upstream Lake manifest,
-and obtain the necessary Mathlib/TauCeti build caches (or build from
-source); this requires substantial disk space. Do not update the pinned
-manifest. Run `bash liu-v3-audit/verify.sh` from that checkout.
-Only audited targets are built rather than the entire upstream project.
-The script checks pinned revisions and rejects a missing declaration
-or any unexpected axiom in the listed declarations.
-
 ## Credit and license
 
 Mathematical source: Jihao Liu. Project request and oversight: Haorui Li.
 Formalization assistance: OpenAI ChatGPT (Dot assistant); the exact
 underlying model checkpoint is not exposed in this session and is not
-asserted. No other AI model was used in producing this overlay.
+asserted. The 2026-12-31 review, tidy-up, `Statements.lean` and the
+`Lemma11_1Geometry*`/`Lemma11_1Lattice*` files were produced with Anthropic Claude
+(Claude Code), under the same oversight.
 Deicyde/Langlands, TauCeti and Mathlib developers are credited for the
 reused infrastructure; their licenses and copyright notices must be
 preserved. Apache-2.0 applies to the overlay; prior work remains under
 its respective license. Final contributor credit to be agreed together.
-
-## Verified initial checkpoint: 2026-12-31
-
-At checkpoint 01, the eight implementation modules then imported by `Audit.lean`
-built successfully, and `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`
-exited 0. The attached `checkpoint01-axioms.log` is the actual Lean output of this check.
-All 17 declarations then listed passed the first allowlist check. Later checkpoints
-add 158 declarations checked by per-module strict runs (CHECKPOINT02–08); `axioms.log`
-is the concatenation of `checkpoint01-axioms.log` and those per-module logs, not a single aggregate run. The updated `axiom-audit.txt` additionally lists the new checked declarations. This does not independently replay all upstream
-proof artifacts, nor certify the semantics or completion of the two
-paper lemmas.
-
-The characteristic-free center identification and chosen-character graph are now verified in checkpoint 03; the exact fundamental-weight basis and pinning instantiation remain open.
-
-See [CHECKPOINT02.md](CHECKPOINT02.md) for the verified rational-frequency and Fourier results and new audit logs.
-
-See [CHECKPOINT03.md](CHECKPOINT03.md) for split-unipotent descent, actual topological point decomposition, compactness, and the exact one-sided pairing Haar Fourier implication.
-
-Optional targeted bootstrap in the fresh pinned checkout after placing
-the overlay: `bash liu-v3-audit/bootstrap-cache.sh` materializes pinned
-dependencies and fetches only the imported Mathlib cache closure and
-TauCeti revision mappings. Then run `bash liu-v3-audit/verify.sh`.
-The helper was tested end to end in a fresh pinned checkout on 2026-12-31
-(see `replay-20261231/README.md`). It may need approximately 20 GB of workspace storage.
-
-See [CHECKPOINT09.md](CHECKPOINT09.md) for the restricted graph exactness of the actual split torus image (180 audited declarations). The independent full dependency replay recorded in replay-20261231 covers the previous 175.
-
-See [CHECKPOINT10.md](CHECKPOINT10.md) for the actual torus character lattice and scheme-theoretic self-centralizer (192 audited declarations).

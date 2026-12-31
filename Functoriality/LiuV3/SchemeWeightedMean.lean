@@ -3,7 +3,10 @@ Copyright (c) 2026 Haorui Li and contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Functoriality.LiuV3.WeightedMean
-import Functoriality.LiuV3.SplitUnipotentMeasure
+import Functoriality.LiuV3.SplitUnipotentCompact
+import Functoriality.Group.RationalPoints
+import Functoriality.FunctionField.AdeleTopology
+import TauCeti.Topology.Algebra.PointTopology.Separation
 
 /-! Applying the weighted mean identities to the real adelic points
 of algebraic groups and their rational subgroups. -/
@@ -11,36 +14,15 @@ namespace LiuV3
 open CategoryTheory TauCeti TauCeti.CommHopfAlgCat Functoriality Topology MeasureTheory
 open scoped TauCeti.PointTopology RestrictedProduct PlaceCompletionExtension
 variable (k F : Type) [Field k] [Field F] [Algebra k F] [IsGlobalFunctionField k F]
+
+/-- The adelic points H(A) of an affine group scheme H over F. -/
+abbrev AdelicSchemePoints (H : _root_.CommHopfAlgCat.{0} F) := SchemePoints F H (Adele k F)
+/-- The diagonal rational subgroup H(F) ⊂ H(A). -/
+noncomputable abbrev RationalSubgroup (H : _root_.CommHopfAlgCat.{0} F) :=
+  (schemeRational k F H).range
+
 variable {G L K : _root_.CommHopfAlgCat.{0} F}
   [Algebra.FiniteType F G] [Algebra.FiniteType F L] [Algebra.FiniteType F K]
-
-/-- Weighted integration in stages for actual group schemes K → L → G,
-using only splitness and rational-periodicity. -/
-theorem schemeWeightedMean_stages
-    (hK : SplitGaFiltered K) (hL : SplitGaFiltered L)
-    (i : L ⟶ K) (j : G ⟶ L) (χ : AdelicSchemePoints k F L →* ℂˣ)
-    (hχc : Continuous fun y : AdelicSchemePoints k F L => (↑(χ y) : ℂ))
-    (hχ : RationalSubgroup k F L ≤ χ.ker)
-    (f : AdelicSchemePoints k F G → ℂ) (hf : Continuous f)
-    (hper : ∀ γ ∈ RationalSubgroup k F G, ∀ x, f (γ*x) = f x)
-    (g : AdelicSchemePoints k F G) :
-    weightedMean (BialgHom.mapDomain j.hom) χ f g =
-      compactOpenMean (fun y =>
-        weightedMean ((BialgHom.mapDomain j.hom).comp (BialgHom.mapDomain i.hom))
-          (χ.comp (BialgHom.mapDomain i.hom)) f (BialgHom.mapDomain j.hom y*g) *
-        (↑(χ y⁻¹) : ℂ)) := by
-  letI := hK.isLocallyElliptic_adelicPoints k F
-  letI := hL.isLocallyElliptic_adelicPoints k F
-  obtain ⟨C,hC⟩ := hK.exists_compactOpenSubgroup_rational_cover k F
-  apply weightedMean_stages (BialgHom.mapDomain i.hom) (BialgHom.continuous_mapDomain _)
-    (BialgHom.mapDomain j.hom) (BialgHom.continuous_mapDomain _)
-    χ hχc f hf (RationalSubgroup k F K) C hC
-  · rintro _ ⟨γ,rfl⟩
-    rw [MonoidHom.mem_ker,MonoidHom.comp_apply,schemeRational_mapDomain]
-    exact MonoidHom.mem_ker.mp (hχ ⟨_,rfl⟩)
-  · rintro _ ⟨γ,rfl⟩ x
-    rw [schemeRational_mapDomain,schemeRational_mapDomain]
-    exact hper _ ⟨_,rfl⟩ x
 
 /-- The genuine character-weighted coefficient is equivariant under
 translation by actual K(A), with character trivial on K(F). -/
@@ -126,7 +108,6 @@ theorem schemeWeightedMean_rational_left {M : _root_.CommHopfAlgCat.{0} F}
 
 end LiuV3
 
-#print axioms LiuV3.schemeWeightedMean_stages
 #print axioms LiuV3.schemeWeightedMean_mul
 #print axioms LiuV3.kernelConjugation_apply
 #print axioms LiuV3.schemeWeightedMean_rational_left

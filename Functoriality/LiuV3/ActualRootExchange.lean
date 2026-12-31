@@ -3,7 +3,6 @@ Copyright (c) 2026 Haorui Li and contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Functoriality.LiuV3.SchemeRootExchange
-import Functoriality.LiuV3.ExactPreimage
 import TauCeti.Algebra.AlgebraicGroup.Product
 set_option maxHeartbeats 1500000
 
@@ -160,55 +159,8 @@ theorem actualRootExchange_fixed_function
       exact vectorSchemePointsMulEquiv_mapValue bX F (Algebra.ofId F (Adele k F)) _ j
     rw [hx,pairingOnAdeles_rational_left]
 
-/-- The existential nonvanishing statement on a space of automorphic
-functions, in a scheme-theoretic preimage diagram presentation. The
-closed embeddings and the splitness of N record the geometric setting;
-the proof uses splitness of the common kernel. No translation closure
-of V is required. -/
-theorem lemma8_1_preimage_diagram
-    (hN : IsShortExact p i) (_hNsplit : SplitGaFiltered N) (hK : SplitGaFiltered K)
-    (hX : IsShortExact pX iX) (hY : IsShortExact pY iY)
-    (j : G ⟶ N) (jX : N ⟶ LX) (jY : N ⟶ LY)
-    (_hjclosed : Function.Surjective j.hom)
-    (_hjXclosed : Function.Surjective jX.hom)
-    (_hjYclosed : Function.Surjective jY.hom)
-    (hXker : jX ≫ iX = i) (hYker : jY ≫ iY = i)
-    (hXsq : p ≫ jX = vectorProductLeft F ≫ pX)
-    (hYsq : p ≫ jY = vectorProductRight F ≫ pY)
-    (χX : AdelicSchemePoints k F LX →* ℂˣ) (χY : AdelicSchemePoints k F LY →* ℂˣ)
-    (hrestr : χX.comp (BialgHom.mapDomain iX.hom) = χY.comp (BialgHom.mapDomain iY.hom))
-    (hχXc : Continuous fun y : AdelicSchemePoints k F LX => (↑(χX y) : ℂ))
-    (hχYc : Continuous fun y : AdelicSchemePoints k F LY => (↑(χY y) : ℂ))
-    (hχX : RationalSubgroup k F LX ≤ χX.ker)
-    (hχY : RationalSubgroup k F LY ≤ χY.ker)
-    (ψ : AddChar (Adele k F) ℂ)
-    (hp : ∀ c : F, ψ (algebraMap F (Adele k F) c) = 1)
-    (hψc : Continuous ψ) (hψ : ψ ≠ 1)
-    (β : (Fin m → F) →ₗ[F] (Fin r → F) →ₗ[F] F)
-    (hβ : Function.Surjective β)
-    (hcomm : ∀ x : AdelicSchemePoints k F LX, ∀ y : AdelicSchemePoints k F LY,
-      ∀ n : AdelicSchemePoints k F K,
-        BialgHom.mapDomain jX.hom x * BialgHom.mapDomain jY.hom y *
-          (BialgHom.mapDomain jX.hom x)⁻¹ * (BialgHom.mapDomain jY.hom y)⁻¹ =
-          BialgHom.mapDomain i.hom n →
-        (↑(χY (BialgHom.mapDomain iY.hom n)) : ℂ) =
-          ψ (pairingOnAdeles k F β
-            (vectorSchemePointsMulEquiv bX (Adele k F) (BialgHom.mapDomain pX.hom x)).toAdd
-            (vectorSchemePointsMulEquiv bY (Adele k F) (BialgHom.mapDomain pY.hom y)).toAdd))
-    (V : Submodule ℂ (AdelicSchemePoints k F G → ℂ))
-    (hVper : ∀ f ∈ V, ∀ γ ∈ RationalSubgroup k F G, ∀ x, f (γ*x) = f x)
-    (hVsmooth : ∀ f ∈ V, ∃ U : CompactOpenSubgroup (AdelicSchemePoints k F G),
-      ∀ u ∈ U.toSubgroup, ∀ x, f (x*u) = f x)
-    (hnz : ∃ f ∈ V, ∃ g, weightedMean (BialgHom.mapDomain (j ≫ jX).hom) χX f g ≠ 0) :
-    ∃ f ∈ V, ∃ g, weightedMean (BialgHom.mapDomain (j ≫ jY).hom) χY f g ≠ 0 := by
-  obtain ⟨f,hf,g,hg⟩ := hnz
-  obtain ⟨U,hU⟩ := hVsmooth f hf
-  exact ⟨f,hf,actualRootExchange_fixed_function k F bX bY hN hK hX hY j jX jY
-    hXker hYker hXsq hYsq χX χY hrestr hχXc hχYc hχX hχY ψ hp hψc hψ β hβ
-    hcomm f (hVper f hf) U hU ⟨g,hg⟩⟩
-
-/-- The same nonvanishing statement stated directly as integrals on the
-actual rational quotients. The chosen measures are not independent
+/-- The nonvanishing statement of Lemma 8.1 stated directly as integrals on the
+actual rational quotients, for preimages given as exact diagrams. The chosen measures are not independent
 mathematical assumptions: their existence and uniqueness is proved in
 existsUnique_vectorExtension_adelicQuotientProbability. -/
 theorem lemma8_1_quotient_integrals
@@ -278,7 +230,5 @@ end LiuV3
 #print axioms LiuV3.pairingOnAdeles_rational_left
 #print axioms LiuV3.vectorQuotient_commutator_lifts
 #print axioms LiuV3.actualRootExchange_fixed_function
-
-#print axioms LiuV3.lemma8_1_preimage_diagram
 
 #print axioms LiuV3.lemma8_1_quotient_integrals

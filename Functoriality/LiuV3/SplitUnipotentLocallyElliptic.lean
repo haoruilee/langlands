@@ -3,7 +3,7 @@ Copyright (c) 2026 Haorui Li and contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Functoriality.LiuV3.LocallyEllipticExtension
-import Functoriality.LiuV3.SplitUnipotentTopology
+import Functoriality.LiuV3.SplitUnipotentSection
 import Functoriality.LiuV3.SplitUnipotentCompact
 import Functoriality.FunctionField.AdeleTopology
 

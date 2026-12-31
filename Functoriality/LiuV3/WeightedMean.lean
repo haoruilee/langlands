@@ -2,13 +2,51 @@
 Copyright (c) 2026 Haorui Li and contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Functoriality.LiuV3.QuotientMean
+import Functoriality.LiuV3.SplitUnipotentLocallyElliptic
+import TauCeti.MeasureTheory.Group.InvariantProbabilityMeasure
+import Functoriality.FunctionField.AdeleTopology
+import TauCeti.Topology.Algebra.PointTopology.Separation
 
 /-! Character-weighted mean identities using the actual quotient integrals,
 rather than postulated averaging axioms. The algebraic-group application
-uses scheme-induced maps and the compact open exhaustions proved above. -/
+uses scheme-induced maps and the compact open exhaustions proved above.
+`compactOpenMean_eq_integral_comp_surjective` identifies the compact-open
+mean with the Haar probability integral on a compact quotient. -/
 namespace LiuV3
 open CategoryTheory TauCeti Functoriality Topology MeasureTheory
+open scoped TauCeti.PointTopology RestrictedProduct PlaceCompletionExtension
+
+/-- A surjective continuous homomorphism to a compact quotient group,
+killing the left rational period subgroup, preserves the probability
+mean. The image of a compact-open covering subgroup is the whole target,
+and Haar probability on it pushes forward to the target Haar measure. -/
+theorem compactOpenMean_eq_integral_comp_surjective
+    {G V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [LocallyCompactSpace G] [IsLocallyElliptic G] [SecondCountableTopology G]
+    [Group V] [TopologicalSpace V] [IsTopologicalGroup V] [MeasurableSpace V] [BorelSpace V]
+    [SecondCountableTopology V] [CompactSpace V]
+    (Γ : Subgroup G) (C : CompactOpenSubgroup G) (hC : ∀ n, ∃ γ ∈ Γ, γ * n ∈ C)
+    (p : G →* V) (hp : Continuous p) (hs : Function.Surjective p)
+    (hΓ : Γ ≤ p.ker) (ν : Measure V) [ν.IsHaarMeasure] [IsProbabilityMeasure ν]
+    (f : V → ℂ) (hf : Continuous f) :
+    compactOpenMean (fun g => f (p g)) = ∫ v, f v ∂ν := by
+  borelize G
+  let ρ : Measure C.toSubgroup := .haarMeasure ⊤
+  letI : IsProbabilityMeasure ρ := ⟨Measure.haarMeasure_self⟩
+  let pC := p.comp C.toSubgroup.subtype
+  have hsurj : Function.Surjective pC := by
+    intro v
+    obtain ⟨g,rfl⟩ := hs v
+    obtain ⟨γ,hγ,hγg⟩ := hC g
+    refine ⟨⟨γ*g,hγg⟩, ?_⟩
+    change p (γ*g) = p g
+    rw [map_mul, MonoidHom.mem_ker.mp (hΓ hγ),one_mul]
+  have hmeas : Measurable pC := (hp.comp continuous_subtypeVal).measurable
+  have hpres : MeasurePreserving pC ρ ν := pC.measurePreserving_of_isProbabilityMeasure hmeas hsurj
+  rw [compactOpenMean_eq_integral ρ hC (fun γ hγ g => by
+    rw [map_mul,MonoidHom.mem_ker.mp (hΓ hγ),one_mul])]
+  rw [← hpres.map_eq, integral_map hmeas.aemeasurable hf.aestronglyMeasurable]
+  rfl
 
 section Weighted
 variable {K L E : Type*} [Group K] [Group L] [Group E]
@@ -138,6 +176,7 @@ theorem weightedMean_stages
 end Weighted
 end LiuV3
 
+#print axioms LiuV3.compactOpenMean_eq_integral_comp_surjective
 #print axioms LiuV3.weightedMean_integrand_periodic
 #print axioms LiuV3.weightedMean_mul
 #print axioms LiuV3.weightedMean_right_invariant

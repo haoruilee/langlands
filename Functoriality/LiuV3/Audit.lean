@@ -1,55 +1,42 @@
 /- Copyright (c) 2026 Haorui Li and contributors.
    Released under Apache 2.0 license as described in the file LICENSE. -/
-import Functoriality.LiuV3.AdelicFourier
-import Functoriality.LiuV3.CentralGraphEmbeddings
-import Functoriality.LiuV3.CharacteristicTwo
-import Functoriality.LiuV3.FiniteFieldCharacters
-import Functoriality.LiuV3.RepartitionCharacters
-import Functoriality.LiuV3.AdeleRepartition
-import Functoriality.LiuV3.AdeleRationalFrequency
-import Functoriality.LiuV3.VectorRationalFrequency
-import Functoriality.LiuV3.RationalFourier
-import Functoriality.LiuV3.RationalFourierHaar
-import Functoriality.LiuV3.PairingFourier
-import Functoriality.LiuV3.AdditiveDescent
-import Functoriality.LiuV3.SplitUnipotentDescent
-import Functoriality.LiuV3.SplitUnipotentSection
-import Functoriality.LiuV3.SplitUnipotentTopology
-import Functoriality.LiuV3.SplitUnipotentCompact
-import Functoriality.LiuV3.CenterCharacters
-import Functoriality.LiuV3.SelectedWeightGraph
-import Functoriality.LiuV3.CanonicalCenter
-import Functoriality.LiuV3.LocallyEllipticExtension
-import Functoriality.LiuV3.SplitUnipotentLocallyElliptic
-import Functoriality.LiuV3.SplitUnipotentMeasure
-import Functoriality.LiuV3.SplitUnipotentQuotientMeasure
-import Functoriality.LiuV3.QuotientMean
-import Functoriality.LiuV3.VectorSchemePoints
-import Functoriality.LiuV3.VectorSchemeQuotient
-import Functoriality.LiuV3.WeightedMean
-import Functoriality.LiuV3.SchemeWeightedMean
-
-import Functoriality.LiuV3.ExactPreimage
-import Functoriality.LiuV3.WeightedDescent
-import Functoriality.LiuV3.VectorExtension
-import Functoriality.LiuV3.SchemeRootExchange
-import Functoriality.LiuV3.ActualRootExchange
-
-/- Audit of the NEW intermediate results; does not certify the full
-   statements of Liu v3 Lemma 8.1 or Lemma 11.1. -/
+-- Reader entry point: Statements.lean. This file only collects the axiom audit:
+-- `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`, checked by liu-v3-audit/audit.py.
+-- It audits intermediate results; passing it does not by itself certify that the
+-- Lean statements match Lemmas 8.1 and 11.1 of the paper.
+import Functoriality.LiuV3.Statements
+-- Lemma 8.1 closure (all imported by CanonicalRootExchange, through Statements).
 import Functoriality.LiuV3.CanonicalRootExchange
-import Functoriality.LiuV3.CanonicalPreimage
-
-import Functoriality.LiuV3.CentralGraphGeometry
+-- Lemma 11.1 modules.
 import Functoriality.LiuV3.CentralGraphReductivity
-
 import Functoriality.LiuV3.CentralGraphCenter
 import Functoriality.LiuV3.CentralGraphDerived
-import Functoriality.LiuV3.CentralGraphTorus
 import Functoriality.LiuV3.CentralGraphTorusExact
+import Functoriality.LiuV3.CanonicalCenter
+import Functoriality.LiuV3.CharacteristicTwo
+import Functoriality.LiuV3.Lemma11_1Geometry
 import Functoriality.LiuV3.CentralGraphTorusMaximal
 import Functoriality.LiuV3.ActualTorusCharacters
+import Functoriality.LiuV3.Lemma11_1LatticeCases
+import Functoriality.LiuV3.Lemma11_1LatticeDual
 
+-- Reader-facing restatements (Statements.lean).
+#print axioms LiuV3.Statements.lemma8_1
+#print axioms LiuV3.Statements.preimage_points_left
+#print axioms LiuV3.Statements.quotientMeasure_existsUnique
+#print axioms LiuV3.Statements.enlargement_left_closed
+#print axioms LiuV3.Statements.enlargement_right_closed
+#print axioms LiuV3.Statements.enlargement_graph_relation
+#print axioms LiuV3.Statements.enlargement_smooth
+#print axioms LiuV3.Statements.enlargement_geometricallyConnected
+#print axioms LiuV3.Statements.enlargement_reductive
+#print axioms LiuV3.Statements.enlargement_center
+#print axioms LiuV3.Statements.enlargement_derived
+#print axioms LiuV3.Statements.enlargement_torus_split
+#print axioms LiuV3.Statements.lemma11_1_part1
+#print axioms LiuV3.Statements.selected_weights_closed_immersion
+
+-- Intermediate declarations, in the order they were added (checkpoints 01-09).
 #print axioms LiuV3.graphCharacterRestriction_surjective
 #print axioms LiuV3.enlargementCharacters_eq_ker
 #print axioms LiuV3.enlargementCharacterEquiv
@@ -65,7 +52,6 @@ import Functoriality.LiuV3.ActualTorusCharacters
 #print axioms LiuV3.centralEnlargementRight_surjective
 #print axioms LiuV3.locallyConstant_mem_span_continuousCharacters
 #print axioms LiuV3.locallyConstant_eq_zero_of_integral_mul_character
-#print axioms LiuV3.vectorAdeleQuotient_fourier
 #print axioms LiuV3.vectorAdeleQuotient_fourier_unique
 
 #print axioms LiuV3.finiteField_mulShift_bijective
@@ -104,8 +90,6 @@ import Functoriality.LiuV3.ActualTorusCharacters
 #print axioms LiuV3.vectorAdeleQuotient_pairing_fourier_unique_haar
 
 #print axioms LiuV3.ga_isDescentCoboundary
-#print axioms LiuV3.mapDomain_surjective_of_ga_kernel
-
 #print axioms LiuV3.hasTrivialDescentCocycles_ga
 #print axioms LiuV3.twist_isDescentCocycle
 #print axioms LiuV3.HasTrivialDescentCocycles.of_iso
@@ -117,17 +101,11 @@ import Functoriality.LiuV3.ActualTorusCharacters
 
 #print axioms LiuV3.quotientSectionPoints_rightInverse
 #print axioms LiuV3.quotientSectionPoints_mul_bijective
-#print axioms LiuV3.exists_splitGaFiltered_point_decomposition
-
 #print axioms LiuV3.continuous_sectionPoints
 #print axioms LiuV3.quotientSectionPoints_homeomorph
-#print axioms LiuV3.exists_splitGaFiltered_points_homeomorph
-
 #print axioms LiuV3.hasAdelicCompactCover_ga
 #print axioms LiuV3.hasAdelicCompactCover_extension
 #print axioms LiuV3.SplitGaFiltered.hasAdelicCompactCover
-#print axioms LiuV3.SplitGaFiltered.compactSpace_leftRationalQuotient
-
 #print axioms LiuV3.centerDefiningIdeal_eq_kerOfSurjective
 #print axioms LiuV3.centerCoordinateIso
 #print axioms LiuV3.mkQuotient_comp_centerCoordinateIso_hom
@@ -149,31 +127,11 @@ import Functoriality.LiuV3.ActualTorusCharacters
 #print axioms LiuV3.adelicKernelEquiv
 #print axioms LiuV3.isLocallyElliptic_schemeExtension
 
-#print axioms LiuV3.discreteTopology_rationalSubgroup
-#print axioms LiuV3.isClosed_rationalSubgroup
-#print axioms LiuV3.SplitGaFiltered.exists_isCompact_rational_mul_eq_univ
-#print axioms LiuV3.SplitGaFiltered.isFiniteMeasure_adelicCutoff
-#print axioms LiuV3.SplitGaFiltered.isMulRightInvariant_adelicHaar
-#print axioms LiuV3.SplitGaFiltered.isProbabilityMeasure_adelicQuotientCutoff
-#print axioms LiuV3.SplitGaFiltered.integrable_adelicQuotientCutoff
-#print axioms LiuV3.SplitGaFiltered.integral_adelicQuotientCutoff_mul_right
-
-#print axioms LiuV3.continuous_leftCosetProjection
-#print axioms LiuV3.leftCosetProjection_rational_mul
-#print axioms LiuV3.leftCosetProjection_mul_right
-#print axioms LiuV3.SplitGaFiltered.isProbabilityMeasure_adelicCosetMeasure
-#print axioms LiuV3.SplitGaFiltered.smulInvariantMeasure_adelicCosetMeasure
-
 #print axioms LiuV3.compactOpenMean_eq_integral_comp_surjective
-#print axioms LiuV3.SplitGaFiltered.existsUnique_adelicQuotientProbability
-#print axioms LiuV3.SplitGaFiltered.compactOpenMean_eq_adelicQuotientIntegral
-#print axioms LiuV3.splitGaFiltered_compactOpenMean_compactOpenMean
-
 #print axioms LiuV3.vectorSchemePointsMulEquiv
 #print axioms LiuV3.vectorSchemePointsMulEquiv_mapValue
 #print axioms LiuV3.vectorSchemePointsContinuousMulEquiv
 
-#print axioms LiuV3.vectorSchemeQuotientMap_surjective
 #print axioms LiuV3.vectorSchemeQuotientMap_ker
 #print axioms LiuV3.vectorSchemeQuotientMap_isOpenQuotientMap
 
@@ -183,7 +141,6 @@ import Functoriality.LiuV3.ActualTorusCharacters
 #print axioms LiuV3.weightedMean_rational_normalizer
 #print axioms LiuV3.weightedMean_stages
 
-#print axioms LiuV3.schemeWeightedMean_stages
 #print axioms LiuV3.schemeWeightedMean_mul
 #print axioms LiuV3.kernelConjugation_apply
 #print axioms LiuV3.schemeWeightedMean_rational_left
@@ -216,7 +173,6 @@ import Functoriality.LiuV3.ActualTorusCharacters
 #print axioms LiuV3.pairingOnAdeles_rational_left
 #print axioms LiuV3.vectorQuotient_commutator_lifts
 #print axioms LiuV3.actualRootExchange_fixed_function
-#print axioms LiuV3.lemma8_1_preimage_diagram
 #print axioms LiuV3.lemma8_1_quotient_integrals
 
 #print axioms LiuV3.preimageInclusion_surjective
@@ -224,6 +180,7 @@ import Functoriality.LiuV3.ActualTorusCharacters
 #print axioms LiuV3.preimageKernel_square
 #print axioms LiuV3.preimage_exact
 #print axioms LiuV3.preimage_finiteType
+#print axioms LiuV3.preimage_points
 
 #print axioms LiuV3.vectorProductLeft_surjective
 #print axioms LiuV3.vectorProductRight_surjective
@@ -269,11 +226,63 @@ import Functoriality.LiuV3.ActualTorusCharacters
 #print axioms LiuV3.restrictedCentralGraphIdeal
 #print axioms LiuV3.centralEnlargementTorus_exact
 
+-- Lemma 11.1(1) on the paper's data.
+#print axioms LiuV3.centralizerPoints_le_torusPoints
+#print axioms LiuV3.isMaximalTorus_baseChange_of_centralizerPoints_le
+#print axioms LiuV3.centralEnlargementTorus_splitMaximal
+#print axioms LiuV3.mapDomain_liuGraph
+#print axioms LiuV3.lemma11_1_part1
+
+-- Lemma 11.1(2)-(4): lattice model.
+#print axioms LiuV3.Lemma11_1Lattice.cartanMatrix_mulVec_twoRhoCheck
+#print axioms LiuV3.Lemma11_1Lattice.twoRhoCheck_comp
+#print axioms LiuV3.Lemma11_1Lattice.characterBasis
+#print axioms LiuV3.Lemma11_1Lattice.coe_characterBasis_inl
+#print axioms LiuV3.Lemma11_1Lattice.coe_characterBasis_inr
+#print axioms LiuV3.Lemma11_1Lattice.deltaAct_characterBasis
+#print axioms LiuV3.Lemma11_1Lattice.adjointEquiv_apply
+#print axioms LiuV3.Lemma11_1Lattice.characterBasisS_apply
+#print axioms LiuV3.Lemma11_1Lattice.restrictionEquiv_apply
+#print axioms LiuV3.Lemma11_1Lattice.restrictionEquiv_deltaOn
+#print axioms LiuV3.Lemma11_1Lattice.ceilRho_eq_ceil
+#print axioms LiuV3.Lemma11_1Lattice.zeta_eq_zero_iff_rhoPairing
+#print axioms LiuV3.Lemma11_1Lattice.zeta_eq_zero_or_one
+#print axioms LiuV3.Lemma11_1Lattice.existsUnique_kappa
+#print axioms LiuV3.Lemma11_1Lattice.kappa_deltaOn
+#print axioms LiuV3.Lemma11_1Lattice.two_smul_kappa
+#print axioms LiuV3.Lemma11_1Lattice.zeta_eq_zero_iff
+#print axioms LiuV3.Lemma11_1Lattice.two_smul_kappa_eq_iff
+#print axioms LiuV3.Lemma11_1Lattice.kappa_eq_cocharOfG
+#print axioms LiuV3.Lemma11_1Lattice.sup_eq_top_of_matrix
+#print axioms LiuV3.Lemma11_1Lattice.twoRhoCheck_D4
+#print axioms LiuV3.Lemma11_1Lattice.ceilRho_D4
+#print axioms LiuV3.Lemma11_1Lattice.sup_eq_top_D4
+#print axioms LiuV3.Lemma11_1Lattice.twoRhoCheck_E6
+#print axioms LiuV3.Lemma11_1Lattice.ceilRho_E6
+#print axioms LiuV3.Lemma11_1Lattice.sup_eq_top_E6
+#print axioms LiuV3.Lemma11_1Lattice.twoRhoCheck_E7
+#print axioms LiuV3.Lemma11_1Lattice.ceilRho_E7
+#print axioms LiuV3.Lemma11_1Lattice.zeta_E7
+#print axioms LiuV3.Lemma11_1Lattice.sup_eq_top_E7
+#print axioms LiuV3.Lemma11_1Lattice.exists_two_smul_eq_iff
+#print axioms LiuV3.Lemma11_1Lattice.rhoCheck_mem
+#print axioms LiuV3.Lemma11_1Lattice.outerD4_triality
+#print axioms LiuV3.Lemma11_1Lattice.endsE6_graphPerm
+#print axioms LiuV3.Lemma11_1Lattice.rhoCheck_not_mem_E7
+#print axioms LiuV3.Lemma11_1Lattice.cocharOfG_injective
+#print axioms LiuV3.Lemma11_1Lattice.ker_restrictQuotient
+#print axioms LiuV3.Lemma11_1Lattice.restrictQuotient_surjective
+#print axioms LiuV3.Lemma11_1Lattice.cokerEquiv
+#print axioms LiuV3.Lemma11_1Lattice.finrank_quotientCharacters
+#print axioms LiuV3.Lemma11_1Lattice.finrank_dual_quotientCharacters
+#print axioms LiuV3.Lemma11_1Lattice.free_coker
+#print axioms LiuV3.Lemma11_1Lattice.finrank_coker
+
+-- Lemma 11.1(1)-(2): actual torus of J (checkpoint 10).
 #print axioms LiuV3.productTorusCoordinateMap_points
 #print axioms LiuV3.originalTorusPoint_image
 #print axioms LiuV3.centralizerImage_point_in_productTorus
 #print axioms LiuV3.centralEnlargementTorus_selfCentralizing
-
 #print axioms LiuV3.actualCenterTorusRestriction_comp
 #print axioms LiuV3.actualGraphCharacterRestriction_surjective
 #print axioms LiuV3.actualTorusGraph_characterMap

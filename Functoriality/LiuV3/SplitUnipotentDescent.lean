@@ -2,10 +2,13 @@
 Copyright (c) 2026 Haorui Li and contributors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Functoriality.LiuV3.AdditiveDescent
+import Functoriality.Group.ZExtension.HilbertNinety
+import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic
+import TauCeti.RingTheory.Flat.Amitsur.Basic
 
 /-!
-# Affine split-unipotent descent
+# Affine split-unipotent descent (Liu v3, Lemma 8.1, prerequisite)
+The fppf cocycles of Ga are coboundaries by additive Amitsur exactness.
 Triviality of fppf descent cocycles is stable under extensions of
 actual affine group schemes. A finite series of Ga quotients therefore
 gives trivial cocycles over any affine base, and faithfully flat
@@ -20,6 +23,46 @@ open scoped TensorProduct
 
 universe u
 variable {F : Type u} [CommRing F]
+
+section Ga
+variable {R C : Type u} [CommRing R] [CommRing C]
+variable [Algebra F R] [Algebra F C] [Algebra R C] [IsScalarTower F R C]
+variable [Module.FaithfullyFlat R C]
+
+/-- Every faithfully flat descent cocycle of the actual Ga group scheme is
+a coboundary, using the scalar additive Amitsur theorem. -/
+theorem ga_isDescentCoboundary
+    (n : WithConv (SymmetricAlgebra F F →ₐ[F] C ⊗[R] C))
+    (hn : IsDescentCocycle n) : IsDescentCoboundary n := by
+  let c := Multiplicative.toAdd (AdditiveGroup.gaPointsMulEquiv n)
+  have hc : Algebra.TensorProduct.map (.id R C)
+        (Algebra.TensorProduct.includeLeft : C →ₐ[R] C ⊗[R] C) c +
+        (1 : C) ⊗ₜ[R] c =
+      Algebra.TensorProduct.map (.id R C)
+        (Algebra.TensorProduct.includeRight : C →ₐ[R] C ⊗[R] C) c := by
+    unfold IsDescentCocycle at hn
+    have h := congrArg (fun x => Multiplicative.toAdd (AdditiveGroup.gaPointsMulEquiv x)) hn
+    simp only [map_mul] at h
+    change (AdditiveGroup.gaPointsMulEquiv (AlgHom.mapValue (coproj₁₂ F R C) n)).toAdd +
+      (AdditiveGroup.gaPointsMulEquiv (AlgHom.mapValue (coproj₂₃ F R C) n)).toAdd =
+      (AdditiveGroup.gaPointsMulEquiv (AlgHom.mapValue (coproj₁₃ F R C) n)).toAdd at h
+    simp only [AdditiveGroup.toAdd_gaPointsMulEquiv_mapValue] at h
+    exact h
+  obtain ⟨b, hb⟩ := TauCeti.Amitsur.exists_tmul_one_sub_one_tmul_eq hc
+  refine ⟨(AdditiveGroup.gaPointsMulEquiv (R := F) (A := C)).symm (Multiplicative.ofAdd b), ?_⟩
+  apply (AdditiveGroup.gaPointsMulEquiv (R := F) (A := C ⊗[R] C)).injective
+  apply Multiplicative.toAdd.injective
+  rw [map_mul, map_inv]
+  change c = (AdditiveGroup.gaPointsMulEquiv (AlgHom.mapValue (coprojLeft F R C)
+      (AdditiveGroup.gaPointsMulEquiv.symm (Multiplicative.ofAdd b)))).toAdd -
+    (AdditiveGroup.gaPointsMulEquiv (AlgHom.mapValue (coprojRight F R C)
+      (AdditiveGroup.gaPointsMulEquiv.symm (Multiplicative.ofAdd b)))).toAdd
+  rw [AdditiveGroup.toAdd_gaPointsMulEquiv_mapValue, AdditiveGroup.toAdd_gaPointsMulEquiv_mapValue,
+    MulEquiv.apply_symm_apply]
+  change c = b ⊗ₜ[R] 1 - 1 ⊗ₜ[R] b
+  exact hb.symm
+
+end Ga
 
 /-- Every descent cocycle over any faithfully flat affine cover is trivial. -/
 def HasTrivialDescentCocycles (H : _root_.CommHopfAlgCat.{u} F) : Prop :=
@@ -170,6 +213,7 @@ theorem exists_splitGaFiltered_quotient_section
 
 end LiuV3
 
+#print axioms LiuV3.ga_isDescentCoboundary
 #print axioms LiuV3.hasTrivialDescentCocycles_ga
 #print axioms LiuV3.twist_isDescentCocycle
 #print axioms LiuV3.HasTrivialDescentCocycles.of_iso

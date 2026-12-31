@@ -172,24 +172,9 @@ theorem SplitGaFiltered.hasAdelicCompactCover {H : _root_.CommHopfAlgCat.{0} F}
   | extension h _ hN ihM ihN =>
     exact hasAdelicCompactCover_extension k F h hN ihM ihN
 
-/-- The left quotient N(F) \ N(A) is compact for a split Ga-filtered
-group, with the actual quotient topology. -/
-theorem SplitGaFiltered.compactSpace_leftRationalQuotient {H : _root_.CommHopfAlgCat.{0} F}
-    (h : SplitGaFiltered H) :
-    CompactSpace (Quotient (QuotientGroup.rightRel (schemeRational k F H).range)) := by
-  obtain ⟨K, hK, hcover⟩ := h.hasAdelicCompactCover k F
-  refine ⟨Set.eq_univ_of_forall (fun q => ?_) ▸ hK.image continuous_quotient_mk'⟩
-  obtain ⟨g, rfl⟩ := Quotient.exists_rep q
-  obtain ⟨γ, x, hx, hg⟩ := hcover g
-  refine ⟨x, hx, Quotient.sound ?_⟩
-  change QuotientGroup.rightRel (schemeRational k F H).range x g
-  rw [QuotientGroup.rightRel_apply, hg, mul_inv_cancel_right]
-  exact ⟨γ, rfl⟩
-
 end LiuV3
 
 #print axioms LiuV3.hasAdelicCompactCover_ga
 #print axioms LiuV3.hasAdelicCompactCover_extension
 #print axioms LiuV3.SplitGaFiltered.hasAdelicCompactCover
 
-#print axioms LiuV3.SplitGaFiltered.compactSpace_leftRationalQuotient
