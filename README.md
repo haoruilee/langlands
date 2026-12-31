@@ -22,7 +22,7 @@ Details, the trust model and the per-item Lean names are in
 [liu-v3-audit/README.md](liu-v3-audit/README.md). The development history is in
 [liu-v3-audit/HISTORY.md](liu-v3-audit/HISTORY.md).
 
-**Verification:**  declarations are listed in `Functoriality/LiuV3/Audit.lean`. In one
+**Verification:** 318 declarations are listed in `Functoriality/LiuV3/Audit.lean`. In one
 aggregate `lake env lean --trust=0` run, their transitive axioms are only `propext`,
 `Classical.choice` and `Quot.sound`
 ([log](liu-v3-audit/replay-20261231-final/axioms-aggregate.log),

@@ -69,9 +69,9 @@ does not use it.
   publication or author acceptance is made.
 * **What the audit checks.** `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`
   re-elaborates and kernel-checks the declarations of the audited file and prints the
-  transitive axioms of the  listed declarations. Proofs in imported `.olean` files
+  transitive axioms of the 318 listed declarations. Proofs in imported `.olean` files
   (Mathlib, TauCeti, the overlay's own modules) are not re-checked by this command. The
-  full dependency closure of the  declarations was additionally re-checked with
+  full dependency closure of the 318 declarations was additionally re-checked with
   `leanchecker` ([replay-20261231-final](replay-20261231-final/README.md)).
 * **`audit.py`** rejects error lines, `sorry`, any axiom outside the allowlist in any printed
   axiom list, and any listed declaration without an audit row. It also fails if a
