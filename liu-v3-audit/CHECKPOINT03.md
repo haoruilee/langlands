@@ -9,7 +9,7 @@ New verified progress on Lemma 8.1:
 
 Remaining for Lemma 8.1: implement the paper's exact N,N',X,Y,N_X,N_Y, the compatible character extensions and commutator formula; construct/prove the specific quotient invariant Haar normalizations for these groups and the measure-disintegration/Fubini identities, then prove the nonvanishing implication with the original V and quantifiers. In particular an integral over all characters is not assumed to vanish, and right-translation closure of V is not imposed.
 
-The paper's complete Lemmas 8.1 and 11.1 are not claimed proved. All new declarations listed in Audit.lean have actual individual strict-mode logs in checkpoint03-logs; combined logs preserve the earlier check. See the audit output for the exact count.
+The paper's complete Lemmas 8.1 and 11.1 are not claimed proved. All new declarations listed in Audit.lean have actual individual strict-mode logs in checkpoint03-logs; combined logs preserve the earlier check. 73 declarations in total; see below.
 
 ## Advance on Lemma 11.1
 - `centerDefiningIdeal_eq_kerOfSurjective`, `centerCoordinateIso`,

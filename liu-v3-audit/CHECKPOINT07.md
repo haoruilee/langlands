@@ -34,7 +34,8 @@ isogeny-cover theorem gives reductivity of J.
   center or characteristic restriction is imposed.
 
 These results do not yet assert that J is split; identifying its
-maximal torus, roots and coroots, derived group and center, the
+maximal torus, roots and coroots, derived group and center (the latter two
+since addressed generically in checkpoint 08), the
 shifted basis with automorphisms, cocharacter formula and exceptional
 root cases, and dual group remains open. Lemma 8.1 is as in
 checkpoint 06.

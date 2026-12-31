@@ -96,8 +96,8 @@ set_option maxHeartbeats 1500000 in
 /-- Root exchange on the actual preimage exact diagrams, for one fixed
 automorphic function. No closure of a space of functions under right
 translation is needed. The splitness and commutation hypotheses here
-describe the two preimage diagrams; their construction from N remains
-a separate algebraic-group obligation. -/
+describe the two preimage diagrams; their canonical construction from N
+is given in CanonicalPreimage.lean and CanonicalRootExchange.lean. -/
 theorem rootExchange_on_exact_diagrams
     (hX : IsShortExact pX iX) (hY : IsShortExact pY iY)
     (hK : SplitGaFiltered K)

@@ -2,3 +2,5 @@
 .lake/
 *.olean
 *.ilean
+liu-v3-audit/cache-targets.txt
+liu-v3-audit/axioms-aggregate.log

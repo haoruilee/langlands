@@ -1,0 +1,33 @@
+Langlands v3 overlay (Lean formalization of Lemmas 8.1 and 11.1 of liuxiv:2612.0205v3)
+Copyright 2026 Haorui Li and contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This overlay is applied on top of, and includes material adapted from, Deicyde/Langlands
+(https://github.com/Deicyde/Langlands, commit f87adee19535a35624028a8eb037f29617cfff54),
+licensed under the Apache License, Version 2.0. The adapted files are marked in their headers:
+  Functoriality/LiuV3/CenterCharacters.lean, Functoriality/LiuV3/RationalFourierHaar.lean
+
+The NOTICE file of Deicyde/Langlands at that commit follows:
+
+  Langlands
+  Copyright 2026 The Langlands contributors
+  
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+  
+  The workflow of this repository, and parts of the files below, are adapted from AnabLab/section-conjecture
+  (https://github.com/AnabLab/section-conjecture, commit 88afc854b7b88645159b37ea72d198cf2fb0e0b1), which is
+  licensed under the Apache License, Version 2.0. All of them have been changed for this repository.
+  
+    AGENTS.md, CONTRIBUTING.md, REVIEWING.md
+    .github/workflows/*.yml, .github/ISSUE_TEMPLATE/*, .github/CODEOWNERS
+    scripts/Check.lean, scripts/check.sh, scripts/check-sources.sh, scripts/test-check.sh
+    scripts/common.py, scripts/compare_tasks.py, scripts/classify_pr.py, scripts/claim.py, scripts/stale_claims.py
+    scripts/contributors.py, scripts/review_gate.py, scripts/review_queue.py, scripts/my_work.py
+    scripts/tasks.py, scripts/sync_issues.py, scripts/test_scripts.py
+  
+  This project formalizes the following paper. It does not contain text of the paper, and it is not
+  affiliated with its author.
+  
+    Jihao Liu, Global Langlands functoriality over function fields, liuxiv:2612.0205v1, 28 December 2026,
+    https://jihaoliu.org/abs/2612.0205/

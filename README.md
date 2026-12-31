@@ -1,11 +1,11 @@
 # Langlands v3 — Lean formalization of Lemmas 8.1 and 11.1
 
-This repository contains the independently developed Lean source overlay and verification records for two lemmas of [Jihao Liu, liuxiv:2612.0205v3](https://jihaoliu.org/abs/2612.0205v3/), built on the pinned Apache-2.0 [Deicyde/Langlands](https://github.com/Deicyde/Langlands) infrastructure.
+This repository contains the Lean source overlay (two files, `CenterCharacters.lean` and `RationalFourierHaar.lean`, are adapted from Deicyde/Langlands and marked as such in their headers) and verification records for two lemmas of [Jihao Liu, liuxiv:2612.0205v3](https://jihaoliu.org/abs/2612.0205v3/), built on the pinned Apache-2.0 [Deicyde/Langlands](https://github.com/Deicyde/Langlands) infrastructure.
 
-**Status (checkpoint 08, 2026-12-31):** 175 listed declarations checked with Lean `--trust=0`; their transitive axiom sets use only `propext`, `Classical.choice`, and `Quot.sound`.
+**Status (checkpoint 08, 2026-12-31):** 175 listed declarations checked with Lean `--trust=0`: 17 in the checkpoint-01 aggregate run of `Audit.lean`, and 158 in per-module `lake env lean --trust=0` runs whose logs are concatenated in `liu-v3-audit/axioms.log`. A fresh single aggregate replay of all 175 on 2026-12-31 also passes ([replay record](liu-v3-audit/replay-20261231/README.md)). Their transitive axiom sets use only `propext`, `Classical.choice`, and `Quot.sound`. Imported Mathlib/TauCeti `.olean` files come from the upstream build caches and are not re-checked by this audit.
 
 - **Lemma 8.1:** `LiuV3.lemma8_1_canonical_preimages` proves the nonvanishing implication for genuine adelic quotient integrals and constructs the two preimage sequences from the original quotient map. Independent semantic review against the paper and author acceptance remain pending.
-- **Lemma 11.1:** the actual central graph quotient is smooth, geometrically connected and reductive in arbitrary characteristic. Its scheme-theoretic center and derived group are identified with the original supplementary torus and simple group respectively, and the image of the chosen product torus is proved split. Maximality of that torus, the actual root datum, cocharacter and dual-group conclusions remain **in progress**.
+- **Lemma 11.1:** the central graph quotient J = (G × T)/Z(G) is formalized generically, for an arbitrary group G, supplementary group T and closed immersion Z(G) → T (the paper's T = G_m^m with the fundamental-weight characters is not yet instantiated). Under the respective hypotheses, J is proved smooth, geometrically connected and reductive in arbitrary characteristic, its scheme-theoretic center is the image of T, its derived group is G (for G simple in the sense of `IsSimpleAlgebraicGroup`), and the image of the chosen product torus is a split torus. No single assembled declaration states Lemma 11.1(1) yet. Maximality of that torus, the actual root datum, cocharacter and dual-group conclusions remain **in progress**.
 
 ## Reproduce the checks
 
@@ -18,7 +18,7 @@ bash liu-v3-audit/bootstrap-cache.sh
 bash liu-v3-audit/verify.sh
 ```
 
-The preparation script fetches the exact upstream commit and copies the overlay. The dependency and Lean versions are pinned. Allow approximately 20 GB of free disk space; the full audit closure may require more. The aggregate verification script is provided for independent reproduction; the latest reported results were individual strict module checks, not a fresh clean run of the entire aggregate audit.
+The preparation script fetches the exact upstream commit and copies the overlay. The dependency and Lean versions are pinned. Allow approximately 20 GB of free disk space; the full audit closure may require more. The aggregate verification script is provided for independent reproduction; a fresh clean aggregate run passed on 2026-12-31 (see the replay record).
 
 - [Detailed paper-to-Lean correspondence and credits](liu-v3-audit/README.md)
 - [Latest checkpoint](liu-v3-audit/CHECKPOINT08.md)
