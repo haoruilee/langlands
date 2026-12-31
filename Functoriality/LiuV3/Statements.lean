@@ -9,6 +9,9 @@ import Functoriality.LiuV3.CentralGraphDerived
 import Functoriality.LiuV3.CentralGraphTorus
 import Functoriality.LiuV3.CanonicalCenter
 import Functoriality.LiuV3.Lemma11_1Perfect
+import Functoriality.LiuV3.Lemma11_1ActualAssembly
+import Functoriality.LiuV3.Lemma11_1DualGroup
+import Functoriality.LiuV3.Lemma11_1DualGroupJ
 import Functoriality.LiuV3.Lemma11_1LatticeCases
 import Functoriality.LiuV3.Lemma11_1LatticeDual
 import Functoriality.LiuV3.Lemma11_1LatticePrimitive
@@ -356,6 +359,34 @@ group of the actual torus image in `J` with the same kind of kernel lattice, for
 * (4), lattice part only: `cocharOfG_injective`, `cokerEquiv` (`X^*(A) = X_*(J/G)`),
   `free_coker`, `finrank_coker` (`dim A = #m`). Not formalized: the dual group `Ĵ` itself,
   simple connectedness of its derived group, surjectivity of `Ĵ → Ĝ` and centrality of `A`.
+-/
+
+/-! ## Lemma 11.1(1)–(3) on the actual J for G of Dynkin type t (pp. 146–148)
+
+`Lemma11_1ActualAssembly.lean`: `lemma11_1_actual` (and `lemma11_1_actual_D4/E6/E7` for the
+paper's choices of m). The hypothesis on G is `PinnedSimplyConnectedOfType U hred t ht`: an
+isomorphism of the actual root datum of (G, U) with the simply connected root datum of the
+irreducible Dynkin type t (G split, simple, simply connected; semisimplicity is derived). The
+selected characters are the actual fundamental weights `selectedWeights e ν`. Conclusions: all of
+`Lemma11_1Part1`; on `X^*(T_J)` (group-like elements of the actual torus of J, rank r + m) the
+basis of simple roots and `χ_i = (ϖ_i − n_i α_i, ε_i)`; `X^*(T_J) ≅ X^*(S) × ℤ^m`; the simple roots
+are a basis of `X^*(S)`; `Q ≅ X^*(S)`; every coroot of G is primitive in `X_*(T_J)`; the unique κ
+with `2κ = 2ρ∨ + ζ` and `κ = ρ∨ ⇔ ρ∨ ∈ X_*(T_G)`.
+Caveats: `X^*(S)` is defined as `X^*(T_J)/⟨χ_i⟩` (S is not built as a subgroup scheme), and
+"S ≅ maximal torus of G_ad" is the character statement `Q ≅ X^*(S)`. "The coroots of J are the
+images of the coroots of G" is not yet proved, so primitivity is stated for those images. Δ is not
+yet formalized. No example of a G satisfying the hypothesis is formalized yet.
+
+## Lemma 11.1(4) (p. 147)
+
+`Lemma11_1DualGroupJ.lean`: absolute root data `absoluteRootDataJ` of the actual J, and
+`lemma11_1_part4_dual_simplyConnected`: for every absolute root datum D of J,
+`X ⧸ ℤΦ(D)` is torsion-free, which is the **root-datum form** of "Ĵ has simply connected derived
+group" (stated for `D.rootDatum.flip`, not yet for the group `DualGroup D`).
+`Lemma11_1DualGroup.lean`, lattice model: `rootDatumJ`, `rootDatumHom` (G ⊂ J on root data),
+`lemma11_1_part4_rootDatum`: T_Ĵ → T_Ĝ surjective on characters, `X^*(A) ≅ X_*(J/G)` free of rank
+`#m`, roots of Ĵ trivial on A. Not yet: the homomorphism of dual groups Ĵ → Ĝ, its surjectivity and
+its kernel as groups.
 -/
 
 end LiuV3.Statements

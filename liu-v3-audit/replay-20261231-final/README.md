@@ -1,16 +1,14 @@
-# Aggregate replay of the 253-declaration tree, 2026-12-31
+# Aggregate replay of the current tree, 2026-12-31
 
 Pinned checkout from `prepare-upstream.sh` + `bootstrap-cache.sh` (Deicyde/Langlands f87adee,
-Lean v4.38.0-rc2, Mathlib 3b556f8, TauCeti cfcbe3f), after the tidy-up and the Lemma 11.1
-extension (`Lemma11_1Geometry*.lean`, `Lemma11_1Lattice*.lean`), merged with checkpoint 10
-(`CentralGraphTorusMaximal.lean`, `ActualTorusCharacters.lean`).
+Lean v4.38.0-rc2, Mathlib 3b556f8, TauCeti cfcbe3f), current overlay.
 
 - `LAKE_ARTIFACT_CACHE=true lake build Functoriality.LiuV3.Audit`: `Build completed successfully`, exit 0.
-- `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`: exit 0, 253 rows (`axioms-aggregate.log`).
-- `python3 liu-v3-audit/audit.py axioms-aggregate.log`: PASS, 253 declarations (`audit.out`,
+- `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`: exit 0, 296 rows (`axioms-aggregate.log`).
+- `python3 liu-v3-audit/audit.py axioms-aggregate.log`: PASS, 296 declarations (`audit.out`,
   copied to `../axiom-audit.txt`).
 - Full dependency closure re-checked by the kernel: `leanexport Functoriality.LiuV3.Audit -- <the
-  253 names>` (123512 declarations, all 253 audited names present; the only axioms in the export
+  296 names>` (124711 declarations, all 296 audited names present; the only axioms in the export
   are `propext`, `Classical.choice`, `Quot.sound`), then `leanchecker --from-export`:
   "Lean default kernel accepts the solution", exit 0 (`leanchecker.out`).
 

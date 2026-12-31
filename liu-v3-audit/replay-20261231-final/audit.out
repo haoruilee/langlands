@@ -11,7 +11,9 @@ LiuV3.Lemma11_1Lattice.cocharOfG_injective: Classical.choice, Quot.sound, propex
 LiuV3.Lemma11_1Lattice.coe_characterBasis_inl: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.coe_characterBasis_inr: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.cokerEquiv: Classical.choice, Quot.sound, propext
+LiuV3.Lemma11_1Lattice.coweightMap_injective: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.deltaAct_characterBasis: Classical.choice, Quot.sound, propext
+LiuV3.Lemma11_1Lattice.dual_root_mem_range: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.endsE6_graphPerm: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.existsUnique_kappa: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.exists_two_smul_eq_iff: Classical.choice, Quot.sound, propext
@@ -22,15 +24,20 @@ LiuV3.Lemma11_1Lattice.free_coker: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.isPrimitive_cocharOfG: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.isPrimitive_cocharOfG_coroot: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.isPrimitive_coroot: Classical.choice, Quot.sound, propext
+LiuV3.Lemma11_1Lattice.isTorsionFree_quotient_corootSpan_dual: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.kappa_deltaOn: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.kappa_eq_cocharOfG: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.ker_restrictQuotient: Classical.choice, Quot.sound, propext
+LiuV3.Lemma11_1Lattice.lemma11_1_part4_rootDatum: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.outerD4_triality: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.restrictQuotient_surjective: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.restrictionEquiv_apply: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.restrictionEquiv_deltaOn: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.rhoCheck_mem: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.rhoCheck_not_mem_E7: Classical.choice, Quot.sound, propext
+LiuV3.Lemma11_1Lattice.rootDatumHom: Classical.choice, Quot.sound, propext
+LiuV3.Lemma11_1Lattice.rootDatumJ: Classical.choice, Quot.sound, propext
+LiuV3.Lemma11_1Lattice.rootSpan_rootDatumJ: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.sup_eq_top_D4: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.sup_eq_top_E6: Classical.choice, Quot.sound, propext
 LiuV3.Lemma11_1Lattice.sup_eq_top_E7: Classical.choice, Quot.sound, propext
@@ -63,6 +70,9 @@ LiuV3.Statements.lemma8_1: Classical.choice, Quot.sound, propext
 LiuV3.Statements.preimage_points_left: Classical.choice, Quot.sound, propext
 LiuV3.Statements.quotientMeasure_existsUnique: Classical.choice, Quot.sound, propext
 LiuV3.Statements.selected_weights_closed_immersion: Classical.choice, Quot.sound, propext
+LiuV3.absoluteRootDataG: Classical.choice, Quot.sound, propext
+LiuV3.absoluteRootDataJ: Classical.choice, Quot.sound, propext
+LiuV3.absoluteRootDataOfSplit: Classical.choice, Quot.sound, propext
 LiuV3.actualAnnihilator_exact: Classical.choice, Quot.sound, propext
 LiuV3.actualCenterCoordinateIso: Classical.choice, Quot.sound, propext
 LiuV3.actualCenterTorusRestriction_comp: Classical.choice, Quot.sound, propext
@@ -75,12 +85,15 @@ LiuV3.actualGraphCharacterRestriction_surjective: Classical.choice, Quot.sound, 
 LiuV3.actualRootExchange_fixed_function: Classical.choice, Quot.sound, propext
 LiuV3.actualRootLattice_mem_iff_of_rootDatumEquiv: Classical.choice, Quot.sound, propext
 LiuV3.actualRootLattice_toAddSubgroup_eq_rootSpan: Classical.choice, Quot.sound, propext
+LiuV3.actualSimpleRoot_eq: Classical.choice, Quot.sound, propext
 LiuV3.actualTorusGraph_characterMap: Classical.choice, Quot.sound, propext
+LiuV3.actualTwoRhoCheck_eq_sum: Classical.choice, Quot.sound, propext
 LiuV3.actualWeightEnlargementLeft_surjective: Classical.choice, Quot.sound, propext
 LiuV3.actualWeightGraph: Classical.choice, Quot.sound, propext
 LiuV3.adeleCoordinate: Classical.choice, Quot.sound, propext
 LiuV3.adele_character_rational_frequency: Classical.choice, Quot.sound, propext
 LiuV3.adelicKernelEquiv: Classical.choice, Quot.sound, propext
+LiuV3.bijective_liuAdjointMap: Classical.choice, Quot.sound, propext
 LiuV3.bounded_repartition_of_continuous_adele_character: Classical.choice, Quot.sound, propext
 LiuV3.centerCoordinateIso: Classical.choice, Quot.sound, propext
 LiuV3.centerDefiningIdeal_eq_kerOfSurjective: Classical.choice, Quot.sound, propext
@@ -130,7 +143,9 @@ LiuV3.enlargementCharacters_eq_ker: Classical.choice, Quot.sound, propext
 LiuV3.enlargementCoordinateEquiv: Classical.choice, Quot.sound, propext
 LiuV3.enlargementCoordinateEquiv_center_single: Classical.choice, Quot.sound, propext
 LiuV3.existsUnique_linearFunctional_of_addChar: Classical.choice, Quot.sound, propext
+LiuV3.existsUnique_liuKappa: Classical.choice, Quot.sound, propext
 LiuV3.existsUnique_vectorExtension_adelicQuotientProbability: Classical.choice, Quot.sound, propext
+LiuV3.exists_basis_liuTorusCharacters: Classical.choice, Quot.sound, propext
 LiuV3.exists_compactOpenSubgroup_vectorExtension_cover: Classical.choice, Quot.sound, propext
 LiuV3.exists_divisor_box_subset: Classical.choice, Quot.sound, propext
 LiuV3.exists_nontrivial_constant_character: Classical.choice, Quot.sound, propext
@@ -162,17 +177,39 @@ LiuV3.isLocallyElliptic_vectorExtension: Classical.choice, Quot.sound, propext
 LiuV3.isLocallyElliptic_vectorSchemePoints: Classical.choice, Quot.sound, propext
 LiuV3.isMaximalTorus_baseChange_of_centralizerPoints_le: Classical.choice, Quot.sound, propext
 LiuV3.isOpen_adele_character_kernel: Classical.choice, Quot.sound, propext
+LiuV3.isPrimitive_liuCocharOfG_coroot: Classical.choice, Quot.sound, propext
+LiuV3.isTorsionFree_quotient_corootSpan_dual_actual: Classical.choice, Quot.sound, propext
 LiuV3.kernelConjugation_apply: Classical.choice, Quot.sound, propext
 LiuV3.le_definingIdeal_of_rootHom: Classical.choice, Quot.sound, propext
+LiuV3.lemma11_1_actual: Classical.choice, Quot.sound, propext
+LiuV3.lemma11_1_actual_D4: Classical.choice, Quot.sound, propext
+LiuV3.lemma11_1_actual_E6: Classical.choice, Quot.sound, propext
+LiuV3.lemma11_1_actual_E7: Classical.choice, Quot.sound, propext
 LiuV3.lemma11_1_part1: Classical.choice, Quot.sound, propext
 LiuV3.lemma11_1_part1_of_semisimple: Classical.choice, Quot.sound, propext
+LiuV3.lemma11_1_part4_dual_simplyConnected: Classical.choice, Quot.sound, propext
 LiuV3.lemma8_1_canonical_preimages: Classical.choice, Quot.sound, propext
 LiuV3.lemma8_1_quotient_integrals: Classical.choice, Quot.sound, propext
+LiuV3.liuCharacterBasisS_apply: Classical.choice, Quot.sound, propext
+LiuV3.liuCharacterEquiv: Classical.choice, Quot.sound, propext
+LiuV3.liuCharacterWeights_basis_inl: Classical.choice, Quot.sound, propext
+LiuV3.liuCharacterWeights_basis_inr: Classical.choice, Quot.sound, propext
+LiuV3.liuCharacterWeights_spec: Classical.choice, Quot.sound, propext
+LiuV3.liuCocharOfCenter_eq: Classical.choice, Quot.sound, propext
+LiuV3.liuCocharOfG_coweightEquiv: Classical.choice, Quot.sound, propext
+LiuV3.liuGenerates_D4: Classical.choice, Quot.sound, propext
+LiuV3.liuGenerates_E6: Classical.choice, Quot.sound, propext
+LiuV3.liuGenerates_E7: Classical.choice, Quot.sound, propext
+LiuV3.liuGenerates_of_sup_eq_top: Classical.choice, Quot.sound, propext
+LiuV3.liuKappa_eq_liuCocharOfG: Classical.choice, Quot.sound, propext
+LiuV3.liuRestrictionEquiv_apply: Classical.choice, Quot.sound, propext
+LiuV3.liuTJPullback_injective: Classical.choice, Quot.sound, propext
 LiuV3.locallyConstant_eq_zero_of_integral_mul_character: Classical.choice, Quot.sound, propext
 LiuV3.locallyConstant_mem_span_continuousCharacters: Classical.choice, Quot.sound, propext
 LiuV3.mapDomain_liuGraph: Classical.choice, Quot.sound, propext
 LiuV3.mapDomain_surjective_of_splitGaFiltered_kernel: Classical.choice, Quot.sound, propext
 LiuV3.mapDomain_surjective_of_trivialDescent_kernel: Classical.choice, Quot.sound, propext
+LiuV3.mem_actualEnlargementCharacters_iff: Classical.choice, Quot.sound, propext
 LiuV3.mkQuotient_comp_centerCoordinateIso_hom: Classical.choice, Quot.sound, propext
 LiuV3.nonempty_actualEnlargementCharacters_mulEquiv: Classical.choice, Quot.sound, propext
 LiuV3.nonempty_mulEquiv_of_finiteIndex: Classical.choice, Quot.sound, propext
@@ -188,6 +225,8 @@ LiuV3.preimage_points: Classical.choice, Quot.sound, propext
 LiuV3.productTorusCoordinateMap_points: Classical.choice, Quot.sound, propext
 LiuV3.productTorusCoordinateMap_surjective: Classical.choice, Quot.sound, propext
 LiuV3.product_derivedDefiningIdeal_mem_iff: Classical.choice, Quot.sound, propext
+LiuV3.pullback_liuCharacterEquiv: Classical.choice, Quot.sound, propext
+LiuV3.pullback_liuTorusCharactersEquiv: Classical.choice, Quot.sound, propext
 LiuV3.quotientIsoOfSameKernel: Classical.choice, Quot.sound, propext
 LiuV3.quotientIsoOfSameKernel_hom_comp: Classical.choice, Quot.sound, propext
 LiuV3.quotientSectionPoints_homeomorph: Classical.choice, Quot.sound, propext
@@ -220,6 +259,7 @@ LiuV3.schemeWeightedMean_stages_vectorExtension: Classical.choice, Quot.sound, p
 LiuV3.selectedWeightEnlargementLeft_surjective: Classical.choice, Quot.sound, propext
 LiuV3.selectedWeightGraph: Classical.choice, Quot.sound, propext
 LiuV3.selectedWeightGraph_surjective: Classical.choice, Quot.sound, propext
+LiuV3.semisimple_of_rootDatumEquiv: Classical.choice, Quot.sound, propext
 LiuV3.simple_derivedDefiningIdeal_eq_bot: Classical.choice, Quot.sound, propext
 LiuV3.splitGaFiltered_isOpenQuotientMap: Classical.choice, Quot.sound, propext
 LiuV3.splitMaximalTorusOfKer: Classical.choice, Quot.sound, propext
@@ -229,6 +269,8 @@ LiuV3.torusGraphQuotient_exact: Classical.choice, Quot.sound, propext
 LiuV3.torusGraphQuotient_isIsogeny: Classical.choice, Quot.sound, propext
 LiuV3.torusGraph_exact: Classical.choice, Quot.sound, propext
 LiuV3.twist_isDescentCocycle: Classical.choice, Quot.sound, propext
+LiuV3.two_smul_liuKappa: Classical.choice, Quot.sound, propext
+LiuV3.two_smul_liuKappa_eq_iff: Classical.choice, Quot.sound, propext
 LiuV3.vectorAdeleQuotient_character_rational_frequency: Classical.choice, Quot.sound, propext
 LiuV3.vectorAdeleQuotient_fourier_unique: Classical.choice, Quot.sound, propext
 LiuV3.vectorAdeleQuotient_pairing_fourier_unique_haar: Classical.choice, Quot.sound, propext
@@ -244,6 +286,7 @@ LiuV3.vectorSchemePointsMulEquiv_mapValue: Classical.choice, Quot.sound, propext
 LiuV3.vectorSchemeQuotientMap_isOpenQuotientMap: Classical.choice, Quot.sound, propext
 LiuV3.vectorSchemeQuotientMap_ker: Classical.choice, Quot.sound, propext
 LiuV3.vector_adele_character_rational_frequency: Classical.choice, Quot.sound, propext
+LiuV3.weightEquiv_liuWeights: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_eq_vectorExtension_quotientIntegral: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_integrand_periodic: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_isLocallyConstant_of_right_open: Classical.choice, Quot.sound, propext
@@ -251,5 +294,5 @@ LiuV3.weightedMean_mul: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_rational_normalizer: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_right_invariant: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_stages: Classical.choice, Quot.sound, propext
-PASS: 253 listed declarations, standard axioms only.
+PASS: 296 listed declarations, standard axioms only.
 Intermediate proof audit ONLY. This does not certify Lemmas 8.1 or 11.1.

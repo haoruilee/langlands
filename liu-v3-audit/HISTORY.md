@@ -369,3 +369,12 @@ torus decomposition and cocharacter results, and actual dual-group
 short exact sequence. The full Lemma 11.1 is not claimed.
 
 Note: `Lemma11_1Rank.lean` (round 2) proves the same rank statement by a lattice argument; the two proofs are independent cross-checks, and `lemma11_1_part1` uses the former.
+
+## 2026-12-31: round 3
+
+* `Lemma11_1Bridge*.lean`, `Lemma11_1Actual*.lean`: Lemma 11.1(1)–(3) on the actual J for G whose actual
+  root datum is the simply connected one of a Dynkin type (`lemma11_1_actual`); semisimplicity derived.
+* `Lemma11_1DualGroup*.lean`: absolute root data of G and J in any characteristic; Ĵ_der simply connected in
+  root-datum form; the lattice-model part of (4).
+* Referees: sound, with caveats (character-level S and G_ad; coroots of J as images; Δ; dual group
+  statements at root-datum level), recorded in README.md.

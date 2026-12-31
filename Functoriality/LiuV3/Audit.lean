@@ -21,6 +21,9 @@ import Functoriality.LiuV3.Lemma11_1LatticeCases
 import Functoriality.LiuV3.Lemma11_1LatticeDual
 import Functoriality.LiuV3.Lemma11_1LatticePrimitive
 import Functoriality.LiuV3.Lemma11_1Perfect
+import Functoriality.LiuV3.Lemma11_1ActualAssembly
+import Functoriality.LiuV3.Lemma11_1DualGroup
+import Functoriality.LiuV3.Lemma11_1DualGroupJ
 import Functoriality.LiuV3.ActualTorusRank
 import Functoriality.LiuV3.ActualRootLatticeBridge
 
@@ -321,3 +324,49 @@ import Functoriality.LiuV3.ActualRootLatticeBridge
 #print axioms LiuV3.actualEnlargement_splitMaximalTorus_rank
 #print axioms LiuV3.actualRootLattice_toAddSubgroup_eq_rootSpan
 #print axioms LiuV3.actualRootLattice_mem_iff_of_rootDatumEquiv
+
+-- Round 3: Lemma 11.1(1)-(3) on the actual J; Lemma 11.1(4) (root data; Ĵ_der simply connected).
+#print axioms LiuV3.weightEquiv_liuWeights
+#print axioms LiuV3.liuGenerates_of_sup_eq_top
+#print axioms LiuV3.liuGenerates_D4
+#print axioms LiuV3.liuGenerates_E6
+#print axioms LiuV3.liuGenerates_E7
+#print axioms LiuV3.semisimple_of_rootDatumEquiv
+#print axioms LiuV3.pullback_liuTorusCharactersEquiv
+#print axioms LiuV3.liuTJPullback_injective
+#print axioms LiuV3.mem_actualEnlargementCharacters_iff
+#print axioms LiuV3.liuCharacterEquiv
+#print axioms LiuV3.pullback_liuCharacterEquiv
+#print axioms LiuV3.liuCharacterWeights_spec
+#print axioms LiuV3.actualSimpleRoot_eq
+#print axioms LiuV3.liuCharacterWeights_basis_inl
+#print axioms LiuV3.liuCharacterWeights_basis_inr
+#print axioms LiuV3.exists_basis_liuTorusCharacters
+#print axioms LiuV3.liuRestrictionEquiv_apply
+#print axioms LiuV3.liuCharacterBasisS_apply
+#print axioms LiuV3.bijective_liuAdjointMap
+#print axioms LiuV3.liuCocharOfG_coweightEquiv
+#print axioms LiuV3.liuCocharOfCenter_eq
+#print axioms LiuV3.isPrimitive_liuCocharOfG_coroot
+#print axioms LiuV3.actualTwoRhoCheck_eq_sum
+#print axioms LiuV3.existsUnique_liuKappa
+#print axioms LiuV3.two_smul_liuKappa
+#print axioms LiuV3.two_smul_liuKappa_eq_iff
+#print axioms LiuV3.liuKappa_eq_liuCocharOfG
+#print axioms LiuV3.lemma11_1_actual
+#print axioms LiuV3.lemma11_1_actual_D4
+#print axioms LiuV3.lemma11_1_actual_E6
+#print axioms LiuV3.lemma11_1_actual_E7
+#print axioms LiuV3.Lemma11_1Lattice.rootDatumJ
+#print axioms LiuV3.Lemma11_1Lattice.rootDatumHom
+#print axioms LiuV3.Lemma11_1Lattice.rootSpan_rootDatumJ
+#print axioms LiuV3.Lemma11_1Lattice.isTorsionFree_quotient_corootSpan_dual
+#print axioms LiuV3.Lemma11_1Lattice.coweightMap_injective
+#print axioms LiuV3.Lemma11_1Lattice.dual_root_mem_range
+#print axioms LiuV3.Lemma11_1Lattice.lemma11_1_part4_rootDatum
+#print axioms LiuV3.isTorsionFree_quotient_corootSpan_dual_actual
+#print axioms LiuV3.absoluteRootDataOfSplit
+#print axioms LiuV3.absoluteRootDataOfSplit
+#print axioms LiuV3.absoluteRootDataG
+#print axioms LiuV3.absoluteRootDataJ
+#print axioms LiuV3.lemma11_1_part4_dual_simplyConnected
