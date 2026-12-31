@@ -17,6 +17,8 @@ import Functoriality.LiuV3.CharacteristicTwo
 import Functoriality.LiuV3.Lemma11_1Geometry
 import Functoriality.LiuV3.CentralGraphTorusMaximal
 import Functoriality.LiuV3.ActualTorusCharacters
+import Functoriality.LiuV3.ActualTorusRank
+import Functoriality.LiuV3.ActualRootLatticeBridge
 import Functoriality.LiuV3.Lemma11_1LatticeCases
 import Functoriality.LiuV3.Lemma11_1LatticeDual
 
@@ -291,3 +293,11 @@ import Functoriality.LiuV3.Lemma11_1LatticeDual
 #print axioms LiuV3.quotientIsoOfSameKernel_hom_comp
 #print axioms LiuV3.actualEnlargementTorusCharacterIso
 #print axioms LiuV3.actualEnlargementTorusCharacterIso_comp
+
+#print axioms LiuV3.splitTorusCoordinate_krullDim
+#print axioms LiuV3.actualEnlargementTorus_krullDim
+#print axioms LiuV3.actualEnlargementTorus_rank
+#print axioms LiuV3.actualEnlargement_splitMaximalTorus_rank
+
+#print axioms LiuV3.actualRootLattice_toAddSubgroup_eq_rootSpan
+#print axioms LiuV3.actualRootLattice_mem_iff_of_rootDatumEquiv

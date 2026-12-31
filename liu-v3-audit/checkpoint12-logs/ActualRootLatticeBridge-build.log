@@ -1,0 +1,3 @@
+ℹ [16849/16850] Built Functoriality.LiuV3.ActualRootLatticeBridge (41s)
+info: Functoriality/LiuV3/ActualRootLatticeBridge.lean:64:0: 'LiuV3.actualRootLattice_toAddSubgroup_eq_rootSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/ActualRootLatticeBridge.lean:65:0: 'LiuV3.actualRootLattice_mem_iff_of_rootDatumEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -17,7 +17,8 @@ The history of the development is in [HISTORY.md](HISTORY.md).
 | 8.1: the measures du on [N_X], [N_Y] | proved to exist uniquely | `existsUnique_vectorExtension_adelicQuotientProbability` |
 | **11.1 (1)** on the paper's data (T = G_m^m, z ↦ (z, (ϖ_i(z)⁻¹))): J reductive and **split** (the image of T_G × G_m^m is a split **maximal** torus), G ⊂ J and G_m^m ⊂ J closed, center = G_m^m with Z(G) ∋ z ↦ (ϖ_i(z)), derived group = G; any characteristic | **proved**, with hypotheses G semisimple, perfect (D(G) = G) and with split maximal torus, in place of "split simple simply connected" (implied by the paper's G, but the implication is not formalized) | `lemma11_1_part1` (`Lemma11_1Geometry.lean`) |
 | 11.1 (1): the torus image S is self-centralizing, C_J(S) = S as subgroup schemes | proved (checkpoint 10, generic) | `centralEnlargementTorus_selfCentralizing` |
-| 11.1 (1): rank of T_J is r + m; any coroot is primitive in X_*(T_J) | **open** | |
+| 11.1 (1): rank of T_J is r + m | **proved**, checkpoint 12 | `ActualTorusRank.lean` |
+| 11.1 (1): any coroot is primitive in X_*(T_J) | **open** | |
 | 11.1 (1), generic building blocks (arbitrary G, T, χ : Z(G) → T) | proved | `centralEnlargement_{reductive,centerIso,derivedIso,graph_relation}`, `centralEnlargementTorus_splitMaximal` |
 | **11.1 (2)**: simple roots and χ_i = (ϖ_i − n_i α_i, ε_i) form a basis of X*(T_J), permuted by Δ; T_J = S × G_m^m compatibly with Δ; S ≅ maximal torus of G_ad | **proved in the lattice model** (any Dynkin type, simply connected root datum; X*(S) := X*(T_J)/⟨χ_i⟩) | `Lemma11_1Lattice.lean`: `characterBasis`, `deltaAct_characterBasis`, `restrictionEquiv_deltaOn`, `adjointEquiv` |
 | **11.1 (3)**: unique Δ-fixed κ, 2κ = 2ρ∨ + ζ, κ = ρ∨ ⇔ ρ∨ ∈ X_*(T_G); D4 n_i = 3, E6 n_i = 8, E7 n_i = 14 and ζ = inclusion of the center; ρ∨ ∈ X_*(T_G) in types D4, E6, E8, F4, G2 | **proved in the lattice model** | `existsUnique_kappa`, `kappa_deltaOn`, `two_smul_kappa`, `two_smul_kappa_eq_iff`; `Lemma11_1LatticeCases.lean` |
@@ -119,3 +120,5 @@ Deicyde/Langlands, TauCeti and Mathlib developers are credited for the
 reused infrastructure; their licenses and copyright notices must be
 preserved. Apache-2.0 applies to the overlay; prior work remains under
 its respective license. Final contributor credit to be agreed together.
+
+[Checkpoint 12](CHECKPOINT12.md) adds the actual rank r+m and identifies the actual root lattice with the root span of the actual root datum, with transport along root-datum isomorphisms. Six additional declarations pass individual strict checks (total 237). The full dependency replay continues to cover the previous 231.
