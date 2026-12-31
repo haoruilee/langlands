@@ -405,3 +405,13 @@ Note: `Lemma11_1Rank.lean` (round 2) proves the same rank statement by a lattice
 * `Lemma11_1TorusS*.lean`: S = ker χ as a closed subgroup scheme of T_J; S ≅ G_m^rank; T_J ≅ S × G_m^m;
   S ≅ T_ad = T_G/Z(G); T_ad a split maximal torus of G_ad; J/Z(J) ≅ G_ad. Referees: FAITHFUL-WITH-CAVEATS
   (docstrings, fixed).
+
+## 2026-12-31: round 4 (part 4)
+
+* `Lemma11_1DualGroupApply*/KernelDim*/KernelCentral/Assembly.lean`: all of Lemma 11.1(4) for the actual J
+  (`lemma11_1_part4`): pinned Ĵ → Ĝ dual to G ⊂ J, surjective, kernel a central torus with
+  X*(A) = X_*(J/G) canonically, dim A = #m. Key step: in char 0 a normal subgroup containing a central
+  subgroup of the same dimension is central. Referees: FAITHFUL-WITH-CAVEATS (wording, fixed).
+* `Lemma11_1Delta*.lean`: Δ at root-datum level: faithful action on J's actual root datum, permuting
+  simple roots and χ_j, compatible with T_J = S × G_m^m, κ fixed, S preserved. Referee:
+  FAITHFUL-WITH-CAVEATS (fixed). Not formalized: Δ acting on the group schemes.

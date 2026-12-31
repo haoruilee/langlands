@@ -27,12 +27,15 @@ import Functoriality.LiuV3.Lemma11_1DualGroupJ
 import Functoriality.LiuV3.Lemma11_1DualGroupSC
 import Functoriality.LiuV3.Lemma11_1DualGroupSurj
 import Functoriality.LiuV3.Lemma11_1DualGroupKernel
+import Functoriality.LiuV3.Lemma11_1DualGroupAssembly
 import Functoriality.LiuV3.ActualTorusRank
 import Functoriality.LiuV3.ActualRootLatticeBridge
 import Functoriality.LiuV3.Lemma11_1ExampleSL
 import Functoriality.LiuV3.Lemma11_1RootsJActual
 import Functoriality.LiuV3.Lemma11_1RootsJCorootActual
 import Functoriality.LiuV3.Lemma11_1TorusSAssembly
+import Functoriality.LiuV3.Lemma11_1DeltaActual
+import Functoriality.LiuV3.Lemma11_1DeltaTorusS
 
 -- Reader-facing restatements (Statements.lean).
 #print axioms LiuV3.Statements.lemma8_1
@@ -538,3 +541,59 @@ import Functoriality.LiuV3.Lemma11_1TorusSAssembly
 #print axioms LiuV3.toLinearMap_coroot_eq_zero_of_isGroupLikeElem
 #print axioms LiuV3.coordinateMap_liuJCharacter
 #print axioms LiuV3.toLinearMap_coroot_liuJCharacter
+#print axioms LiuV3.actualDiagramAutHom
+#print axioms LiuV3.actualDiagramAutHom_weightEquiv_apply
+#print axioms LiuV3.actualDiagramAut_simpleIndex
+#print axioms LiuV3.liuDeltaAutHom
+#print axioms LiuV3.liuSLatticeEquiv_liuDelta
+#print axioms LiuV3.liuRootRestriction_liuDelta
+#print axioms LiuV3.liuCenterCharRestriction_liuDelta
+#print axioms LiuV3.liuDelta_simpleIndex
+#print axioms LiuV3.liuDeltaAutHom_injective
+#print axioms LiuV3.pullback_liuTJChi
+#print axioms LiuV3.liuDelta_liuTJChi
+#print axioms LiuV3.restrictionEquiv_liuDelta
+#print axioms LiuV3.liuTJKappa_liuDelta
+#print axioms LiuV3.liuSLatticeEquiv_root_simple
+#print axioms LiuV3.liuTJKappa_root
+#print axioms LiuV3.liuTJKappa_chi
+#print axioms LiuV3.liuTJKappa_unique
+#print axioms LiuV3.rootDatumAutCongr
+#print axioms LiuV3.Lemma11_1Lattice.deltaEquiv
+#print axioms LiuV3.Lemma11_1Lattice.deltaOn_rootJ
+#print axioms LiuV3.Lemma11_1Lattice.deltaAutJ
+#print axioms LiuV3.Lemma11_1Lattice.deltaAutJHom
+#print axioms LiuV3.liuDeltaX
+#print axioms LiuV3.liuDeltaX_liuCharacterBasis
+#print axioms LiuV3.liuDeltaTJ
+#print axioms LiuV3.liuDeltaTJ_val
+#print axioms LiuV3.map_liuSIdeal_liuDeltaTJ
+#print axioms LiuV3.lemma11_1_part4_surjective
+#print axioms LiuV3.lemma11_1_part4_torusKernel
+#print axioms LiuV3.lemma11_1_part4_actual
+#print axioms LiuV3.baseJ
+#print axioms LiuV3.liuDualHom
+#print axioms LiuV3.liuDualHom_coweightMap_injective
+#print axioms LiuV3.liuDualHomCokerEquiv
+#print axioms LiuV3.liuDualHom_coker
+#print axioms LiuV3.liuBaseG_support
+#print axioms LiuV3.liuDualHom_weightMap_apply
+#print axioms LiuV3.liuDualHom_weightMap
+#print axioms LiuV3.toLinearMap_liuDualHom_coweightMap
+#print axioms LiuV3.liuKerRestrictionEquiv
+#print axioms LiuV3.coe_liuKerRestrictionEquiv
+#print axioms LiuV3.liuCokerEquiv
+#print axioms LiuV3.liuCokerEquiv_mk
+#print axioms LiuV3.lemma11_1_part4
+#print axioms LiuV3.centerQuotientCenterTrivial
+#print axioms LiuV3.isCentral_of_isNormal_of_le_of_ringKrullDim_eq
+#print axioms LiuV3.DualGroup.normalCentralOfDimEq
+#print axioms LiuV3.lemma11_1_part4_kernel
+#print axioms LiuV3.lemma11_1_part4_kernelDim
+#print axioms LiuV3.lemma11_1_part4_kernel_le_torus_of
+#print axioms LiuV3.DualGroup.ncard_nontrivialAdjointWeights
+#print axioms LiuV3.DualGroup.ringKrullDim_coord
+#print axioms LiuV3.PinnedHom.ringKrullDim_kernel
+#print axioms LiuV3.PinnedHom.ringKrullDim_kernel_add_rank
+#print axioms LiuV3.PinnedHom.ringKrullDim_torusCoker
+#print axioms LiuV3.PinnedHom.kernelLeTorus_of_normalCentralOfDimEq

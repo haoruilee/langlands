@@ -27,17 +27,16 @@ and `C := Y ⧸ range ψ` (for `G ⊂ J` this is `X_*(J/G)`). Surjectivity of `�
 * K1 (TORUS level, proved): `torus_isShortExact`: `1 → D(C) → T̂_G → T̂_H → 1` is exact.
   `finrank_coker_add`: `rank C + dim T̂_H = dim T̂_G`; `free_coker`: if `C` is torsion-free it is a lattice, so `D(C)`
   is a split torus of dimension `rank C`.
-* K2 (GROUP level, OPEN): `KernelLeTorus f Gd Hd` is the statement that the kernel of `Ĝ → Ĥ` lies in `T̂_G`. It is
-  NOT proved. Reductions: `definingIdeal_le_of_isCentral` (a central subgroup lies in `T̂_G`) and
+* K2 (GROUP level): `KernelLeTorus f Gd Hd` is the statement that the kernel of `Ĝ → Ĥ` lies in `T̂_G`. It is proved
+  in `Lemma11_1DualGroupKernelDim.lean` and `Lemma11_1DualGroupKernelCentral.lean` (for torsion-free `C`). Reductions: `definingIdeal_le_of_isCentral` (a central subgroup lies in `T̂_G`) and
   `definingIdeal_le_of_multiplicativeType` (so does a normal subgroup of multiplicative type).
 * Route (c), first step (GROUP level, proved, no hypothesis on `f`): `isCentral_torusCoker`: the image `T_C` of
   `D(C) → T̂_G → Ĝ` (coordinate map `torusCokerMap`) is CENTRAL in `Ĝ`; `kernelHopfIdeal_le_torusCoker`: `T_C` lies in
   the kernel of `Ĝ → Ĥ`. So K2 is equivalent to `K ⊆ T_C`, i.e. to `Ĝ/T_C → Ĥ` having trivial kernel.
-* K3 (GROUP level, CONDITIONAL on the K2 statement for the given `e`): `isShortExact_of_le_kernel`:
+* K3 (GROUP level, from the K2 statement for the given `e`): `isShortExact_of_le_kernel`:
   `1 → D(C) → Ĝ → Ĥ → 1` is exact, the first map being restriction to `T̂_G` followed by `Y → C`. With `free_coker`
-  and `finrank_coker_add` the kernel is a split torus of dimension `rank Y - rank Y'`. Centrality is not stated here
-  (it follows from K2 together with the fact that the roots of `Ĝ`, the coroots `ψ(α'^∨)` of `D`, are trivial on
-  `D(C)`).
+  and `finrank_coker_add` the kernel is a split torus of dimension `rank Y - rank Y'`. K2 is discharged, and the
+  kernel shown central, in `Lemma11_1DualGroupKernelCentral.lean` (`lemma11_1_part4_kernel` for Liu's `Ĵ → Ĝ`).
 -/
 
 open TauCeti CategoryTheory
@@ -108,7 +107,8 @@ theorem free_coker (Gd : DualGroup D) (htf : Module.IsTorsionFree ℤ (Y ⧸ Lin
   exact ⟨Module.free_of_finite_type_torsion_free', inferInstance⟩
 
 variable (Gd Hd) in
-/-- **Target K2** (OPEN; a statement, not a theorem, with no hypotheses beyond the paper's). If `Y' → Y` is
+/-- **Target K2** (a statement; proved for torsion-free `C` by `kernelLeTorus_of_normalCentralOfDimEq` and
+`DualGroup.normalCentralOfDimEq`). If `Y' → Y` is
 injective, the kernel `K` of every pinned homomorphism `Ĝ → Ĥ` is contained in the maximal torus `T̂_G`. Hopf ideals
 reverse inclusions: `K ⊆ T̂_G` is `I(T̂_G) ⊇ I(K)`, i.e. `definingIdeal ≤ kernelHopfIdeal`. -/
 def KernelLeTorus : Prop :=

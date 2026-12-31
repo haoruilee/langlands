@@ -13,16 +13,17 @@ proves, in the lattice model of `Functoriality.LiuV3.Lemma11_1Lattice`:
 
 * the lattice input for "the derived group of `Ĵ` is simply connected": the simple roots
   `(α_i, 0)` of `J` (the simple coroots of `Ĵ`) are part of a basis of `X*(T_J) = X_*(T_Ĵ)`. This is
-  `characterBasis` / `coe_characterBasis_inl`; the conclusion about `Ĵ_der` is not formalized;
+  `characterBasis` / `coe_characterBasis_inl`; the group-level conclusion about `Ĵ_der` is
+  `lemma11_1_part4_dualGroup` (`Lemma11_1DualGroupSC.lean`);
 * `ι` is injective (`cocharOfG_injective`);
 * if the `ϖ_{ν k}` generate `X*(Z(G))` (hypothesis `hm`), then `coker ι ≃ Hom(X*(J/G), ℤ) =
   X_*(J/G)` (`cokerEquiv`), where `X*(J/G) = ker(X*(T_J) → X*(T_G))` (`quotientCharacters`);
 * `X*(J/G)` has rank `#m` (`finrank_quotientCharacters`), and `coker ι` is free of rank `#m`
   (`free_coker`, `finrank_coker`).
 
-Not formalized here: that `coker ι` torsion-free implies `T_Ĵ → T_Ĝ` surjective with torus kernel,
-the identification of the dual groups themselves, and centrality of `A` (the roots of `Ĵ`, i.e. the
-coroots `cocharOfG (Pi.single j 1)` of `G`, lie in the image of `ι` by definition).
+This file is lattice-level only. The group-level statements (the dual groups, surjectivity of `Ĵ → Ĝ`, the kernel
+`A` a central torus with `X*(A) ≃ X_*(J/G)`, `dim A = #m`) are assembled in `lemma11_1_part4`
+(`Lemma11_1DualGroupAssembly.lean`).
 -/
 
 set_option linter.unusedSectionVars false

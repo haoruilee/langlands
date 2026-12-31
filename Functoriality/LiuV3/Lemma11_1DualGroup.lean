@@ -37,9 +37,9 @@ The paper's proof, item by item (`lemma11_1_part4_rootDatum` collects them):
 * "the roots of `Ĵ` are the coroots of `G`, so they are trivial on `A`": `dual_root_mem_range`,
   every root of the dual root datum lies in the image of `X*(T_Ĝ)`, i.e. is trivial on the kernel.
 
-Not formalized: the passage from these lattice statements to the groups (a homomorphism of tori is
-surjective iff its map on characters is injective, its kernel is a torus iff the cokernel is
-torsion-free, `Ĵ → Ĝ` is surjective since it is surjective on maximal tori and on root groups).
+The passage from these lattice statements to the actual groups is in
+`Functoriality/LiuV3/Lemma11_1DualGroupApply.lean` (root data) and
+`Functoriality/LiuV3/Lemma11_1DualGroupApplyDual.lean` (`Ĵ → Ĝ` surjective; kernel at torus level).
 -/
 
 set_option linter.unusedSectionVars false
