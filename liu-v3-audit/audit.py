@@ -42,4 +42,4 @@ if expected - actual.keys():
 for name in sorted(expected):
     print(f"{name}: {', '.join(sorted(actual[name])) or '(none)'}")
 print(f"PASS: {len(expected)} listed declarations, standard axioms only.")
-print("Intermediate proof audit ONLY. This does not certify Lemmas 8.1 or 11.1.")
+print("Axiom audit only: faithfulness of the statements to the paper is reviewed separately (README.md, Lemma11_1Main.lean).")

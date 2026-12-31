@@ -550,4 +550,4 @@ LiuV3.weightedMean_right_invariant: Classical.choice, Quot.sound, propext
 LiuV3.weightedMean_stages: Classical.choice, Quot.sound, propext
 LiuV3.zeta_eq_actual: Classical.choice, Quot.sound, propext
 PASS: 551 listed declarations, standard axioms only.
-Intermediate proof audit ONLY. This does not certify Lemmas 8.1 or 11.1.
+Axiom audit only: faithfulness of the statements to the paper is reviewed separately (README.md, Lemma11_1Main.lean).

@@ -425,3 +425,6 @@ Note: `Lemma11_1Rank.lean` (round 2) proves the same rank statement by a lattice
 * `Lemma11_1DeltaGroup*.lean`: Δ at group level: from an action of Δ on G compatible with T_G, the
   induced action on J with G ⊂ J, G_m^m ⊂ J, T_J, S and T_J ≅ S × G_m^m equivariant, inducing the
   root-datum action. Referee: FAITHFUL-WITH-CAVEATS (fixed).
+
+* Clean-clone reproduction of 920aa73 (`prepare-upstream.sh`, `bootstrap-cache.sh`, `verify.sh`): PASS, 551
+  declarations, standard axioms only.
