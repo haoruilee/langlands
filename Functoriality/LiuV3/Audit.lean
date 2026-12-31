@@ -21,6 +21,8 @@ import Functoriality.LiuV3.Lemma11_1LatticeCases
 import Functoriality.LiuV3.Lemma11_1LatticeDual
 import Functoriality.LiuV3.Lemma11_1LatticePrimitive
 import Functoriality.LiuV3.Lemma11_1Perfect
+import Functoriality.LiuV3.ActualTorusRank
+import Functoriality.LiuV3.ActualRootLatticeBridge
 
 -- Reader-facing restatements (Statements.lean).
 #print axioms LiuV3.Statements.lemma8_1
@@ -311,3 +313,11 @@ import Functoriality.LiuV3.Lemma11_1Perfect
 #print axioms LiuV3.coroots_detect_of_semisimple
 #print axioms LiuV3.derivedDefiningIdeal_eq_bot_of_semisimple
 #print axioms LiuV3.lemma11_1_part1_of_semisimple
+
+-- Checkpoint 12: rank of the actual torus (Krull-dimension proof) and root-lattice bridge.
+#print axioms LiuV3.splitTorusCoordinate_krullDim
+#print axioms LiuV3.actualEnlargementTorus_krullDim
+#print axioms LiuV3.actualEnlargementTorus_rank
+#print axioms LiuV3.actualEnlargement_splitMaximalTorus_rank
+#print axioms LiuV3.actualRootLattice_toAddSubgroup_eq_rootSpan
+#print axioms LiuV3.actualRootLattice_mem_iff_of_rootDatumEquiv

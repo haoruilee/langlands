@@ -24,6 +24,7 @@ The history of the development is in [HISTORY.md](HISTORY.md).
 | **11.1 (3)**: unique Δ-fixed κ, 2κ = 2ρ∨ + ζ, κ = ρ∨ ⇔ ρ∨ ∈ X_*(T_G); D4 n_i = 3, E6 n_i = 8, E7 n_i = 14 and ζ = inclusion of the center; ρ∨ ∈ X_*(T_G) in types D4, E6, E8, F4, G2 | **proved in the lattice model** | `existsUnique_kappa`, `kappa_deltaOn`, `two_smul_kappa`, `two_smul_kappa_eq_iff`; `Lemma11_1LatticeCases.lean` |
 | **11.1 (4)**: X*(A) = X_*(J/G), dim A = #m | **lattice part proved** | `cokerEquiv`, `free_coker`, `finrank_coker` (`Lemma11_1LatticeDual.lean`) |
 | 11.1 (4): Ĵ has simply connected derived group, Ĵ → Ĝ surjective, A central | **open** (needs the dual group itself) | |
+| Bridge, root lattice: the root lattice of the actual center is the root span of the actual root datum `SplitMaximalTorus.rootDatum`, transported along root-datum isomorphisms | proved (checkpoint 12) | `actualRootLattice_toAddSubgroup_eq_rootSpan`, `actualRootLattice_mem_iff_of_rootDatumEquiv` |
 | Bridge: the lattice model equals the character lattice of the actual T_J ⊂ J | **partial** (checkpoint 10): O(S) ≅ k[ker ρ] with ρ(x, m) = q(x) q(W(m))⁻¹ for the actual torus image S, i.e. X*(S) is the kernel lattice used by the lattice model; identifying X*(T_G), W and Q with the Dynkin-type weight lattice, fundamental weights and root lattice is **open** | `actualEnlargementTorusCharacterIso(_comp)` |
 
 "Lattice model" means the statements are about X*(T_G) = ℤ^rank (fundamental-weight
@@ -64,9 +65,9 @@ does not use it.
   publication or author acceptance is made.
 * **What the audit checks.** `lake env lean --trust=0 Functoriality/LiuV3/Audit.lean`
   re-elaborates and kernel-checks the declarations of the audited file and prints the
-  transitive axioms of the 247 listed declarations. Proofs in imported `.olean` files
+  transitive axioms of the 253 listed declarations. Proofs in imported `.olean` files
   (Mathlib, TauCeti, the overlay's own modules) are not re-checked by this command. The
-  full dependency closure of the 247 declarations was additionally re-checked with
+  full dependency closure of the 253 declarations was additionally re-checked with
   `leanchecker` ([replay-20261231-final](replay-20261231-final/README.md)).
 * **`audit.py`** rejects error lines, `sorry`, any axiom outside the allowlist in any printed
   axiom list, and any listed declaration without an audit row. It also fails if a

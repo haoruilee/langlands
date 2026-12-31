@@ -1,0 +1,21 @@
+⚠ [16909/16910] Built Functoriality.LiuV3.ActualTorusRank (123s)
+warning: Functoriality/LiuV3/ActualTorusRank.lean:63:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Functoriality/LiuV3/ActualTorusRank.lean:85:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Functoriality/LiuV3/ActualTorusRank.lean:98:0: 'LiuV3.splitTorusCoordinate_krullDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/ActualTorusRank.lean:99:0: 'LiuV3.actualEnlargementTorus_krullDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/ActualTorusRank.lean:100:0: 'LiuV3.actualEnlargementTorus_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Functoriality/LiuV3/ActualTorusRank.lean:101:0: 'LiuV3.actualEnlargement_splitMaximalTorus_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
